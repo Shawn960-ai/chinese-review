@@ -1,0 +1,1788 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>國文 2 上｜第七～十課互動複習中心</title>
+  <style>
+    :root {
+      --bg: #07090e;
+      --surface: rgba(255, 255, 255, 0.055);
+      --surface-strong: rgba(255, 255, 255, 0.09);
+      --surface-hover: rgba(255, 255, 255, 0.13);
+      --border: rgba(255, 255, 255, 0.12);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.18);
+      --green: #22c55e;
+      --green-soft: rgba(34, 197, 94, 0.18);
+      --amber: #fbbf24;
+      --amber-soft: rgba(251, 191, 36, 0.18);
+      --rose: #fb7185;
+      --rose-soft: rgba(251, 113, 133, 0.18);
+      --purple: #a78bfa;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      background:
+        radial-gradient(circle at 15% 8%, rgba(56, 189, 248, 0.16), transparent 42%),
+        radial-gradient(circle at 85% 12%, rgba(167, 139, 250, 0.14), transparent 44%),
+        radial-gradient(circle at 50% 95%, rgba(251, 191, 36, 0.08), transparent 45%),
+        var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+      padding: calc(env(safe-area-inset-top, 12px) + 12px) 16px calc(env(safe-area-inset-bottom, 16px) + 28px);
+      line-height: 1.6;
+    }
+
+    .app-shell {
+      max-width: 1040px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    /* 頂部標題與統計 */
+    .header-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 18px 20px;
+      backdrop-filter: blur(16px);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .header-title h1 {
+      margin: 0;
+      font-size: clamp(1.3rem, 3.2vw, 1.8rem);
+      font-weight: 900;
+      letter-spacing: 0.03em;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .header-title p {
+      margin: 4px 0 0;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    .header-stats {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .stat-chip {
+      background: rgba(0, 0, 0, 0.32);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 8px 14px;
+      text-align: center;
+      min-width: 86px;
+    }
+
+    .stat-chip .num {
+      font-size: 1.15rem;
+      font-weight: 900;
+      color: var(--accent);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .stat-chip .lbl {
+      font-size: 0.74rem;
+      color: var(--muted);
+    }
+
+    /* 多單元複選列 */
+    .unit-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 14px 18px;
+      backdrop-filter: blur(16px);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .unit-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .unit-label {
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: var(--amber);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .unit-helpers {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .mini-btn {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+
+    .mini-btn:hover { background: var(--surface-hover); }
+    .mini-btn:active { transform: scale(0.96); }
+
+    .unit-pills {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+
+    @media (max-width: 820px) {
+      .unit-pills {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 460px) {
+      .unit-pills {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .unit-pill {
+      background: rgba(0, 0, 0, 0.28);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 11px 14px;
+      color: var(--muted);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      text-align: left;
+      transition: 0.18s;
+      user-select: none;
+    }
+
+    .unit-pill.selected {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--text);
+      box-shadow: 0 0 18px rgba(56, 189, 248, 0.15);
+    }
+
+    .unit-pill-main {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .unit-pill-title {
+      font-size: 0.94rem;
+      font-weight: 800;
+    }
+
+    .unit-pill-sub {
+      font-size: 0.75rem;
+      opacity: 0.8;
+    }
+
+    .check-circle {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 2px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.78rem;
+      font-weight: 900;
+      flex-shrink: 0;
+    }
+
+    .unit-pill.selected .check-circle {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #050608;
+    }
+
+    /* 主模式切換分頁 */
+    .mode-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 6px;
+    }
+
+    @media (max-width: 640px) {
+      .mode-tabs {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .mode-tab {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--muted);
+      padding: 12px 14px;
+      border-radius: 15px;
+      font-size: 0.95rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: 0.18s;
+    }
+
+    .mode-tab:hover {
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    .mode-tab.active {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.24), rgba(167, 139, 250, 0.22));
+      border-color: rgba(56, 189, 248, 0.5);
+      color: var(--text);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+    }
+
+    .mode-section {
+      display: none;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .mode-section.active {
+      display: flex;
+    }
+
+    /* 通用控制條 */
+    .toolbar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 12px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .filter-group {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .pill-filter {
+      background: rgba(0, 0, 0, 0.28);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-size: 0.83rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+
+    .pill-filter.active {
+      background: var(--amber-soft);
+      border-color: var(--amber);
+      color: var(--amber);
+    }
+
+    .action-btn {
+      background: var(--accent-soft);
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      color: var(--accent);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+
+    .action-btn:hover { background: rgba(56, 189, 248, 0.28); }
+    .action-btn.green {
+      background: var(--green-soft);
+      border-color: rgba(34, 197, 94, 0.45);
+      color: #86efac;
+    }
+    .action-btn.amber {
+      background: var(--amber-soft);
+      border-color: rgba(251, 191, 36, 0.45);
+      color: var(--amber);
+    }
+    .action-btn.rose {
+      background: var(--rose-soft);
+      border-color: rgba(251, 113, 133, 0.45);
+      color: #fda4af;
+    }
+
+    /* ==================== 模式 1：重點整理＋遮罩自測卡 ==================== */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    @media (max-width: 720px) {
+      .cards-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .study-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      backdrop-filter: blur(14px);
+      transition: 0.2s;
+    }
+
+    .study-card.mastered {
+      border-color: rgba(34, 197, 94, 0.42);
+      background: rgba(34, 197, 94, 0.04);
+    }
+
+    .card-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .card-tags {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .tag-lesson {
+      font-size: 0.75rem;
+      font-weight: 800;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.16);
+      color: var(--accent);
+    }
+
+    .tag-cat {
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--muted);
+    }
+
+    .master-btn {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+
+    .study-card.mastered .master-btn {
+      background: var(--green-soft);
+      border-color: var(--green);
+      color: #86efac;
+    }
+
+    .card-prompt {
+      font-size: 1.02rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .mask-box {
+      position: relative;
+      background: rgba(0, 0, 0, 0.34);
+      border: 1px dashed rgba(56, 189, 248, 0.4);
+      border-radius: 14px;
+      padding: 12px 14px;
+      cursor: pointer;
+      transition: 0.2s;
+      min-height: 54px;
+      display: flex;
+      align-items: center;
+    }
+
+    .mask-box:hover {
+      border-color: var(--accent);
+      background: rgba(56, 189, 248, 0.08);
+    }
+
+    .mask-answer {
+      font-size: 0.93rem;
+      color: #e2e8f0;
+      transition: filter 0.22s ease, opacity 0.22s ease;
+    }
+
+    .mask-box.masked .mask-answer {
+      filter: blur(7px);
+      opacity: 0.28;
+      user-select: none;
+    }
+
+    .mask-overlay-hint {
+      position: absolute;
+      inset: 0;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: var(--accent);
+      letter-spacing: 0.04em;
+      pointer-events: none;
+    }
+
+    .mask-box.masked .mask-overlay-hint {
+      display: flex;
+    }
+
+    /* ==================== 模式 2：選擇題／填充題刷題挑戰 ==================== */
+    .quiz-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 22px;
+      backdrop-filter: blur(16px);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .progress-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .progress-info {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.84rem;
+      color: var(--muted);
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .progress-track {
+      height: 8px;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent), var(--purple));
+      width: 0%;
+      transition: width 0.28s ease;
+    }
+
+    .quiz-q-header {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .quiz-question {
+      font-size: clamp(1.08rem, 2.5vw, 1.25rem);
+      font-weight: 800;
+      line-height: 1.65;
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .opt-btn {
+      background: rgba(0, 0, 0, 0.28);
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      padding: 13px 16px;
+      color: var(--text);
+      font-size: 0.96rem;
+      font-weight: 700;
+      text-align: left;
+      cursor: pointer;
+      transition: 0.16s;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .opt-btn:hover:not(:disabled) {
+      background: var(--surface-hover);
+      border-color: rgba(56, 189, 248, 0.5);
+    }
+
+    .opt-btn.correct {
+      background: var(--green-soft);
+      border-color: var(--green);
+      color: #86efac;
+    }
+
+    .opt-btn.wrong {
+      background: var(--rose-soft);
+      border-color: var(--rose);
+      color: #fda4af;
+    }
+
+    .fill-wrap {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .fill-input {
+      flex: 1;
+      min-width: 210px;
+      background: rgba(0, 0, 0, 0.36);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 16px;
+      color: var(--text);
+      font-size: 1rem;
+      font-weight: 700;
+      outline: none;
+    }
+
+    .fill-input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    .feedback-box {
+      border-radius: 16px;
+      padding: 14px 16px;
+      display: none;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 0.92rem;
+    }
+
+    .feedback-box.show { display: flex; }
+
+    .feedback-box.ok {
+      background: rgba(34, 197, 94, 0.12);
+      border: 1px solid rgba(34, 197, 94, 0.45);
+    }
+
+    .feedback-box.bad {
+      background: rgba(251, 113, 133, 0.12);
+      border: 1px solid rgba(251, 113, 133, 0.45);
+    }
+
+    .feedback-title {
+      font-weight: 900;
+      font-size: 0.98rem;
+    }
+
+    .feedback-box.ok .feedback-title { color: #86efac; }
+    .feedback-box.bad .feedback-title { color: #fda4af; }
+
+    .quiz-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    /* ==================== 模式 3：觀念配對／快問快答 ==================== */
+    .submode-bar {
+      display: inline-flex;
+      background: rgba(0, 0, 0, 0.3);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 4px;
+      gap: 4px;
+    }
+
+    .submode-btn {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      padding: 7px 16px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .submode-btn.active {
+      background: var(--accent);
+      color: #050608;
+    }
+
+    .match-board {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    @media (max-width: 640px) {
+      .match-board {
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+      }
+    }
+
+    .match-col {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .match-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 13px 14px;
+      color: var(--text);
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: left;
+      transition: 0.16s;
+      min-height: 58px;
+      display: flex;
+      align-items: center;
+    }
+
+    .match-item:hover:not(.matched) {
+      background: var(--surface-hover);
+      border-color: rgba(56, 189, 248, 0.45);
+    }
+
+    .match-item.selected {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      box-shadow: 0 0 16px rgba(56, 189, 248, 0.25);
+    }
+
+    .match-item.matched {
+      background: var(--green-soft);
+      border-color: var(--green);
+      color: #86efac;
+      opacity: 0.65;
+      cursor: default;
+    }
+
+    .match-item.shake {
+      background: var(--rose-soft);
+      border-color: var(--rose);
+      animation: shake 0.32s ease;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-6px); }
+      75% { transform: translateX(6px); }
+    }
+
+    /* 快問快答 */
+    .blitz-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      text-align: center;
+    }
+
+    .blitz-hud {
+      display: flex;
+      justify-content: space-around;
+      gap: 10px;
+      flex-wrap: wrap;
+      background: rgba(0, 0, 0, 0.28);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 12px;
+    }
+
+    .blitz-stat-val {
+      font-size: 1.4rem;
+      font-weight: 900;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .blitz-q {
+      font-size: clamp(1.1rem, 2.8vw, 1.35rem);
+      font-weight: 900;
+      padding: 12px 6px;
+    }
+
+    .blitz-opts {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    @media (max-width: 560px) {
+      .blitz-opts {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 30px 16px;
+      color: var(--muted);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- 頂部標題與學習進度 -->
+    <header class="header-card">
+      <div class="header-title">
+        <h1>📖 國文 2 上｜第七～十課互動複習中心</h1>
+        <p>課本第 106–163 頁精華整合 ・ 支援多課次複選、遮罩自測、刷題挑戰與觀念配對</p>
+      </div>
+      <div class="header-stats">
+        <div class="stat-chip">
+          <div class="num" id="statMastered">0/0</div>
+          <div class="lbl">已熟記重點</div>
+        </div>
+        <div class="stat-chip">
+          <div class="num" id="statAccuracy">--%</div>
+          <div class="lbl">刷題正確率</div>
+        </div>
+        <div class="stat-chip">
+          <div class="num" id="statWrongCount">0</div>
+          <div class="lbl">待複習錯題</div>
+        </div>
+      </div>
+    </header>
+
+    <!-- 多單元複選篩選器 -->
+    <section class="unit-panel">
+      <div class="unit-top">
+        <span class="unit-label">🎯 選擇複習單元（可複選，至少保留 1 課）</span>
+        <div class="unit-helpers">
+          <button class="mini-btn" onclick="selectAllLessons()">全選四課</button>
+          <button class="mini-btn" onclick="selectSingleLesson(7)">只選第七課</button>
+          <button class="mini-btn" onclick="selectSingleLesson(8)">只選第八課</button>
+          <button class="mini-btn" onclick="selectSingleLesson(9)">只選第九課</button>
+          <button class="mini-btn" onclick="selectSingleLesson(10)">只選第十課</button>
+        </div>
+      </div>
+      <div class="unit-pills" id="unitPills"></div>
+    </section>
+
+    <!-- 三大複習模式分頁 -->
+    <nav class="mode-tabs">
+      <button class="mode-tab active" data-mode="cards" onclick="switchMode('cards')">🗂️ 重點整理＋遮罩自測卡</button>
+      <button class="mode-tab" data-mode="quiz" onclick="switchMode('quiz')">✍️ 選擇題／填充題刷題挑戰</button>
+      <button class="mode-tab" data-mode="arena" onclick="switchMode('arena')">⚡ 觀念配對／快問快答</button>
+    </nav>
+
+    <!-- 模式 1：重點整理＋遮罩自測卡 -->
+    <section class="mode-section active" id="mode-cards">
+      <div class="toolbar">
+        <div class="filter-group" id="catFilters">
+          <button class="pill-filter active" data-cat="all" onclick="setCardCategory('all')">全部重點</button>
+          <button class="pill-filter" data-cat="author" onclick="setCardCategory('author')">作者題解</button>
+          <button class="pill-filter" data-cat="analysis" onclick="setCardCategory('analysis')">課文主旨與賞析</button>
+          <button class="pill-filter" data-cat="vocab" onclick="setCardCategory('vocab')">形音義與注釋</button>
+          <button class="pill-filter" data-cat="unmastered" onclick="setCardCategory('unmastered')">僅看未熟記</button>
+        </div>
+        <div class="filter-group">
+          <button class="action-btn amber" onclick="setAllCardsMask(true)">🙈 全部遮罩（自測模式）</button>
+          <button class="action-btn" onclick="setAllCardsMask(false)">👁️ 全部顯示</button>
+        </div>
+      </div>
+      <div class="cards-grid" id="cardsGrid"></div>
+    </section>
+
+    <!-- 模式 2：選擇題／填充題刷題挑戰 -->
+    <section class="mode-section" id="mode-quiz">
+      <div class="toolbar">
+        <div class="filter-group">
+          <button class="pill-filter active" id="quizTypeAll" onclick="setQuizTypeFilter('all')">混合題型（選擇＋填充）</button>
+          <button class="pill-filter" id="quizTypeMcq" onclick="setQuizTypeFilter('mcq')">只練選擇題</button>
+          <button class="pill-filter" id="quizTypeFill" onclick="setQuizTypeFilter('fill')">只練填充題</button>
+          <button class="pill-filter" id="quizOnlyWrongBtn" onclick="toggleWrongOnly()">🔥 只練錯題 (<span id="wrongBadgeNum">0</span>)</button>
+        </div>
+        <div class="filter-group">
+          <button class="action-btn rose" onclick="clearWrongHistory()">清除錯題紀錄</button>
+          <button class="action-btn" onclick="rebuildQuizPool()">🔄 重新隨機出題</button>
+        </div>
+      </div>
+      <div id="quizContainer"></div>
+    </section>
+
+    <!-- 模式 3：觀念配對／快問快答 -->
+    <section class="mode-section" id="mode-arena">
+      <div class="toolbar">
+        <div class="submode-bar">
+          <button class="submode-btn active" id="subMatchBtn" onclick="switchArenaSub('match')">🧩 觀念／字詞配對</button>
+          <button class="submode-btn" id="subBlitzBtn" onclick="switchArenaSub('blitz')">⏱️ 60 秒快問快答</button>
+        </div>
+        <div class="filter-group" id="arenaRightControls">
+          <span id="matchTimerText" style="font-size:0.88rem;font-weight:800;color:var(--amber);font-variant-numeric:tabular-nums;">耗時：0 秒</span>
+          <button class="action-btn" onclick="initMatchRound()">🔀 換一組配對</button>
+        </div>
+      </div>
+
+      <!-- 子模式 A：觀念配對 -->
+      <div id="arena-match">
+        <div class="match-board">
+          <div class="match-col" id="matchLeftCol"></div>
+          <div class="match-col" id="matchRightCol"></div>
+        </div>
+        <div id="matchCompleteBanner" style="display:none;margin-top:12px;" class="quiz-card">
+          <div style="font-size:1.15rem;font-weight:900;color:#86efac;">🎉 太棒了！本組 6 對觀念全部配對成功！</div>
+          <div id="matchSummaryText" style="color:var(--muted);font-size:0.9rem;"></div>
+          <div><button class="action-btn green" onclick="initMatchRound()">再挑戰一組新配對</button></div>
+        </div>
+      </div>
+
+      <!-- 子模式 B：60 秒快問快答 -->
+      <div id="arena-blitz" style="display:none;">
+        <div class="blitz-box">
+          <div class="blitz-hud">
+            <div>
+              <div style="font-size:0.75rem;color:var(--muted);">剩餘時間</div>
+              <div class="blitz-stat-val" id="blitzTime" style="color:var(--amber);">60s</div>
+            </div>
+            <div>
+              <div style="font-size:0.75rem;color:var(--muted);">目前得分</div>
+              <div class="blitz-stat-val" id="blitzScore" style="color:var(--accent);">0</div>
+            </div>
+            <div>
+              <div style="font-size:0.75rem;color:var(--muted);">連續答對</div>
+              <div class="blitz-stat-val" id="blitzCombo" style="color:#86efac;">0 🔥</div>
+            </div>
+          </div>
+          <div id="blitzPlayArea">
+            <div class="blitz-q" id="blitzQuestion">準備好挑戰 60 秒極速快問快答了嗎？</div>
+            <div id="blitzStartWrap">
+              <button class="action-btn green" style="padding:12px 26px;font-size:1rem;" onclick="startBlitz()">🚀 開始 60 秒挑戰</button>
+            </div>
+            <div class="blitz-opts" id="blitzOptions" style="display:none;"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    // ==================== 課本資料庫（國文 2 上 第七～十課，p.106-163） ====================
+    const LESSONS = [
+      { id: 7, short: '第七課', title: '張釋之執法', author: '司馬遷', pages: 'p.106–119' },
+      { id: 8, short: '第八課', title: '找尋失落的水源', author: '亞榮隆・撒可努', pages: 'p.120–135' },
+      { id: 9, short: '第九課', title: '一棵開花的樹', author: '席慕蓉', pages: 'p.136–145' },
+      { id: 10, short: '第十課', title: '畫的哀傷', author: '國木田獨步', pages: 'p.146–163' }
+    ];
+
+    const STUDY_CARDS = [
+      // 第七課《張釋之執法》
+      { id: 'c7_1', lesson: 7, cat: 'author', prompt: '《張釋之執法》作者生平與《史記》成書背景', answer: '西漢司馬遷（字子長），繼承父職為太史令；因李陵事件入獄受宮刑，發憤著成《史記》。' },
+      { id: 'c7_2', lesson: 7, cat: 'author', prompt: '《史記》體例、篇數與史學地位', answer: '記載黃帝到漢武帝約三千年歷史，共 130 篇（本紀、表、書、世家、列傳），為中國「紀傳體之祖」、「通史之祖」，魯迅譽為「史家之絕唱，無韻之離騷」。' },
+      { id: 'c7_3', lesson: 7, cat: 'analysis', prompt: '本文出處與核心主旨（文帝被說服的關鍵句）', answer: '選自《史記・張釋之馮唐列傳》。張釋之不畏皇威、直言抗辯，主旨為「法者，天子所與天下公共也」（法律是天子與天下人共同遵守的）。' },
+      { id: 'c7_4', lesson: 7, cat: 'analysis', prompt: '課文寫作特色與張釋之、漢文帝人物形象', answer: '透過對話推展情節，筆法簡練、用字精準（如文末「良久」二字寫文帝從憤怒轉為察納雅言）。張釋之「不卑不亢、剛正不阿」；漢文帝「尊重司法、從善如流」。' },
+      { id: 'c7_5', lesson: 7, cat: 'vocab', prompt: '難詞注釋：廷尉 / 上行 / 蹕 / 屬之廷尉', answer: '①廷尉：漢代主管司法的最高官吏。②上行：皇帝出巡。③蹕（ㄅㄧˋ）：帝王出巡時禁止人車通行的交通管制。④屬（ㄓㄨˇ）之廷尉：通「囑」，交付。' },
+      { id: 'c7_6', lesson: 7, cat: 'vocab', prompt: '難詞注釋：奏當 / 傾 / 民安所錯其手足 / 唯陛下察之 / 令他馬', answer: '①奏當：向皇上報告判決結果（當，判決）。②傾：偏斜不正。③錯：通「措」，安放。④唯：表示希望的語氣。⑤令：假使。' },
+      { id: 'c7_7', lesson: 7, cat: 'vocab', prompt: '語文充電站：古代馬車構造（軸、轂、輻、軌）與「重蹈覆轍」', answer: '①軸：貫穿兩側車輪的橫桿。②轂：車輪中心的圓木。③輻：連接轂與輪圈的直木。④軌：兩輪之間的距離。「重蹈覆轍」比喻不能吸取教訓而再犯同一錯誤。' },
+
+      // 第八課《找尋失落的水源》
+      { id: 'c8_1', lesson: 8, cat: 'author', prompt: '《找尋失落的水源》作者背景與代表作', answer: '亞榮隆・撒可努，排灣族原住民（漢名戴志強），臺東縣人，曾任森林警察。著有散文集《山豬・飛鼠・撒可努》，展現原住民與自然共存的生活智慧。' },
+      { id: 'c8_2', lesson: 8, cat: 'analysis', prompt: '本文主旨與原住民對待自然的態度', answer: '選自《山豬・飛鼠・撒可努2：走風的人》。藉父親帶作者尋訪老獵人引水的水源地，闡述原住民對自然資源「夠用就好」、節制取用、敬天惜物與永續利用的共生哲學。' },
+      { id: 'c8_3', lesson: 8, cat: 'analysis', prompt: '關鍵文句深意：「自然從未啞過，只是我們一直在背離她而已」＆「賣水只會得到滿足」', answer: '①祖父的話提醒人們只向自然索取卻忘了傾聽與尊重。②父親拒絕賣水，認為唯有親自付出、走進山林才能體會自然恩典與親情（賣水得不到被大地擁抱的親情）。' },
+      { id: 'c8_4', lesson: 8, cat: 'analysis', prompt: '課文寫作特色（結構、修辭、文化傳承）', answer: '①結合記敘與感悟，首尾呼應「自然從未啞過」的體悟。②善用擬人與摹寫（老獵人以「你」稱呼水源，水打石板如蜜蜂嗡嗡聲）。③對話穿插排灣族語（卡瑪、上哇），展現文化傳承。' },
+      { id: 'c8_5', lesson: 8, cat: 'vocab', prompt: '排灣族語與課文難詞：卡瑪 / 上哇 / 獵寮 / 盹 / 彌足珍貴', answer: '①卡瑪（kama）：排灣族語「父親」。②上哇（sanguaq）：排灣族語「好吃」。③獵寮：獵人休息的簡陋屋子。④盹（ㄉㄨㄣˇ）：時間很短的睡眠。⑤彌足珍貴：更加值得珍惜。' },
+      { id: 'c8_6', lesson: 8, cat: 'vocab', prompt: '課文詞語與生態知識：黃藤 / 背離 / 掠奪 / 借鑑', answer: '①黃藤：木質藤本植物，嫩心可食（黃藤心）。②背離：背棄遠離。③掠奪：強行奪取。④借鑑：作為借鏡與學習。' },
+
+      // 第九課《一棵開花的樹》
+      { id: 'c9_1', lesson: 9, cat: 'author', prompt: '《一棵開花的樹》作者生平、詩風與著作', answer: '席慕蓉，蒙古察哈爾盟明安旗人，畫家兼詩人。詩風輕柔飄逸、真摯動人。著有詩集《七里香》、《無怨的青春》、《以詩之名》；散文集《成長的痕跡》、《金色的馬鞍》。' },
+      { id: 'c9_2', lesson: 9, cat: 'analysis', prompt: '本詩出處、題材與核心主旨', answer: '選自《七里香》，借用佛教「因緣」說，抒寫少女渴望與心儀對象相遇、在最美麗時刻綻放卻被無視凋零的深情與失落。全詩不著一個「愛」字，卻把渴求愛情的情懷寫得濃烈感人。' },
+      { id: 'c9_3', lesson: 9, cat: 'analysis', prompt: '三小節情感轉折與對比手法', answer: '①第一節：佛前求五百年→殷殷期盼。②第二節：陽光下慎重開滿花→滿懷希望、心花怒放。③第三節：無視走過、落了一地凋零的心→期待落空的心碎絕望。善用「痴心等待」與「冷漠無視」強烈對比。' },
+      { id: 'c9_4', lesson: 9, cat: 'vocab', prompt: '詩句難詞與意象：塵緣 / 無視 / 慎重 / 凋零的心', answer: '①塵緣：世俗的緣分，此指愛情。②無視：看也不看、視若無睹。③慎重：謹慎莊重，表現女子對愛情的虔誠。④凋零的心：落花象徵期待落空後失落傷感的心。' },
+      { id: 'c9_5', lesson: 9, cat: 'vocab', prompt: '應用練習延伸閱讀：蓉子〈傘〉核心意象與注釋', answer: '①「鳥翅初撲／幅幅相連」：描寫傘面形狀。②「無懈可擊」：沒有缺點可讓人攻擊。③「朝暾（ㄊㄨㄣ）」：朝陽。④「一傘在握，開闔自如」：比喻無論處在順境或逆境都能收放自如。' },
+
+      // 第十課《畫的哀傷》
+      { id: 'c10_1', lesson: 10, cat: 'author', prompt: '《畫的哀傷》作者生平與文學地位', answer: '國木田獨步（本名哲夫，筆名獨步），日本千葉縣人，被譽為「日本近代短篇小說之父」。文筆不刻意雕琢，擅長描寫大自然與平民生活，著有《國木田獨步集》、《武藏野》。' },
+      { id: 'c10_2', lesson: 10, cat: 'analysis', prompt: '本文主旨與文末「哀傷」的雙重意涵', answer: '第一人稱少年成長小說，敘述岡本與志村從競爭嫉妒到因寫生結為摯友，多年後重遊故地得知志村已病故，「景物依舊，人事已非」，體悟「黑暗中也有歡欣，光明裡也有哀傷」的人生無常感懷。' },
+      { id: 'c10_3', lesson: 10, cat: 'analysis', prompt: '人物對比：岡本 vs. 志村（外表、個性、專長、人際）', answer: '①岡本：長相俊美、淘氣高傲好強、專長數學與畫畫、人緣極差。②志村：皮膚白皙、溫和穩重、專長畫畫、廣受歡迎。兩人性格形成鮮明對比。' },
+      { id: 'c10_4', lesson: 10, cat: 'analysis', prompt: '小說情節五階段與岡本心境變化', answer: '①緣起（1–5段）：嫉妒、討厭志村。②開展（6–9段）：自負→忐忑→看到志村畫作後驚訝萬分。③關鍵（10–12段）：捶胸頓足、羞憤哭泣。④轉折（13–18段）：寫生化解敵意，佩服志村才華成摯友。⑤尾聲（19–22段）：重遊野外悼念故友，悲慟不已。' },
+      { id: 'c10_5', lesson: 10, cat: 'vocab', prompt: '難詞注釋：恫嚇 / 獨占鰲頭 / 捶胸頓足 / 赫然 / 目眩神迷', answer: '①恫（ㄉㄨㄥˋ）嚇：恐嚇。②獨占鰲頭：科舉中狀元者，現指競賽獲第一名。③捶胸頓足：形容極為悲憤或悔恨。④赫然：吃驚的樣子。⑤目眩（ㄒㄩㄢˋ）神迷：所見景物令人驚異，眼睛昏花。' },
+      { id: 'c10_6', lesson: 10, cat: 'vocab', prompt: '難詞與成語：秘而不宣 / 秘訣 / 臨摹 / 籠罩 / 輟學 / 截然', answer: '①秘而不宣：保守秘密不肯宣布。②臨摹：照著書畫原本仿寫或仿畫。③籠（ㄌㄨㄥˊ）罩：覆蓋。④輟（ㄔㄨㄛˋ）學：中途停止學業。⑤截然：界限分明、完全不同的樣子。' }
+    ];
+
+    // 刷題題庫（結合課本讀後檢測站、應用練習與核心考點）
+    const QUIZ_QUESTIONS = [
+      // 第七課
+      {
+        id: 'q7_1', lesson: 7, type: 'mcq', source: '第七課 讀後檢測站 p.112',
+        question: '《張釋之執法》中，漢文帝起初質疑法律判決，而張釋之成功說服文帝的主要理由為何？',
+        options: ['(A) 民安所錯其手足', '(B) 一人犯蹕，當罰金', '(C) 且方其時，上使立誅之則已', '(D) 法者，天子所與天下公共也'],
+        answer: '(D) 法者，天子所與天下公共也',
+        explanation: '張釋之指出「法者，天子所與天下公共也」，強調法律是天子與天下人共同遵守的準則，不能因皇帝個人喜怒隨意加重刑罰。'
+      },
+      {
+        id: 'q7_2', lesson: 7, type: 'mcq', source: '第七課 讀後檢測站 p.112',
+        question: '下列文句，何者最能看出縣人驚動皇帝座車是「無心之過」？',
+        options: ['(A) 上行，出中渭橋', '(B) 縣人來，聞蹕，匿橋下', '(C) 久之，以為行已過，即出', '(D) 有一人從橋下走出，乘輿馬驚'],
+        answer: '(C) 久之，以為行已過，即出',
+        explanation: '縣人聽到管制（聞蹕）便先躲到橋下，過了很久以為皇帝隊伍已經走過才出來，可見並無蓄意衝撞之意。'
+      },
+      {
+        id: 'q7_3', lesson: 7, type: 'mcq', source: '第七課 讀後檢測站 p.112',
+        question: '文帝怒曰：「此人親驚吾馬，吾馬賴柔和，令他馬，固不敗傷我乎？而廷尉乃當之罰金！」話中有何言外之意？',
+        options: ['(A) 抱怨身邊侍衛不夠盡責', '(B) 讚美自己的馬非常溫馴', '(C) 認為應加重縣人的刑罰', '(D) 肯定延尉的斷案能力佳'],
+        answer: '(C) 認為應加重縣人的刑罰',
+        explanation: '文帝假設「如果換成別的馬，豈不是會摔傷我嗎？結果廷尉竟然只判他罰金！」言下之意就是認為判太輕、應該加重處罰。'
+      },
+      {
+        id: 'q7_4', lesson: 7, type: 'mcq', source: '第七課 讀後檢測站 p.112',
+        question: '文中漢文帝在「乘輿馬驚」、「廷尉乃當之罰金」、「廷尉當是也」三個時間點的情緒分別為何？',
+        options: ['(A) 驚恐 → 憤怒 → 平和', '(B) 憤怒 → 驚恐 → 平和', '(C) 平和 → 驚恐 → 憤怒', '(D) 驚奇 → 悲傷 → 憤怒'],
+        answer: '(A) 驚恐 → 憤怒 → 平和',
+        explanation: '馬匹受驚時「驚恐」；聽到只判罰金時「憤怒」；經過良久深思聽進張釋之建言後轉為「平和」理性。'
+      },
+      {
+        id: 'q7_5', lesson: 7, type: 'mcq', source: '第七課 應用練習 p.115',
+        question: '《戰國策》呂不韋與子楚對話中，子楚對呂不韋的態度有何轉變？',
+        options: ['(A) 從敬畏到信任', '(B) 從輕視到看重', '(C) 從親近到疏遠', '(D) 從尊重到冷淡'],
+        answer: '(B) 從輕視到看重',
+        explanation: '子楚一開始笑說「您還是先光耀自己的門庭，再來幫我吧！」表現輕視；後來聽懂呂不韋用意並促膝長談，轉為看重並願聽從其意見。'
+      },
+      {
+        id: 'q7_6', lesson: 7, type: 'mcq', source: '第七課 圖文閱讀 p.116–118',
+        question: '關於交通新制「行人優先區」的規定，下列敘述何者正確？',
+        options: ['(A) 行人必須靠路邊行走，不可穿越馬路', '(B) 車輛行駛時速不得超過 20 公里，且禁止按喇叭', '(C) 起終點標誌為圓形藍底白字圖案', '(D) 走斑馬線 100 公尺內仍可隨意穿越馬路'],
+        answer: '(B) 車輛行駛時速不得超過 20 公里，且禁止按喇叭',
+        explanation: '課本 p.116 指出：汽機車行經行人優先區時速不得超過 20 公里並禁止按喇叭；行人擁有最優先路權，不用靠邊行走；標誌為方形藍底白字及白色圖案。'
+      },
+      {
+        id: 'q7_7', lesson: 7, type: 'fill', source: '第七課 課文與注釋 p.108–110',
+        question: '【填充】《張釋之執法》中，張釋之說明法律是天子與天下人共同遵守的準則，原文為：「法者，天子所與天下〇〇也。」（請填二字）',
+        answer: '公共',
+        accept: ['公共'],
+        explanation: '原文：「法者，天子所與天下公共也。」'
+      },
+      {
+        id: 'q7_8', lesson: 7, type: 'fill', source: '第七課 語文充電站 p.119',
+        question: '【填充】古代車子兩輪之間的距離稱為「軌」，成語「重蹈〇〇」原指重新走上翻過車的老路，用來比喻不能吸取教訓而再犯同一錯誤。（請填二字）',
+        answer: '覆轍',
+        accept: ['覆轍'],
+        explanation: '課本 p.119 語文充電站：「重蹈覆轍」原指重新走上翻過車的老路。'
+      },
+
+      // 第八課
+      {
+        id: 'q8_1', lesson: 8, type: 'mcq', source: '第八課 讀後檢測站 p.130',
+        question: '《找尋失落的水源》一文的主旨為何？',
+        options: ['(A) 對水源地印象的驚異', '(B) 對大自然奧秘的感受', '(C) 人神交流感應的故事', '(D) 珍愛自然，取用有節'],
+        answer: '(D) 珍愛自然，取用有節',
+        explanation: '本文藉由老獵人找尋水源與父子對話，闡述原住民尊重自然、節制取用（「夠用就好」）的永續生活哲學。'
+      },
+      {
+        id: 'q8_2', lesson: 8, type: 'mcq', source: '第八課 讀後檢測站 p.130',
+        question: '祖父說：「自然從未啞過，只是我們一直在背離她而已，我們不敢用真實去面對她，我們脫離了與她的歸屬感，讓自己獨享一切。」這段話主要想表達什麼？',
+        options: ['(A) 族人離開故鄉，讓自然感到寂寞', '(B) 人們只知向自然索取卻忘了溝通', '(C) 自然生生不息，人類卻帶來浩劫', '(D) 面對自然被破壞，人們無能為力'],
+        answer: '(B) 人們只知向自然索取卻忘了溝通',
+        explanation: '大自然一直都在發聲與回應，是現代人一味索取、背離了與土地的連結與傾聽。'
+      },
+      {
+        id: 'q8_3', lesson: 8, type: 'mcq', source: '第八課 讀後檢測站 p.130',
+        question: '作者建議父親賣水，父親卻回應：「來到這裡飲用到水的人，才能喝到最甜、最有味道的水。」下列何者最能傳達其中涵義？',
+        options: ['(A) 這裡的水質比其他地方更為甘甜', '(B) 水源地的水量過少，無法包裝販售', '(C) 親自付出，才能享受到真正的美好', '(D) 水源是族人所有，銷售利益應共享'],
+        answer: '(C) 親自付出，才能享受到真正的美好',
+        explanation: '父親說「唯有付出才能知道享用、受益的感覺」，說明走入山林親自體會才能感受到甘甜與大地的親情。'
+      },
+      {
+        id: 'q8_4', lesson: 8, type: 'mcq', source: '第八課 讀後檢測站 p.130',
+        question: '根據老獵人找水源的故事，以下何者「無法」反映原住民族的生存智慧？',
+        options: ['(A) 以尊重、敬畏的態度珍惜水源', '(B) 深信全賴自身努力挖掘到水源', '(C) 利用竹管引水展現觀察與技術', '(D) 傳承與自然和諧共生的價值觀'],
+        answer: '(B) 深信全賴自身努力挖掘到水源',
+        explanation: '老獵人是順應樹木根部蓄水的自然原理，並虔誠向水源訴說心聲，並非只靠蠻力挖掘。'
+      },
+      {
+        id: 'q8_5', lesson: 8, type: 'mcq', source: '第八課 應用練習 p.133',
+        question: '根據課本應用練習排灣族與魯凱族的神話傳說，「百步蛇」在兩族的生活文化中具有何種重要涵義？',
+        options: ['(A) 是自然界極重要的狩獵者，維護獵場平衡', '(B) 能有效抗衡天災人禍，保護族人出入平安', '(C) 將其視為祖靈的信仰，受族人瞻仰與崇拜', '(D) 具吉祥寓意的裝飾品，僅見於喜慶場合中'],
+        answer: '(C) 將其視為祖靈的信仰，受族人瞻仰與崇拜',
+        explanation: '課本 p.132–133 指出：對排灣族而言百步蛇是祖靈化身；對魯凱族而言百步蛇是地位崇高的神祇，圖騰常見於祖靈柱上，受族人瞻仰敬拜。'
+      },
+      {
+        id: 'q8_6', lesson: 8, type: 'fill', source: '第八課 注釋 p.123',
+        question: '【填充】排灣族語「卡瑪」（kama）在漢語中是什麼稱謂？（請填二字）',
+        answer: '父親',
+        accept: ['父親', '爸爸'],
+        explanation: '課本 p.123 注釋②：卡瑪，排灣族語，音讀 kama，即父親。'
+      },
+
+      // 第九課
+      {
+        id: 'q9_1', lesson: 9, type: 'mcq', source: '第九課 讀後檢測站 p.141',
+        question: '《一棵開花的樹》一詩的主旨為何？',
+        options: ['(A) 否定「一見鍾情」的愛情', '(B) 歌頌無怨無悔的愛情令人動容', '(C) 花開花落、時光流逝的感嘆', '(D) 落花有意、流水無情的感傷'],
+        answer: '(D) 落花有意、流水無情的感傷',
+        explanation: '少女滿懷熱情盛開等待，對方卻無視地走過，呈現「落花有意、流水無情」的深沉失落與感傷。'
+      },
+      {
+        id: 'q9_2', lesson: 9, type: 'mcq', source: '第九課 讀後檢測站 p.141',
+        question: '「陽光下慎重地開滿了花／朵朵都是我前世的盼望」此詩句表達何種意旨？',
+        options: ['(A) 女子在陽光下嬌豔如花', '(B) 女子熱戀時的心花怒放', '(C) 女子竭盡心思吸引對方目光', '(D) 春光明媚，萬紫千紅的美景'],
+        answer: '(C) 女子竭盡心思吸引對方目光',
+        explanation: '「慎重地開滿了花」寫出少女盛裝熱情、虔誠盼望心儀對象注意的深情。'
+      },
+      {
+        id: 'q9_3', lesson: 9, type: 'mcq', source: '第九課 讀後檢測站 p.141',
+        question: '「在你身後落了一地的／朋友啊 那不是花瓣／是我凋零的心」這段詩句表達出何種心情？',
+        options: ['(A) 花落傷春的感慨', '(B) 期待落空的感傷', '(C) 對年華老去的感嘆', '(D) 對一事無成的懊悔'],
+        answer: '(B) 期待落空的感傷',
+        explanation: '對方無視走過後，滿樹繁花化為一地花瓣，象徵少女滿懷期待卻落空的心碎感傷。'
+      },
+      {
+        id: 'q9_4', lesson: 9, type: 'mcq', source: '第九課 讀後檢測站 p.141',
+        question: '「如何讓你遇見我／在我最美麗的時刻／為這／我已在佛前 求了五百年」流露出何種心緒？',
+        options: ['(A) 剛愎自用', '(B) 執迷不悟', '(C) 痴心妄想', '(D) 殷般期盼'],
+        answer: '(D) 殷般期盼',
+        explanation: '在佛前求了五百年，只為在最美麗的時刻與對方相遇，表現極為虔誠、殷切的期盼。'
+      },
+      {
+        id: 'q9_5', lesson: 9, type: 'mcq', source: '第九課 應用練習 p.144',
+        question: '蓉子〈傘〉：「一傘在握 開闔自如／闔則為竿為杖 開則為花為亭／亭中藏一個寧靜的我」，這段詩句的涵義為何？',
+        options: ['(A) 圓滿自足的生命情境在我掌握中', '(B) 世間苦樂決定於所處環境的優劣', '(C) 凡事逆來順受是處世的最高原則', '(D) 遭遇挫折時必須要有朋友的扶持'],
+        answer: '(A) 圓滿自足的生命情境在我掌握中',
+        explanation: '課本 p.144 解析：作者由傘的功能寫到內心的寧靜、怡然，暗喻無論處在順境、逆境都能收放自如、掌握圓滿自足的生命情境。'
+      },
+      {
+        id: 'q9_6', lesson: 9, type: 'fill', source: '第九課 課文賞析 p.140',
+        question: '【填充】席慕蓉《一棵開花的樹》全詩不著一個「〇」字，卻將少女渴求愛情的情懷刻畫得細膩感人。（請填一字）',
+        answer: '愛',
+        accept: ['愛'],
+        explanation: '課本 p.140 課文賞析：「全詩不著一個『愛』字，卻將少女渴求愛情的情懷刻畫得細膩感人。」'
+      },
+
+      // 第十課
+      {
+        id: 'q10_1', lesson: 10, type: 'mcq', source: '第十課 讀後檢測站 p.160',
+        question: '在《畫的哀傷》中，岡本對志村的態度變化依序為何？',
+        options: ['(A) 怨恨 → 友好 → 思念', '(B) 怨恨 → 思念 → 友好', '(C) 友好 → 怨恨 → 思念', '(D) 思念 → 怨恨 → 友好'],
+        answer: '(A) 怨恨 → 友好 → 思念',
+        explanation: '岡本起初因繪畫被超越而怨恨志村；後來在河畔一起寫生化解敵意成為摯友；多年後得知志村逝世，重遊舊地滿懷思念。'
+      },
+      {
+        id: 'q10_2', lesson: 10, type: 'mcq', source: '第十課 讀後檢測站 p.160',
+        question: '當岡本以志村為寫生對象時，為何先前對他的憎恨完全拋諸腦後？',
+        options: ['(A) 岡本需要志村的配合才能完成自己的作品', '(B) 岡本創作之時能以較客觀的態度欣賞志村', '(C) 岡本發現志村和自己都從寫生中提升畫技', '(D) 岡本受到志村的鼓勵而重拾對畫畫的信心'],
+        answer: '(B) 岡本創作之時能以較客觀的態度欣賞志村',
+        explanation: '課本 p.160 解析：岡本在觀察志村與周遭美景時，站在較客觀的立場觀察、不帶有成見，原本的憎恨便隨著專注創作而消失。'
+      },
+      {
+        id: 'q10_3', lesson: 10, type: 'mcq', source: '第十課 讀後檢測站 p.160',
+        question: '下列何者「最無法」看出岡本為超越志村所付出的努力？',
+        options: ['(A) 放學回家後，拚命看書臨摹', '(B) 到馬廄觀察馬的輪廓、陰影', '(C) 買完粉彩筆後衝到河邊練習', '(D) 積極打聽志村作品展的題材'],
+        answer: '(D) 積極打聽志村作品展的題材',
+        explanation: '積極打聽對方作品展的題材只是出於好奇猜測與好勝心理，並非增進自己繪畫實力的努力。'
+      },
+      {
+        id: 'q10_4', lesson: 10, type: 'mcq', source: '第十課 讀後檢測站 p.160',
+        question: '根據《畫的哀傷》，岡本在文末所感受到的「哀傷」與下列何者詩意最相近？',
+        options: ['(A) 同是天涯淪落人，相逢何必曾相識', '(B) 君埋泉下泥銷骨，我寄人間雪滿頭', '(C) 遙知兄弟登高處，遍插茱萸少一人', '(D) 勸君更盡一杯酒，西出陽關無故人'],
+        answer: '(B) 君埋泉下泥銷骨，我寄人間雪滿頭',
+        explanation: '白居易〈夢微之〉「君埋泉下泥銷骨，我寄人間雪滿頭」抒發好友已逝、自己獨留人世的悼亡哀傷，與岡本重遊野外悼念志村最相近。'
+      },
+      {
+        id: 'q10_5', lesson: 10, type: 'fill', source: '第十課 課文與注釋 p.150, 157',
+        question: '【填充】岡本在作品展看到志村的粉彩畫大受好評後，衝到河畔「〇〇頓足」放聲大哭，形容極為悲憤或悔恨的樣子。（請填二字）',
+        answer: '捶胸',
+        accept: ['捶胸'],
+        explanation: '課本 p.157 注釋③：捶胸頓足，搥打胸膛，以腳跺地，形容極為悲憤或悔恨的樣子。'
+      },
+      {
+        id: 'q10_6', lesson: 10, type: 'fill', source: '第十課 課文賞析 p.158',
+        question: '【填充】《畫的哀傷》文末岡本重遊寫生野外，風景依舊而摯友已逝，正反襯出「景物依舊，〇〇已非」的惆悵。（請填二字）',
+        answer: '人事',
+        accept: ['人事'],
+        explanation: '課本 p.158 課文賞析：「景物依舊，人事已非」的今昔之別，使內心的蒼涼更增添惆悵。'
+      }
+    ];
+
+    // 配對題庫（觀念／作者／注釋／名句配對）
+    const MATCH_PAIRS = [
+      // 第七課
+      { id: 'm7_1', lesson: 7, left: '司馬遷《史記》', right: '中國紀傳體之祖、通史之祖（共130篇）' },
+      { id: 'm7_2', lesson: 7, left: '蹕（ㄅㄧˋ）', right: '古代帝王出巡時禁止人車通行的交通管制' },
+      { id: 'm7_3', lesson: 7, left: '民安所「錯」其手足', right: '通「措」，安放的意思' },
+      { id: 'm7_4', lesson: 7, left: '法者，天子所與天下公共也', right: '法律是天子與天下人共同遵守的準則' },
+      { id: 'm7_5', lesson: 7, left: '車馬「轂」與「輻」', right: '轂是車輪中心圓木；輻是連接輪圈直木' },
+      // 第八課
+      { id: 'm8_1', lesson: 8, left: '亞榮隆・撒可努', right: '排灣族作家，著《山豬・飛鼠・撒可努》' },
+      { id: 'm8_2', lesson: 8, left: '排灣族語「卡瑪」（kama）', right: '父親的意思' },
+      { id: 'm8_3', lesson: 8, left: '排灣族語「上哇」（sanguaq）', right: '好吃的意思' },
+      { id: 'm8_4', lesson: 8, left: '自然從未啞過，只是我們一直在背離她', right: '人們只向自然索取卻忘了傾聽與尊重' },
+      { id: 'm8_5', lesson: 8, left: '老獵人「夠用就好」的哲學', right: '珍愛自然、節制取用與永續利用' },
+      // 第九課
+      { id: 'm9_1', lesson: 9, left: '席慕蓉《七里香》', right: '詩風輕柔飄逸，《一棵開花的樹》出處' },
+      { id: 'm9_2', lesson: 9, left: '塵緣', right: '世俗的緣分，詩中指愛情' },
+      { id: 'm9_3', lesson: 9, left: '在我最美麗的時刻／佛前求了五百年', right: '抒寫少女對愛情虔誠殷切的期盼' },
+      { id: 'm9_4', lesson: 9, left: '那不是花瓣／是我凋零的心', right: '期待落空、被無視後的失落傷感' },
+      { id: 'm9_5', lesson: 9, left: '蓉子〈傘〉「一傘在握，開闔自如」', right: '無論處在順境逆境都能收放自如' },
+      // 第十課
+      { id: 'm10_1', lesson: 10, left: '國木田獨步', right: '日本近代短篇小說之父，著《武藏野》' },
+      { id: 'm10_2', lesson: 10, left: '岡本的人物特質', right: '俊美、高傲好強、擅長數學與畫畫、人緣差' },
+      { id: 'm10_3', lesson: 10, left: '志村的人物特質', right: '皮膚白皙、溫和穩重、擅長畫畫、廣受歡迎' },
+      { id: 'm10_4', lesson: 10, left: '捶胸頓足', right: '形容極為悲憤或悔恨的樣子' },
+      { id: 'm10_5', lesson: 10, left: '黑暗中也有歡欣，光明裡也有哀傷', right: '重遊寫生故地悼友，體悟人生無常' }
+    ];
+
+    // 快問快答題庫
+    const BLITZ_POOL = [
+      { lesson: 7, q: '《史記》的體例屬於下列哪一種？', opts: ['紀傳體通史', '編年體斷代史'], ans: '紀傳體通史' },
+      { lesson: 7, q: '漢代主管司法的最高官吏稱為什麼？', opts: ['廷尉', '太史令'], ans: '廷尉' },
+      { lesson: 7, q: '「屬之廷尉」的「屬」字讀音與意思為何？', opts: ['ㄓㄨˇ，交付', 'ㄕㄨˇ，屬於'], ans: 'ㄓㄨˇ，交付' },
+      { lesson: 7, q: '漢文帝最後為什麼接受張釋之的判決？', opts: ['認同法律應天子與天下共守', '怕大臣在朝堂上集體抗議'], ans: '認同法律應天子與天下共守' },
+      { lesson: 7, q: '汽機車行經「行人優先區」時速上限是多少？', opts: ['20 公里且禁按喇叭', '40 公里可短按喇叭'], ans: '20 公里且禁按喇叭' },
+      { lesson: 8, q: '《找尋失落的水源》作者是哪一族原住民？', opts: ['排灣族', '泰雅族'], ans: '排灣族' },
+      { lesson: 8, q: '排灣族語「卡瑪」（kama）是什麼意思？', opts: ['父親', '祖父'], ans: '父親' },
+      { lesson: 8, q: '老獵人引水的水管是用什麼材料做的？', opts: ['剖半的桂竹管', '塑膠水管'], ans: '剖半的桂竹管' },
+      { lesson: 8, q: '父親為什麼拒絕把水源地的水拿去賣？', opts: ['唯有親自付出才能體會甘甜與親情', '因為竹管水流太小裝不滿瓶子'], ans: '唯有親自付出才能體會甘甜與親情' },
+      { lesson: 9, q: '《一棵開花的樹》選自席慕蓉哪一本詩集？', opts: ['《七里香》', '《無怨的青春》'], ans: '《七里香》' },
+      { lesson: 9, q: '《一棵開花的樹》全詩總共出現幾個「愛」字？', opts: ['0 個（全詩不著一愛字）', '3 個（每節各有一個）'], ans: '0 個（全詩不著一愛字）' },
+      { lesson: 9, q: '「落了一地的花瓣」在詩中象徵什麼？', opts: ['少女凋零傷感的心', '春天結束的喜悅'], ans: '少女凋零傷感的心' },
+      { lesson: 10, q: '《畫的哀傷》作者國木田獨步是哪一國作家？', opts: ['日本', '韓國'], ans: '日本' },
+      { lesson: 10, q: '作品展中，志村畫了什麼題材贏得大家讚賞？', opts: ['哥倫布粉彩肖像畫', '水車鉛筆素描'], ans: '哥倫布粉彩肖像畫' },
+      { lesson: 10, q: '岡本與志村是在哪裡寫生時化解敵意成為摯友？', opts: ['河畔舊水車旁', '學校美術教室'], ans: '河畔舊水車旁' },
+      { lesson: 10, q: '二十歲那年岡本回故鄉，得知志村發生了什麼事？', opts: ['十七歲那年就病故了', '到東京成為知名畫家'], ans: '十七歲那年就病故了' }
+    ];
+
+    // ==================== 狀態管理與 localStorage ====================
+    const STORAGE_KEY = 'cn2a_l7_l10_state_v1';
+    let appState = loadState();
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          return {
+            selectedLessons: Array.isArray(parsed.selectedLessons) && parsed.selectedLessons.length ? parsed.selectedLessons : [7, 8, 9, 10],
+            masteredIds: Array.isArray(parsed.masteredIds) ? parsed.masteredIds : [],
+            wrongIds: Array.isArray(parsed.wrongIds) ? parsed.wrongIds : [],
+            totalAnswered: Number(parsed.totalAnswered) || 0,
+            totalCorrect: Number(parsed.totalCorrect) || 0
+          };
+        }
+      } catch (e) {}
+      return {
+        selectedLessons: [7, 8, 9, 10],
+        masteredIds: [],
+        wrongIds: [],
+        totalAnswered: 0,
+        totalCorrect: 0
+      };
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (e) {}
+      updateHeaderStats();
+    }
+
+    function updateHeaderStats() {
+      const filteredCards = STUDY_CARDS.filter(c => appState.selectedLessons.includes(c.lesson));
+      const masteredInScope = filteredCards.filter(c => appState.masteredIds.includes(c.id)).length;
+      document.getElementById('statMastered').textContent = `${masteredInScope}/${filteredCards.length}`;
+
+      const acc = appState.totalAnswered > 0
+        ? Math.round((appState.totalCorrect / appState.totalAnswered) * 100) + '%'
+        : '--%';
+      document.getElementById('statAccuracy').textContent = acc;
+
+      const wrongInScope = QUIZ_QUESTIONS.filter(q => appState.selectedLessons.includes(q.lesson) && appState.wrongIds.includes(q.id)).length;
+      document.getElementById('statWrongCount').textContent = wrongInScope;
+      document.getElementById('wrongBadgeNum').textContent = wrongInScope;
+    }
+
+    // ==================== 多單元複選列 ====================
+    function renderUnitPills() {
+      const container = document.getElementById('unitPills');
+      container.innerHTML = LESSONS.map(l => {
+        const isSelected = appState.selectedLessons.includes(l.id);
+        return `
+          <button class="unit-pill ${isSelected ? 'selected' : ''}" onclick="toggleLesson(${l.id})">
+            <div class="unit-pill-main">
+              <span class="unit-pill-title">${l.short}《${l.title}》</span>
+              <span class="unit-pill-sub">${l.author} ・ ${l.pages}</span>
+            </div>
+            <span class="check-circle">${isSelected ? '✓' : ''}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function toggleLesson(id) {
+      const idx = appState.selectedLessons.indexOf(id);
+      if (idx >= 0) {
+        if (appState.selectedLessons.length <= 1) {
+          // 至少保留 1 課
+          return;
+        }
+        appState.selectedLessons.splice(idx, 1);
+      } else {
+        appState.selectedLessons.push(id);
+        appState.selectedLessons.sort((a, b) => a - b);
+      }
+      onLessonSelectionChanged();
+    }
+
+    function selectAllLessons() {
+      appState.selectedLessons = [7, 8, 9, 10];
+      onLessonSelectionChanged();
+    }
+
+    function selectSingleLesson(id) {
+      appState.selectedLessons = [id];
+      onLessonSelectionChanged();
+    }
+
+    function onLessonSelectionChanged() {
+      saveState();
+      renderUnitPills();
+      renderStudyCards();
+      rebuildQuizPool();
+      initMatchRound();
+      if (blitzTimer) stopBlitz();
+    }
+
+    // ==================== 模式切換 ====================
+    let currentMode = 'cards';
+    function switchMode(mode) {
+      currentMode = mode;
+      document.querySelectorAll('.mode-tab').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.mode === mode);
+      });
+      document.querySelectorAll('.mode-section').forEach(sec => {
+        sec.classList.toggle('active', sec.id === 'mode-' + mode);
+      });
+      if (mode === 'arena' && arenaSub === 'match') {
+        initMatchRound();
+      }
+    }
+
+    // ==================== 模式 1：重點整理＋遮罩自測卡 ====================
+    let currentCardCat = 'all';
+    let defaultMasked = false;
+    const cardMaskMap = {}; // id -> boolean
+
+    const CAT_NAMES = {
+      author: '作者題解',
+      analysis: '課文主旨與賞析',
+      vocab: '形音義與注釋'
+    };
+
+    function setCardCategory(cat) {
+      currentCardCat = cat;
+      document.querySelectorAll('#catFilters .pill-filter').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.cat === cat);
+      });
+      renderStudyCards();
+    }
+
+    function setAllCardsMask(masked) {
+      defaultMasked = masked;
+      STUDY_CARDS.forEach(c => {
+        cardMaskMap[c.id] = masked;
+      });
+      renderStudyCards();
+    }
+
+    function toggleCardMask(id) {
+      cardMaskMap[id] = !cardMaskMap[id];
+      const box = document.getElementById('mask_' + id);
+      if (box) box.classList.toggle('masked', cardMaskMap[id]);
+    }
+
+    function toggleMastered(id, ev) {
+      ev.stopPropagation();
+      const idx = appState.masteredIds.indexOf(id);
+      if (idx >= 0) {
+        appState.masteredIds.splice(idx, 1);
+      } else {
+        appState.masteredIds.push(id);
+      }
+      saveState();
+      renderStudyCards();
+    }
+
+    function renderStudyCards() {
+      const grid = document.getElementById('cardsGrid');
+      let list = STUDY_CARDS.filter(c => appState.selectedLessons.includes(c.lesson));
+
+      if (currentCardCat === 'unmastered') {
+        list = list.filter(c => !appState.masteredIds.includes(c.id));
+      } else if (currentCardCat !== 'all') {
+        list = list.filter(c => c.cat === currentCardCat);
+      }
+
+      if (!list.length) {
+        grid.innerHTML = `<div class="empty-state" style="grid-column:1/-1;">目前篩選條件下沒有重點卡片（太厲害了，可能都熟記完畢囉！試試切換「全部重點」）。</div>`;
+        return;
+      }
+
+      grid.innerHTML = list.map(c => {
+        const lessonObj = LESSONS.find(l => l.id === c.lesson);
+        const isMastered = appState.masteredIds.includes(c.id);
+        const isMasked = cardMaskMap[c.id] !== undefined ? cardMaskMap[c.id] : defaultMasked;
+        return `
+          <article class="study-card ${isMastered ? 'mastered' : ''}">
+            <div class="card-meta">
+              <div class="card-tags">
+                <span class="tag-lesson">${lessonObj.short}《${lessonObj.title}》</span>
+                <span class="tag-cat">${CAT_NAMES[c.cat]}</span>
+              </div>
+              <button class="master-btn" onclick="toggleMastered('${c.id}', event)">
+                ${isMastered ? '✓ 已熟記' : '標記熟記'}
+              </button>
+            </div>
+            <div class="card-prompt">${c.prompt}</div>
+            <div class="mask-box ${isMasked ? 'masked' : ''}" id="mask_${c.id}" onclick="toggleCardMask('${c.id}')">
+              <div class="mask-answer">${c.answer}</div>
+              <div class="mask-overlay-hint">👆 點擊顯示答案／重點</div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    // ==================== 模式 2：選擇題／填充題刷題挑戰 ====================
+    let quizTypeFilter = 'all'; // 'all' | 'mcq' | 'fill'
+    let quizWrongOnly = false;
+    let quizPool = [];
+    let quizIndex = 0;
+    let quizAnswered = false;
+    let sessionScore = 0;
+
+    function shuffle(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function setQuizTypeFilter(type) {
+      quizTypeFilter = type;
+      document.getElementById('quizTypeAll').classList.toggle('active', type === 'all');
+      document.getElementById('quizTypeMcq').classList.toggle('active', type === 'mcq');
+      document.getElementById('quizTypeFill').classList.toggle('active', type === 'fill');
+      rebuildQuizPool();
+    }
+
+    function toggleWrongOnly() {
+      quizWrongOnly = !quizWrongOnly;
+      document.getElementById('quizOnlyWrongBtn').classList.toggle('active', quizWrongOnly);
+      rebuildQuizPool();
+    }
+
+    function clearWrongHistory() {
+      appState.wrongIds = [];
+      appState.totalAnswered = 0;
+      appState.totalCorrect = 0;
+      saveState();
+      if (quizWrongOnly) {
+        quizWrongOnly = false;
+        document.getElementById('quizOnlyWrongBtn').classList.remove('active');
+      }
+      rebuildQuizPool();
+    }
+
+    function rebuildQuizPool() {
+      let filtered = QUIZ_QUESTIONS.filter(q => appState.selectedLessons.includes(q.lesson));
+      if (quizTypeFilter !== 'all') {
+        filtered = filtered.filter(q => q.type === quizTypeFilter);
+      }
+      if (quizWrongOnly) {
+        filtered = filtered.filter(q => appState.wrongIds.includes(q.id));
+      }
+      quizPool = shuffle(filtered);
+      quizIndex = 0;
+      quizAnswered = false;
+      sessionScore = 0;
+      renderCurrentQuestion();
+    }
+
+    function renderCurrentQuestion() {
+      const container = document.getElementById('quizContainer');
+
+      if (!quizPool.length) {
+        container.innerHTML = `
+          <div class="empty-state">
+            ${quizWrongOnly
+              ? '🎉 太棒了！所選課次目前沒有答錯的題目，點上方「只練錯題」可切回全部題庫。'
+              : '目前篩選條件下沒有題目，請調整題型或勾選更多課次。'}
+          </div>`;
+        return;
+      }
+
+      if (quizIndex >= quizPool.length) {
+        const pct = Math.round((sessionScore / quizPool.length) * 100);
+        container.innerHTML = `
+          <div class="quiz-card" style="text-align:center;">
+            <div style="font-size:1.5rem;font-weight:900;color:var(--accent);">🏆 本輪刷題完成！</div>
+            <div style="font-size:1.1rem;font-weight:800;">答對 ${sessionScore} / ${quizPool.length} 題（本輪正確率 ${pct}%）</div>
+            <p style="color:var(--muted);margin:0;">答錯的題目已自動收入「🔥 只練錯題」，考前可專門複習不熟的考點。</p>
+            <div style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:8px;">
+              <button class="action-btn green" onclick="rebuildQuizPool()">🔄 再刷一輪</button>
+              ${appState.wrongIds.length ? `<button class="action-btn rose" onclick="if(!quizWrongOnly) toggleWrongOnly();">🔥 馬上複習錯題</button>` : ''}
+            </div>
+          </div>`;
+        return;
+      }
+
+      const q = quizPool[quizIndex];
+      const lessonObj = LESSONS.find(l => l.id === q.lesson);
+      const progressPct = Math.round(((quizIndex) / quizPool.length) * 100);
+
+      let inputHtml = '';
+      if (q.type === 'mcq') {
+        inputHtml = `
+          <div class="options-list">
+            ${q.options.map((opt, i) => `
+              <button class="opt-btn" id="opt_${i}" onclick="submitMcq(${i})">${opt}</button>
+            `).join('')}
+          </div>`;
+      } else {
+        inputHtml = `
+          <div class="fill-wrap">
+            <input type="text" class="fill-input" id="fillInput" placeholder="請輸入答案（例如：公共）..." onkeydown="if(event.key==='Enter') submitFill()" />
+            <button class="action-btn green" style="padding:12px 20px;font-size:0.95rem;" onclick="submitFill()">送出答案</button>
+          </div>`;
+      }
+
+      container.innerHTML = `
+        <div class="quiz-card">
+          <div class="progress-wrap">
+            <div class="progress-info">
+              <span>第 ${quizIndex + 1} / ${quizPool.length} 題</span>
+              <span>本輪得分：${sessionScore} 分</span>
+            </div>
+            <div class="progress-track"><div class="progress-fill" style="width:${progressPct}%"></div></div>
+          </div>
+
+          <div class="quiz-q-header">
+            <span class="tag-lesson">${lessonObj.short}《${lessonObj.title}》</span>
+            <span class="tag-cat">${q.type === 'mcq' ? '單選題' : '填充題'}</span>
+            <span class="tag-cat">${q.source}</span>
+          </div>
+
+          <div class="quiz-question">${q.question}</div>
+
+          ${inputHtml}
+
+          <div class="feedback-box" id="quizFeedback">
+            <div class="feedback-title" id="fbTitle"></div>
+            <div id="fbBody"></div>
+          </div>
+
+          <div class="quiz-footer">
+            <span style="font-size:0.8rem;color:var(--muted);">作答後即時顯示課本解析</span>
+            <button class="action-btn" id="nextQBtn" style="display:none;padding:9px 20px;" onclick="nextQuestion()">下一題 ➜</button>
+          </div>
+        </div>
+      `;
+
+      if (q.type === 'fill') {
+        setTimeout(() => {
+          const inp = document.getElementById('fillInput');
+          if (inp) inp.focus();
+        }, 50);
+      }
+    }
+
+    function recordQuizResult(q, isCorrect) {
+      appState.totalAnswered += 1;
+      if (isCorrect) {
+        appState.totalCorrect += 1;
+        sessionScore += 1;
+        appState.wrongIds = appState.wrongIds.filter(id => id !== q.id);
+      } else if (!appState.wrongIds.includes(q.id)) {
+        appState.wrongIds.push(q.id);
+      }
+      saveState();
+    }
+
+    function submitMcq(chosenIdx) {
+      if (quizAnswered) return;
+      quizAnswered = true;
+      const q = quizPool[quizIndex];
+      const chosenText = q.options[chosenIdx];
+      const isCorrect = chosenText === q.answer;
+
+      q.options.forEach((opt, i) => {
+        const btn = document.getElementById('opt_' + i);
+        btn.disabled = true;
+        if (opt === q.answer) btn.classList.add('correct');
+        else if (i === chosenIdx && !isCorrect) btn.classList.add('wrong');
+      });
+
+      recordQuizResult(q, isCorrect);
+      showQuizFeedback(isCorrect, q.answer, q.explanation);
+    }
+
+    function submitFill() {
+      if (quizAnswered) return;
+      const inp = document.getElementById('fillInput');
+      if (!inp) return;
+      const userVal = inp.value.trim();
+      if (!userVal) return;
+
+      quizAnswered = true;
+      inp.disabled = true;
+      const q = quizPool[quizIndex];
+      const validList = (q.accept || [q.answer]).map(s => s.trim());
+      const isCorrect = validList.includes(userVal);
+
+      recordQuizResult(q, isCorrect);
+      showQuizFeedback(isCorrect, q.answer, q.explanation);
+    }
+
+    function showQuizFeedback(isCorrect, correctAns, explanation) {
+      const fb = document.getElementById('quizFeedback');
+      fb.classList.add('show', isCorrect ? 'ok' : 'bad');
+      document.getElementById('fbTitle').textContent = isCorrect
+        ? '✅ 答對了！觀念非常清楚！'
+        : `❌ 答錯囉！正確答案是：${correctAns}`;
+      document.getElementById('fbBody').textContent = `📖 課本解析：${explanation}`;
+      document.getElementById('nextQBtn').style.display = 'inline-block';
+    }
+
+    function nextQuestion() {
+      quizIndex += 1;
+      quizAnswered = false;
+      renderCurrentQuestion();
+    }
+
+    // ==================== 模式 3A：觀念／字詞配對 ====================
+    let arenaSub = 'match';
+    let matchRoundPairs = [];
+    let selectedLeftId = null;
+    let matchedCount = 0;
+    let matchStartTime = 0;
+    let matchTimerInterval = null;
+
+    function switchArenaSub(sub) {
+      arenaSub = sub;
+      document.getElementById('subMatchBtn').classList.toggle('active', sub === 'match');
+      document.getElementById('subBlitzBtn').classList.toggle('active', sub === 'blitz');
+      document.getElementById('arena-match').style.display = sub === 'match' ? 'block' : 'none';
+      document.getElementById('arena-blitz').style.display = sub === 'blitz' ? 'block' : 'none';
+      document.getElementById('arenaRightControls').style.display = sub === 'match' ? 'flex' : 'none';
+      if (sub === 'match') {
+        if (blitzTimer) stopBlitz();
+        initMatchRound();
+      } else {
+        clearInterval(matchTimerInterval);
+      }
+    }
+
+    function initMatchRound() {
+      clearInterval(matchTimerInterval);
+      document.getElementById('matchCompleteBanner').style.display = 'none';
+      selectedLeftId = null;
+      matchedCount = 0;
+
+      const available = MATCH_PAIRS.filter(p => appState.selectedLessons.includes(p.lesson));
+      matchRoundPairs = shuffle(available).slice(0, 6);
+
+      const leftItems = shuffle(matchRoundPairs.map(p => ({ id: p.id, text: p.left })));
+      const rightItems = shuffle(matchRoundPairs.map(p => ({ id: p.id, text: p.right })));
+
+      document.getElementById('matchLeftCol').innerHTML = leftItems.map(item => `
+        <button class="match-item" id="mL_${item.id}" onclick="selectMatchLeft('${item.id}')">${item.text}</button>
+      `).join('');
+
+      document.getElementById('matchRightCol').innerHTML = rightItems.map(item => `
+        <button class="match-item" id="mR_${item.id}" onclick="selectMatchRight('${item.id}')">${item.text}</button>
+      `).join('');
+
+      matchStartTime = Date.now();
+      document.getElementById('matchTimerText').textContent = '耗時：0 秒';
+      matchTimerInterval = setInterval(() => {
+        const sec = Math.floor((Date.now() - matchStartTime) / 1000);
+        document.getElementById('matchTimerText').textContent = `耗時：${sec} 秒`;
+      }, 500);
+    }
+
+    function selectMatchLeft(id) {
+      const el = document.getElementById('mL_' + id);
+      if (!el || el.classList.contains('matched')) return;
+      document.querySelectorAll('#matchLeftCol .match-item').forEach(b => b.classList.remove('selected'));
+      el.classList.add('selected');
+      selectedLeftId = id;
+    }
+
+    function selectMatchRight(rightId) {
+      const rightEl = document.getElementById('mR_' + rightId);
+      if (!rightEl || rightEl.classList.contains('matched') || !selectedLeftId) return;
+
+      const leftEl = document.getElementById('mL_' + selectedLeftId);
+      if (selectedLeftId === rightId) {
+        leftEl.classList.remove('selected');
+        leftEl.classList.add('matched');
+        rightEl.classList.add('matched');
+        selectedLeftId = null;
+        matchedCount += 1;
+
+        if (matchedCount === matchRoundPairs.length) {
+          clearInterval(matchTimerInterval);
+          const totalSec = Math.max(1, Math.floor((Date.now() - matchStartTime) / 1000));
+          document.getElementById('matchSummaryText').textContent = `完成時間：${totalSec} 秒，所有字詞與課文核心都配對正確！`;
+          document.getElementById('matchCompleteBanner').style.display = 'flex';
+        }
+      } else {
+        rightEl.classList.add('shake');
+        leftEl.classList.add('shake');
+        setTimeout(() => {
+          rightEl.classList.remove('shake');
+          leftEl.classList.remove('shake', 'selected');
+          selectedLeftId = null;
+        }, 340);
+      }
+    }
+
+    // ==================== 模式 3B：60 秒快問快答 ====================
+    let blitzTimer = null;
+    let blitzTimeLeft = 60;
+    let blitzScore = 0;
+    let blitzCombo = 0;
+    let currentBlitzQ = null;
+    let blitzQueue = [];
+
+    function startBlitz() {
+      clearInterval(blitzTimer);
+      blitzTimeLeft = 60;
+      blitzScore = 0;
+      blitzCombo = 0;
+      blitzQueue = [];
+      document.getElementById('blitzTime').textContent = '60s';
+      document.getElementById('blitzScore').textContent = '0';
+      document.getElementById('blitzCombo').textContent = '0 🔥';
+      document.getElementById('blitzStartWrap').style.display = 'none';
+      document.getElementById('blitzOptions').style.display = 'grid';
+
+      nextBlitzQuestion();
+      blitzTimer = setInterval(() => {
+        blitzTimeLeft -= 1;
+        document.getElementById('blitzTime').textContent = `${blitzTimeLeft}s`;
+        if (blitzTimeLeft <= 0) {
+          stopBlitz();
+        }
+      }, 1000);
+    }
+
+    function stopBlitz() {
+      clearInterval(blitzTimer);
+      blitzTimer = null;
+      document.getElementById('blitzOptions').style.display = 'none';
+      document.getElementById('blitzStartWrap').style.display = 'block';
+      document.getElementById('blitzQuestion').textContent = `⏰ 時間到！本局最終得分：${blitzScore} 分！`;
+    }
+
+    function nextBlitzQuestion() {
+      if (!blitzQueue.length) {
+        const pool = BLITZ_POOL.filter(item => appState.selectedLessons.includes(item.lesson));
+        blitzQueue = shuffle(pool);
+      }
+      currentBlitzQ = blitzQueue.pop();
+      const lessonObj = LESSONS.find(l => l.id === currentBlitzQ.lesson);
+      document.getElementById('blitzQuestion').innerHTML =
+        `<div style="font-size:0.8rem;color:var(--accent);margin-bottom:6px;">${lessonObj.short}《${lessonObj.title}》</div>${currentBlitzQ.q}`;
+
+      const opts = shuffle(currentBlitzQ.opts);
+      document.getElementById('blitzOptions').innerHTML = opts.map(opt => `
+        <button class="opt-btn" style="justify-content:center;text-align:center;" onclick="answerBlitz(this, '${opt.replace(/'/g, "\\'")}')">${opt}</button>
+      `).join('');
+    }
+
+    function answerBlitz(btn, chosen) {
+      if (!blitzTimer || !currentBlitzQ) return;
+      const isRight = chosen === currentBlitzQ.ans;
+      if (isRight) {
+        blitzCombo += 1;
+        blitzScore += 10 + Math.min(blitzCombo * 2, 10);
+        btn.classList.add('correct');
+      } else {
+        blitzCombo = 0;
+        btn.classList.add('wrong');
+      }
+      document.getElementById('blitzScore').textContent = blitzScore;
+      document.getElementById('blitzCombo').textContent = `${blitzCombo} 🔥`;
+      setTimeout(nextBlitzQuestion, 240);
+    }
+
+    // ==================== 初始化 ====================
+    updateHeaderStats();
+    renderUnitPills();
+    renderStudyCards();
+    rebuildQuizPool();
+    initMatchRound();
+  </script>
+</body>
+</html>
