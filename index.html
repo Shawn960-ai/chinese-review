@@ -3,1786 +3,897 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <title>國文 2 上｜第七～十課互動複習中心</title>
+  <title>國文 2 上｜第七～十課 超大題庫互動複習中心（320+題）</title>
   <style>
     :root {
       --bg: #07090e;
       --surface: rgba(255, 255, 255, 0.055);
-      --surface-strong: rgba(255, 255, 255, 0.09);
-      --surface-hover: rgba(255, 255, 255, 0.13);
+      --surface-hover: rgba(255, 255, 255, 0.11);
       --border: rgba(255, 255, 255, 0.12);
       --text: #f8fafc;
       --muted: #94a3b8;
       --accent: #38bdf8;
       --accent-soft: rgba(56, 189, 248, 0.18);
       --green: #22c55e;
-      --green-soft: rgba(34, 197, 94, 0.18);
       --amber: #fbbf24;
-      --amber-soft: rgba(251, 191, 36, 0.18);
       --rose: #fb7185;
-      --rose-soft: rgba(251, 113, 133, 0.18);
       --purple: #a78bfa;
     }
-
-    * {
-      box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
-    }
-
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     body {
-      margin: 0;
-      min-height: 100dvh;
-      background:
-        radial-gradient(circle at 15% 8%, rgba(56, 189, 248, 0.16), transparent 42%),
-        radial-gradient(circle at 85% 12%, rgba(167, 139, 250, 0.14), transparent 44%),
-        radial-gradient(circle at 50% 95%, rgba(251, 191, 36, 0.08), transparent 45%),
-        var(--bg);
+      margin: 0; min-height: 100dvh;
+      background: radial-gradient(circle at 18% 8%, rgba(56, 189, 248, 0.15), transparent 42%),
+                  radial-gradient(circle at 82% 12%, rgba(167, 139, 250, 0.14), transparent 42%), var(--bg);
       color: var(--text);
-      font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
-      padding: calc(env(safe-area-inset-top, 12px) + 12px) 16px calc(env(safe-area-inset-bottom, 16px) + 28px);
-      line-height: 1.6;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      padding: calc(env(safe-area-inset-top, 12px) + 12px) 16px calc(env(safe-area-inset-bottom, 16px) + 24px);
     }
-
-    .app-shell {
-      max-width: 1040px;
-      margin: 0 auto;
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
+    .container { max-width: 1040px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px; }
+    .header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+    .header h1 { margin: 0; font-size: clamp(1.35rem, 3.2vw, 1.85rem); font-weight: 900; }
+    .header p { margin: 4px 0 0; font-size: 0.85rem; color: var(--muted); }
+    .stats-pill {
+      background: var(--surface); border: 1px solid var(--border); padding: 8px 14px;
+      border-radius: 999px; font-size: 0.84rem; font-weight: 700; display: flex; gap: 12px;
     }
-
-    /* 頂部標題與統計 */
-    .header-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 24px;
-      padding: 18px 20px;
-      backdrop-filter: blur(16px);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 12px;
+    .panel {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 20px;
+      padding: 16px; backdrop-filter: blur(14px);
     }
-
-    .header-title h1 {
-      margin: 0;
-      font-size: clamp(1.3rem, 3.2vw, 1.8rem);
-      font-weight: 900;
-      letter-spacing: 0.03em;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .header-title p {
-      margin: 4px 0 0;
-      font-size: 0.86rem;
-      color: var(--muted);
-    }
-
-    .header-stats {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .stat-chip {
-      background: rgba(0, 0, 0, 0.32);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 8px 14px;
-      text-align: center;
-      min-width: 86px;
-    }
-
-    .stat-chip .num {
-      font-size: 1.15rem;
-      font-weight: 900;
-      color: var(--accent);
-      font-variant-numeric: tabular-nums;
-    }
-
-    .stat-chip .lbl {
-      font-size: 0.74rem;
-      color: var(--muted);
-    }
-
-    /* 多單元複選列 */
-    .unit-panel {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 22px;
-      padding: 14px 18px;
-      backdrop-filter: blur(16px);
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .unit-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .unit-label {
-      font-size: 0.9rem;
-      font-weight: 800;
-      color: var(--amber);
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .unit-helpers {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
+    .unit-bar-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; flex-wrap: wrap; gap: 8px; }
+    .unit-bar-title { font-size: 0.92rem; font-weight: 800; color: var(--amber); }
     .mini-btn {
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid var(--border);
-      color: var(--text);
-      padding: 5px 12px;
-      border-radius: 999px;
-      font-size: 0.8rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: 0.15s;
+      background: var(--surface-hover); border: 1px solid var(--border); color: var(--text);
+      padding: 5px 12px; border-radius: 999px; font-size: 0.8rem; font-weight: 700; cursor: pointer;
     }
-
-    .mini-btn:hover { background: var(--surface-hover); }
-    .mini-btn:active { transform: scale(0.96); }
-
-    .unit-pills {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 10px;
+    .unit-chips { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 8px; }
+    .unit-chip {
+      background: rgba(0, 0, 0, 0.28); border: 1px solid var(--border); border-radius: 14px;
+      padding: 10px 12px; cursor: pointer; display: flex; align-items: center; gap: 10px; transition: 0.15s;
     }
-
-    @media (max-width: 820px) {
-      .unit-pills {
-        grid-template-columns: repeat(2, 1fr);
-      }
+    .unit-chip.selected { border-color: var(--accent); background: var(--accent-soft); }
+    .check-box {
+      width: 20px; height: 20px; border-radius: 6px; border: 2px solid var(--muted);
+      display: flex; align-items: center; justify-content: center; font-size: 0.8rem; font-weight: 900; flex-shrink: 0;
     }
-
-    @media (max-width: 460px) {
-      .unit-pills {
-        grid-template-columns: 1fr;
-      }
+    .unit-chip.selected .check-box { background: var(--accent); border-color: var(--accent); color: #050608; }
+    .unit-meta { display: flex; flex-direction: column; }
+    .unit-name { font-size: 0.92rem; font-weight: 800; }
+    .unit-sub { font-size: 0.75rem; color: var(--muted); }
+    .mode-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    @media (max-width: 640px) { .mode-tabs { grid-template-columns: 1fr; } }
+    .tab-btn {
+      background: var(--surface); border: 1px solid var(--border); color: var(--muted);
+      padding: 12px; border-radius: 16px; font-size: 0.92rem; font-weight: 800; cursor: pointer; text-align: center;
     }
-
-    .unit-pill {
-      background: rgba(0, 0, 0, 0.28);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 11px 14px;
-      color: var(--muted);
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      text-align: left;
-      transition: 0.18s;
-      user-select: none;
-    }
-
-    .unit-pill.selected {
-      background: var(--accent-soft);
-      border-color: var(--accent);
-      color: var(--text);
-      box-shadow: 0 0 18px rgba(56, 189, 248, 0.15);
-    }
-
-    .unit-pill-main {
-      display: flex;
-      flex-direction: column;
-    }
-
-    .unit-pill-title {
-      font-size: 0.94rem;
-      font-weight: 800;
-    }
-
-    .unit-pill-sub {
-      font-size: 0.75rem;
-      opacity: 0.8;
-    }
-
-    .check-circle {
-      width: 22px;
-      height: 22px;
-      border-radius: 50%;
-      border: 2px solid var(--border);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 0.78rem;
-      font-weight: 900;
-      flex-shrink: 0;
-    }
-
-    .unit-pill.selected .check-circle {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: #050608;
-    }
-
-    /* 主模式切換分頁 */
-    .mode-tabs {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 6px;
-    }
-
-    @media (max-width: 640px) {
-      .mode-tabs {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .mode-tab {
-      background: transparent;
-      border: 1px solid transparent;
-      color: var(--muted);
-      padding: 12px 14px;
-      border-radius: 15px;
-      font-size: 0.95rem;
-      font-weight: 800;
-      cursor: pointer;
-      transition: 0.18s;
-    }
-
-    .mode-tab:hover {
-      color: var(--text);
-      background: rgba(255, 255, 255, 0.04);
-    }
-
-    .mode-tab.active {
-      background: linear-gradient(135deg, rgba(56, 189, 248, 0.24), rgba(167, 139, 250, 0.22));
-      border-color: rgba(56, 189, 248, 0.5);
-      color: var(--text);
-      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
-    }
-
-    .mode-section {
-      display: none;
-      flex-direction: column;
-      gap: 14px;
-    }
-
-    .mode-section.active {
-      display: flex;
-    }
-
-    /* 通用控制條 */
-    .toolbar {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 12px 16px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-
-    .filter-group {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      align-items: center;
-    }
-
-    .pill-filter {
-      background: rgba(0, 0, 0, 0.28);
-      border: 1px solid var(--border);
-      color: var(--muted);
-      padding: 6px 13px;
-      border-radius: 999px;
-      font-size: 0.83rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: 0.15s;
-    }
-
-    .pill-filter.active {
-      background: var(--amber-soft);
-      border-color: var(--amber);
-      color: var(--amber);
-    }
-
-    .action-btn {
-      background: var(--accent-soft);
-      border: 1px solid rgba(56, 189, 248, 0.45);
-      color: var(--accent);
-      padding: 7px 14px;
-      border-radius: 999px;
-      font-size: 0.84rem;
-      font-weight: 800;
-      cursor: pointer;
-      transition: 0.15s;
-    }
-
-    .action-btn:hover { background: rgba(56, 189, 248, 0.28); }
-    .action-btn.green {
-      background: var(--green-soft);
-      border-color: rgba(34, 197, 94, 0.45);
-      color: #86efac;
-    }
-    .action-btn.amber {
-      background: var(--amber-soft);
-      border-color: rgba(251, 191, 36, 0.45);
-      color: var(--amber);
-    }
-    .action-btn.rose {
-      background: var(--rose-soft);
-      border-color: rgba(251, 113, 133, 0.45);
-      color: #fda4af;
-    }
-
-    /* ==================== 模式 1：重點整理＋遮罩自測卡 ==================== */
-    .cards-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 12px;
-    }
-
-    @media (max-width: 720px) {
-      .cards-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
+    .tab-btn.active { background: var(--accent); color: #050608; border-color: var(--accent); }
+    .toolbar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
+    .btn-group { display: flex; gap: 8px; flex-wrap: wrap; }
+    .cards-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px; }
     .study-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 16px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 12px;
-      backdrop-filter: blur(14px);
-      transition: 0.2s;
+      background: rgba(0, 0, 0, 0.28); border: 1px solid var(--border); border-radius: 18px;
+      padding: 16px; display: flex; flex-direction: column; gap: 10px;
     }
-
-    .study-card.mastered {
-      border-color: rgba(34, 197, 94, 0.42);
-      background: rgba(34, 197, 94, 0.04);
+    .study-card.mastered { border-color: rgba(34, 197, 94, 0.5); }
+    .card-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .tag { font-size: 0.75rem; font-weight: 800; padding: 3px 9px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); }
+    .card-q { font-size: 1rem; font-weight: 800; line-height: 1.5; }
+    .card-a {
+      background: rgba(255, 255, 255, 0.05); border: 1px dashed rgba(255, 255, 255, 0.18);
+      border-radius: 12px; padding: 12px; font-size: 0.9rem; line-height: 1.6; color: #e2e8f0; cursor: pointer;
     }
-
-    .card-meta {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
+    .card-a.masked { color: transparent; text-shadow: 0 0 12px rgba(255, 255, 255, 0.45); position: relative; }
+    .card-a.masked::after {
+      content: "🙈 點擊揭曉重點答案"; position: absolute; inset: 0; display: flex;
+      align-items: center; justify-content: center; color: var(--amber); text-shadow: none; font-weight: 800; font-size: 0.85rem;
     }
-
-    .card-tags {
-      display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-
-    .tag-lesson {
-      font-size: 0.75rem;
-      font-weight: 800;
-      padding: 2px 9px;
-      border-radius: 999px;
-      background: rgba(56, 189, 248, 0.16);
-      color: var(--accent);
-    }
-
-    .tag-cat {
-      font-size: 0.75rem;
-      font-weight: 700;
-      padding: 2px 9px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.08);
-      color: var(--muted);
-    }
-
-    .master-btn {
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid var(--border);
-      color: var(--muted);
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 0.76rem;
-      font-weight: 800;
-      cursor: pointer;
-      transition: 0.15s;
-    }
-
-    .study-card.mastered .master-btn {
-      background: var(--green-soft);
-      border-color: var(--green);
-      color: #86efac;
-    }
-
-    .card-prompt {
-      font-size: 1.02rem;
-      font-weight: 800;
-      color: var(--text);
-    }
-
-    .mask-box {
-      position: relative;
-      background: rgba(0, 0, 0, 0.34);
-      border: 1px dashed rgba(56, 189, 248, 0.4);
-      border-radius: 14px;
-      padding: 12px 14px;
-      cursor: pointer;
-      transition: 0.2s;
-      min-height: 54px;
-      display: flex;
-      align-items: center;
-    }
-
-    .mask-box:hover {
-      border-color: var(--accent);
-      background: rgba(56, 189, 248, 0.08);
-    }
-
-    .mask-answer {
-      font-size: 0.93rem;
-      color: #e2e8f0;
-      transition: filter 0.22s ease, opacity 0.22s ease;
-    }
-
-    .mask-box.masked .mask-answer {
-      filter: blur(7px);
-      opacity: 0.28;
-      user-select: none;
-    }
-
-    .mask-overlay-hint {
-      position: absolute;
-      inset: 0;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      font-size: 0.84rem;
-      font-weight: 800;
-      color: var(--accent);
-      letter-spacing: 0.04em;
-      pointer-events: none;
-    }
-
-    .mask-box.masked .mask-overlay-hint {
-      display: flex;
-    }
-
-    /* ==================== 模式 2：選擇題／填充題刷題挑戰 ==================== */
-    .quiz-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 24px;
-      padding: 22px;
-      backdrop-filter: blur(16px);
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
-
-    .progress-wrap {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .progress-info {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.84rem;
-      color: var(--muted);
-      font-weight: 700;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .progress-track {
-      height: 8px;
-      background: rgba(255, 255, 255, 0.08);
-      border-radius: 999px;
-      overflow: hidden;
-    }
-
-    .progress-fill {
-      height: 100%;
-      background: linear-gradient(90deg, var(--accent), var(--purple));
-      width: 0%;
-      transition: width 0.28s ease;
-    }
-
-    .quiz-q-header {
-      display: flex;
-      gap: 8px;
-      align-items: center;
-      flex-wrap: wrap;
-    }
-
-    .quiz-question {
-      font-size: clamp(1.08rem, 2.5vw, 1.25rem);
-      font-weight: 800;
-      line-height: 1.65;
-    }
-
-    .options-list {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
+    .quiz-box { max-width: 760px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; }
+    .quiz-question { font-size: 1.12rem; font-weight: 800; line-height: 1.65; }
+    .options-list { display: flex; flex-direction: column; gap: 9px; }
     .opt-btn {
-      background: rgba(0, 0, 0, 0.28);
-      border: 1px solid var(--border);
-      border-radius: 15px;
-      padding: 13px 16px;
-      color: var(--text);
-      font-size: 0.96rem;
-      font-weight: 700;
-      text-align: left;
-      cursor: pointer;
-      transition: 0.16s;
-      display: flex;
-      align-items: flex-start;
-      gap: 10px;
+      background: rgba(255, 255, 255, 0.05); border: 1px solid var(--border); color: var(--text);
+      padding: 12px 16px; border-radius: 14px; font-size: 0.95rem; text-align: left; cursor: pointer; line-height: 1.5;
     }
-
-    .opt-btn:hover:not(:disabled) {
-      background: var(--surface-hover);
-      border-color: rgba(56, 189, 248, 0.5);
-    }
-
-    .opt-btn.correct {
-      background: var(--green-soft);
-      border-color: var(--green);
-      color: #86efac;
-    }
-
-    .opt-btn.wrong {
-      background: var(--rose-soft);
-      border-color: var(--rose);
-      color: #fda4af;
-    }
-
-    .fill-wrap {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
+    .opt-btn:hover:not(:disabled) { background: var(--surface-hover); border-color: var(--accent); }
+    .opt-btn.correct { background: rgba(34, 197, 94, 0.2); border-color: var(--green); color: #86efac; font-weight: 800; }
+    .opt-btn.wrong { background: rgba(251, 113, 133, 0.2); border-color: var(--rose); color: #fda4af; }
+    .fill-row { display: flex; gap: 8px; flex-wrap: wrap; }
     .fill-input {
-      flex: 1;
-      min-width: 210px;
-      background: rgba(0, 0, 0, 0.36);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 12px 16px;
-      color: var(--text);
-      font-size: 1rem;
-      font-weight: 700;
-      outline: none;
+      flex: 1; min-width: 200px; background: rgba(0, 0, 0, 0.35); border: 1px solid var(--border);
+      color: var(--text); padding: 12px 14px; border-radius: 12px; font-size: 1rem; outline: none;
     }
-
-    .fill-input:focus {
-      border-color: var(--accent);
-      box-shadow: 0 0 0 3px var(--accent-soft);
+    .primary-btn {
+      background: var(--accent); color: #050608; border: none; padding: 11px 20px;
+      border-radius: 12px; font-weight: 900; font-size: 0.92rem; cursor: pointer;
     }
-
     .feedback-box {
-      border-radius: 16px;
-      padding: 14px 16px;
-      display: none;
-      flex-direction: column;
-      gap: 6px;
-      font-size: 0.92rem;
+      background: rgba(0, 0, 0, 0.32); border-left: 4px solid var(--accent);
+      border-radius: 12px; padding: 12px 14px; font-size: 0.9rem; line-height: 1.6;
     }
-
-    .feedback-box.show { display: flex; }
-
-    .feedback-box.ok {
-      background: rgba(34, 197, 94, 0.12);
-      border: 1px solid rgba(34, 197, 94, 0.45);
-    }
-
-    .feedback-box.bad {
-      background: rgba(251, 113, 133, 0.12);
-      border: 1px solid rgba(251, 113, 133, 0.45);
-    }
-
-    .feedback-title {
-      font-weight: 900;
-      font-size: 0.98rem;
-    }
-
-    .feedback-box.ok .feedback-title { color: #86efac; }
-    .feedback-box.bad .feedback-title { color: #fda4af; }
-
-    .quiz-footer {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-
-    /* ==================== 模式 3：觀念配對／快問快答 ==================== */
-    .submode-bar {
-      display: inline-flex;
-      background: rgba(0, 0, 0, 0.3);
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      padding: 4px;
-      gap: 4px;
-    }
-
-    .submode-btn {
-      background: transparent;
-      border: none;
-      color: var(--muted);
-      padding: 7px 16px;
-      border-radius: 999px;
-      font-size: 0.85rem;
-      font-weight: 800;
-      cursor: pointer;
-    }
-
-    .submode-btn.active {
-      background: var(--accent);
-      color: #050608;
-    }
-
-    .match-board {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 14px;
-    }
-
-    @media (max-width: 640px) {
-      .match-board {
-        grid-template-columns: 1fr 1fr;
-        gap: 8px;
-      }
-    }
-
-    .match-col {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
+    .match-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .match-col { display: flex; flex-direction: column; gap: 8px; }
     .match-item {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 13px 14px;
-      color: var(--text);
-      font-size: 0.9rem;
-      font-weight: 700;
-      cursor: pointer;
-      text-align: left;
-      transition: 0.16s;
-      min-height: 58px;
-      display: flex;
-      align-items: center;
+      background: rgba(255, 255, 255, 0.06); border: 1px solid var(--border); border-radius: 14px;
+      padding: 12px; font-size: 0.88rem; font-weight: 700; cursor: pointer; min-height: 54px;
+      display: flex; align-items: center; line-height: 1.45;
     }
-
-    .match-item:hover:not(.matched) {
-      background: var(--surface-hover);
-      border-color: rgba(56, 189, 248, 0.45);
-    }
-
-    .match-item.selected {
-      background: var(--accent-soft);
-      border-color: var(--accent);
-      box-shadow: 0 0 16px rgba(56, 189, 248, 0.25);
-    }
-
-    .match-item.matched {
-      background: var(--green-soft);
-      border-color: var(--green);
-      color: #86efac;
-      opacity: 0.65;
-      cursor: default;
-    }
-
-    .match-item.shake {
-      background: var(--rose-soft);
-      border-color: var(--rose);
-      animation: shake 0.32s ease;
-    }
-
-    @keyframes shake {
-      0%, 100% { transform: translateX(0); }
-      25% { transform: translateX(-6px); }
-      75% { transform: translateX(6px); }
-    }
-
-    /* 快問快答 */
-    .blitz-box {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 24px;
-      padding: 22px;
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-      text-align: center;
-    }
-
-    .blitz-hud {
-      display: flex;
-      justify-content: space-around;
-      gap: 10px;
-      flex-wrap: wrap;
-      background: rgba(0, 0, 0, 0.28);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 12px;
-    }
-
-    .blitz-stat-val {
-      font-size: 1.4rem;
-      font-weight: 900;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .blitz-q {
-      font-size: clamp(1.1rem, 2.8vw, 1.35rem);
-      font-weight: 900;
-      padding: 12px 6px;
-    }
-
-    .blitz-opts {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-    }
-
-    @media (max-width: 560px) {
-      .blitz-opts {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .empty-state {
-      text-align: center;
-      padding: 30px 16px;
-      color: var(--muted);
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-    }
+    .match-item.selected { border-color: var(--amber); background: rgba(251, 191, 36, 0.18); }
+    .match-item.matched { border-color: var(--green); background: rgba(34, 197, 94, 0.16); color: #86efac; opacity: 0.65; pointer-events: none; }
+    .match-item.err { border-color: var(--rose); background: rgba(251, 113, 133, 0.22); }
   </style>
 </head>
 <body>
-  <div class="app-shell">
-    <!-- 頂部標題與學習進度 -->
-    <header class="header-card">
-      <div class="header-title">
-        <h1>📖 國文 2 上｜第七～十課互動複習中心</h1>
-        <p>課本第 106–163 頁精華整合 ・ 支援多課次複選、遮罩自測、刷題挑戰與觀念配對</p>
+  <div class="container">
+    <header class="header">
+      <div>
+        <h1>📖 國文 2 上｜第七～十課 超大題庫複習中心</h1>
+        <p>每課 80+ 題完整題庫 ・ 支援多單元複選 ・ 遮罩自測卡 ・ 刷題挑戰 ・ 觀念配對</p>
       </div>
-      <div class="header-stats">
-        <div class="stat-chip">
-          <div class="num" id="statMastered">0/0</div>
-          <div class="lbl">已熟記重點</div>
-        </div>
-        <div class="stat-chip">
-          <div class="num" id="statAccuracy">--%</div>
-          <div class="lbl">刷題正確率</div>
-        </div>
-        <div class="stat-chip">
-          <div class="num" id="statWrongCount">0</div>
-          <div class="lbl">待複習錯題</div>
-        </div>
+      <div class="stats-pill">
+        <span id="statCorrect">答對：0 題</span>
+        <span id="statAcc">正確率：0%</span>
+        <span id="statWrong">待練錯題：0</span>
       </div>
     </header>
 
-    <!-- 多單元複選篩選器 -->
-    <section class="unit-panel">
-      <div class="unit-top">
-        <span class="unit-label">🎯 選擇複習單元（可複選，至少保留 1 課）</span>
-        <div class="unit-helpers">
-          <button class="mini-btn" onclick="selectAllLessons()">全選四課</button>
-          <button class="mini-btn" onclick="selectSingleLesson(7)">只選第七課</button>
-          <button class="mini-btn" onclick="selectSingleLesson(8)">只選第八課</button>
-          <button class="mini-btn" onclick="selectSingleLesson(9)">只選第九課</button>
-          <button class="mini-btn" onclick="selectSingleLesson(10)">只選第十課</button>
+    <section class="panel">
+      <div class="unit-bar-top">
+        <span class="unit-bar-title">📌 選擇複習單元（可複選，即時切換題庫範圍）</span>
+        <div class="btn-group">
+          <button class="mini-btn" onclick="selectAllUnits(true)">全選四課</button>
+          <button class="mini-btn" onclick="selectAllUnits(false)">清空選擇</button>
         </div>
       </div>
-      <div class="unit-pills" id="unitPills"></div>
+      <div class="unit-chips" id="unitChips"></div>
     </section>
 
-    <!-- 三大複習模式分頁 -->
     <nav class="mode-tabs">
-      <button class="mode-tab active" data-mode="cards" onclick="switchMode('cards')">🗂️ 重點整理＋遮罩自測卡</button>
-      <button class="mode-tab" data-mode="quiz" onclick="switchMode('quiz')">✍️ 選擇題／填充題刷題挑戰</button>
-      <button class="mode-tab" data-mode="arena" onclick="switchMode('arena')">⚡ 觀念配對／快問快答</button>
+      <button class="tab-btn active" onclick="switchTab('cards', this)">🗂️ 重點整理＋遮罩自測卡</button>
+      <button class="tab-btn" onclick="switchTab('quiz', this)">✍️ 選擇題／填充題刷題挑戰</button>
+      <button class="tab-btn" onclick="switchTab('match', this)">⚡ 觀念配對／快問快答</button>
     </nav>
 
-    <!-- 模式 1：重點整理＋遮罩自測卡 -->
-    <section class="mode-section active" id="mode-cards">
+    <section id="view-cards" class="panel">
       <div class="toolbar">
-        <div class="filter-group" id="catFilters">
-          <button class="pill-filter active" data-cat="all" onclick="setCardCategory('all')">全部重點</button>
-          <button class="pill-filter" data-cat="author" onclick="setCardCategory('author')">作者題解</button>
-          <button class="pill-filter" data-cat="analysis" onclick="setCardCategory('analysis')">課文主旨與賞析</button>
-          <button class="pill-filter" data-cat="vocab" onclick="setCardCategory('vocab')">形音義與注釋</button>
-          <button class="pill-filter" data-cat="unmastered" onclick="setCardCategory('unmastered')">僅看未熟記</button>
+        <div class="btn-group">
+          <button class="mini-btn" onclick="setAllMasked(true)">🙈 一鍵全部遮罩</button>
+          <button class="mini-btn" onclick="setAllMasked(false)">👀 顯示全部答案</button>
         </div>
-        <div class="filter-group">
-          <button class="action-btn amber" onclick="setAllCardsMask(true)">🙈 全部遮罩（自測模式）</button>
-          <button class="action-btn" onclick="setAllCardsMask(false)">👁️ 全部顯示</button>
-        </div>
+        <span id="cardCountLabel" style="font-size:0.85rem;color:var(--muted)"></span>
       </div>
       <div class="cards-grid" id="cardsGrid"></div>
     </section>
 
-    <!-- 模式 2：選擇題／填充題刷題挑戰 -->
-    <section class="mode-section" id="mode-quiz">
+    <section id="view-quiz" class="panel" style="display:none">
       <div class="toolbar">
-        <div class="filter-group">
-          <button class="pill-filter active" id="quizTypeAll" onclick="setQuizTypeFilter('all')">混合題型（選擇＋填充）</button>
-          <button class="pill-filter" id="quizTypeMcq" onclick="setQuizTypeFilter('mcq')">只練選擇題</button>
-          <button class="pill-filter" id="quizTypeFill" onclick="setQuizTypeFilter('fill')">只練填充題</button>
-          <button class="pill-filter" id="quizOnlyWrongBtn" onclick="toggleWrongOnly()">🔥 只練錯題 (<span id="wrongBadgeNum">0</span>)</button>
+        <div class="btn-group">
+          <button class="mini-btn" onclick="setQuizFilter('all')">全部題目</button>
+          <button class="mini-btn" onclick="setQuizFilter('choice')">只練選擇題</button>
+          <button class="mini-btn" onclick="setQuizFilter('fill')">只練填充題</button>
+          <button class="mini-btn" onclick="setQuizFilter('wrong')">🔥 只練錯題</button>
         </div>
-        <div class="filter-group">
-          <button class="action-btn rose" onclick="clearWrongHistory()">清除錯題紀錄</button>
-          <button class="action-btn" onclick="rebuildQuizPool()">🔄 重新隨機出題</button>
-        </div>
+        <span id="quizProgressLabel" style="font-size:0.85rem;color:var(--amber);font-weight:800"></span>
       </div>
-      <div id="quizContainer"></div>
+      <div class="quiz-box" id="quizBox"></div>
     </section>
 
-    <!-- 模式 3：觀念配對／快問快答 -->
-    <section class="mode-section" id="mode-arena">
+    <section id="view-match" class="panel" style="display:none">
       <div class="toolbar">
-        <div class="submode-bar">
-          <button class="submode-btn active" id="subMatchBtn" onclick="switchArenaSub('match')">🧩 觀念／字詞配對</button>
-          <button class="submode-btn" id="subBlitzBtn" onclick="switchArenaSub('blitz')">⏱️ 60 秒快問快答</button>
+        <div class="btn-group">
+          <button class="mini-btn" onclick="setGameSubMode('pair')">🔗 觀念配對（6組一輪）</button>
+          <button class="mini-btn" onclick="setGameSubMode('blitz')">⏱️ 60秒快問快答</button>
         </div>
-        <div class="filter-group" id="arenaRightControls">
-          <span id="matchTimerText" style="font-size:0.88rem;font-weight:800;color:var(--amber);font-variant-numeric:tabular-nums;">耗時：0 秒</span>
-          <button class="action-btn" onclick="initMatchRound()">🔀 換一組配對</button>
-        </div>
+        <button class="mini-btn" onclick="initMatchOrBlitz()">🔄 換一組題目</button>
       </div>
-
-      <!-- 子模式 A：觀念配對 -->
-      <div id="arena-match">
-        <div class="match-board">
-          <div class="match-col" id="matchLeftCol"></div>
-          <div class="match-col" id="matchRightCol"></div>
-        </div>
-        <div id="matchCompleteBanner" style="display:none;margin-top:12px;" class="quiz-card">
-          <div style="font-size:1.15rem;font-weight:900;color:#86efac;">🎉 太棒了！本組 6 對觀念全部配對成功！</div>
-          <div id="matchSummaryText" style="color:var(--muted);font-size:0.9rem;"></div>
-          <div><button class="action-btn green" onclick="initMatchRound()">再挑戰一組新配對</button></div>
-        </div>
-      </div>
-
-      <!-- 子模式 B：60 秒快問快答 -->
-      <div id="arena-blitz" style="display:none;">
-        <div class="blitz-box">
-          <div class="blitz-hud">
-            <div>
-              <div style="font-size:0.75rem;color:var(--muted);">剩餘時間</div>
-              <div class="blitz-stat-val" id="blitzTime" style="color:var(--amber);">60s</div>
-            </div>
-            <div>
-              <div style="font-size:0.75rem;color:var(--muted);">目前得分</div>
-              <div class="blitz-stat-val" id="blitzScore" style="color:var(--accent);">0</div>
-            </div>
-            <div>
-              <div style="font-size:0.75rem;color:var(--muted);">連續答對</div>
-              <div class="blitz-stat-val" id="blitzCombo" style="color:#86efac;">0 🔥</div>
-            </div>
-          </div>
-          <div id="blitzPlayArea">
-            <div class="blitz-q" id="blitzQuestion">準備好挑戰 60 秒極速快問快答了嗎？</div>
-            <div id="blitzStartWrap">
-              <button class="action-btn green" style="padding:12px 26px;font-size:1rem;" onclick="startBlitz()">🚀 開始 60 秒挑戰</button>
-            </div>
-            <div class="blitz-opts" id="blitzOptions" style="display:none;"></div>
-          </div>
-        </div>
-      </div>
+      <div id="gameArea"></div>
     </section>
   </div>
 
   <script>
-    // ==================== 課本資料庫（國文 2 上 第七～十課，p.106-163） ====================
-    const LESSONS = [
-      { id: 7, short: '第七課', title: '張釋之執法', author: '司馬遷', pages: 'p.106–119' },
-      { id: 8, short: '第八課', title: '找尋失落的水源', author: '亞榮隆・撒可努', pages: 'p.120–135' },
-      { id: 9, short: '第九課', title: '一棵開花的樹', author: '席慕蓉', pages: 'p.136–145' },
-      { id: 10, short: '第十課', title: '畫的哀傷', author: '國木田獨步', pages: 'p.146–163' }
+    const UNITS = [
+      { id: 'L7', title: '第七課《張釋之執法》', pages: 'p.106–119' },
+      { id: 'L8', title: '第八課《找尋失落的水源》', pages: 'p.120–135' },
+      { id: 'L9', title: '第九課《一棵開花的樹》', pages: 'p.136–145' },
+      { id: 'L10', title: '第十課《畫的哀傷》', pages: 'p.146–163' }
     ];
 
     const STUDY_CARDS = [
-      // 第七課《張釋之執法》
-      { id: 'c7_1', lesson: 7, cat: 'author', prompt: '《張釋之執法》作者生平與《史記》成書背景', answer: '西漢司馬遷（字子長），繼承父職為太史令；因李陵事件入獄受宮刑，發憤著成《史記》。' },
-      { id: 'c7_2', lesson: 7, cat: 'author', prompt: '《史記》體例、篇數與史學地位', answer: '記載黃帝到漢武帝約三千年歷史，共 130 篇（本紀、表、書、世家、列傳），為中國「紀傳體之祖」、「通史之祖」，魯迅譽為「史家之絕唱，無韻之離騷」。' },
-      { id: 'c7_3', lesson: 7, cat: 'analysis', prompt: '本文出處與核心主旨（文帝被說服的關鍵句）', answer: '選自《史記・張釋之馮唐列傳》。張釋之不畏皇威、直言抗辯，主旨為「法者，天子所與天下公共也」（法律是天子與天下人共同遵守的）。' },
-      { id: 'c7_4', lesson: 7, cat: 'analysis', prompt: '課文寫作特色與張釋之、漢文帝人物形象', answer: '透過對話推展情節，筆法簡練、用字精準（如文末「良久」二字寫文帝從憤怒轉為察納雅言）。張釋之「不卑不亢、剛正不阿」；漢文帝「尊重司法、從善如流」。' },
-      { id: 'c7_5', lesson: 7, cat: 'vocab', prompt: '難詞注釋：廷尉 / 上行 / 蹕 / 屬之廷尉', answer: '①廷尉：漢代主管司法的最高官吏。②上行：皇帝出巡。③蹕（ㄅㄧˋ）：帝王出巡時禁止人車通行的交通管制。④屬（ㄓㄨˇ）之廷尉：通「囑」，交付。' },
-      { id: 'c7_6', lesson: 7, cat: 'vocab', prompt: '難詞注釋：奏當 / 傾 / 民安所錯其手足 / 唯陛下察之 / 令他馬', answer: '①奏當：向皇上報告判決結果（當，判決）。②傾：偏斜不正。③錯：通「措」，安放。④唯：表示希望的語氣。⑤令：假使。' },
-      { id: 'c7_7', lesson: 7, cat: 'vocab', prompt: '語文充電站：古代馬車構造（軸、轂、輻、軌）與「重蹈覆轍」', answer: '①軸：貫穿兩側車輪的橫桿。②轂：車輪中心的圓木。③輻：連接轂與輪圈的直木。④軌：兩輪之間的距離。「重蹈覆轍」比喻不能吸取教訓而再犯同一錯誤。' },
-
-      // 第八課《找尋失落的水源》
-      { id: 'c8_1', lesson: 8, cat: 'author', prompt: '《找尋失落的水源》作者背景與代表作', answer: '亞榮隆・撒可努，排灣族原住民（漢名戴志強），臺東縣人，曾任森林警察。著有散文集《山豬・飛鼠・撒可努》，展現原住民與自然共存的生活智慧。' },
-      { id: 'c8_2', lesson: 8, cat: 'analysis', prompt: '本文主旨與原住民對待自然的態度', answer: '選自《山豬・飛鼠・撒可努2：走風的人》。藉父親帶作者尋訪老獵人引水的水源地，闡述原住民對自然資源「夠用就好」、節制取用、敬天惜物與永續利用的共生哲學。' },
-      { id: 'c8_3', lesson: 8, cat: 'analysis', prompt: '關鍵文句深意：「自然從未啞過，只是我們一直在背離她而已」＆「賣水只會得到滿足」', answer: '①祖父的話提醒人們只向自然索取卻忘了傾聽與尊重。②父親拒絕賣水，認為唯有親自付出、走進山林才能體會自然恩典與親情（賣水得不到被大地擁抱的親情）。' },
-      { id: 'c8_4', lesson: 8, cat: 'analysis', prompt: '課文寫作特色（結構、修辭、文化傳承）', answer: '①結合記敘與感悟，首尾呼應「自然從未啞過」的體悟。②善用擬人與摹寫（老獵人以「你」稱呼水源，水打石板如蜜蜂嗡嗡聲）。③對話穿插排灣族語（卡瑪、上哇），展現文化傳承。' },
-      { id: 'c8_5', lesson: 8, cat: 'vocab', prompt: '排灣族語與課文難詞：卡瑪 / 上哇 / 獵寮 / 盹 / 彌足珍貴', answer: '①卡瑪（kama）：排灣族語「父親」。②上哇（sanguaq）：排灣族語「好吃」。③獵寮：獵人休息的簡陋屋子。④盹（ㄉㄨㄣˇ）：時間很短的睡眠。⑤彌足珍貴：更加值得珍惜。' },
-      { id: 'c8_6', lesson: 8, cat: 'vocab', prompt: '課文詞語與生態知識：黃藤 / 背離 / 掠奪 / 借鑑', answer: '①黃藤：木質藤本植物，嫩心可食（黃藤心）。②背離：背棄遠離。③掠奪：強行奪取。④借鑑：作為借鏡與學習。' },
-
-      // 第九課《一棵開花的樹》
-      { id: 'c9_1', lesson: 9, cat: 'author', prompt: '《一棵開花的樹》作者生平、詩風與著作', answer: '席慕蓉，蒙古察哈爾盟明安旗人，畫家兼詩人。詩風輕柔飄逸、真摯動人。著有詩集《七里香》、《無怨的青春》、《以詩之名》；散文集《成長的痕跡》、《金色的馬鞍》。' },
-      { id: 'c9_2', lesson: 9, cat: 'analysis', prompt: '本詩出處、題材與核心主旨', answer: '選自《七里香》，借用佛教「因緣」說，抒寫少女渴望與心儀對象相遇、在最美麗時刻綻放卻被無視凋零的深情與失落。全詩不著一個「愛」字，卻把渴求愛情的情懷寫得濃烈感人。' },
-      { id: 'c9_3', lesson: 9, cat: 'analysis', prompt: '三小節情感轉折與對比手法', answer: '①第一節：佛前求五百年→殷殷期盼。②第二節：陽光下慎重開滿花→滿懷希望、心花怒放。③第三節：無視走過、落了一地凋零的心→期待落空的心碎絕望。善用「痴心等待」與「冷漠無視」強烈對比。' },
-      { id: 'c9_4', lesson: 9, cat: 'vocab', prompt: '詩句難詞與意象：塵緣 / 無視 / 慎重 / 凋零的心', answer: '①塵緣：世俗的緣分，此指愛情。②無視：看也不看、視若無睹。③慎重：謹慎莊重，表現女子對愛情的虔誠。④凋零的心：落花象徵期待落空後失落傷感的心。' },
-      { id: 'c9_5', lesson: 9, cat: 'vocab', prompt: '應用練習延伸閱讀：蓉子〈傘〉核心意象與注釋', answer: '①「鳥翅初撲／幅幅相連」：描寫傘面形狀。②「無懈可擊」：沒有缺點可讓人攻擊。③「朝暾（ㄊㄨㄣ）」：朝陽。④「一傘在握，開闔自如」：比喻無論處在順境或逆境都能收放自如。' },
-
-      // 第十課《畫的哀傷》
-      { id: 'c10_1', lesson: 10, cat: 'author', prompt: '《畫的哀傷》作者生平與文學地位', answer: '國木田獨步（本名哲夫，筆名獨步），日本千葉縣人，被譽為「日本近代短篇小說之父」。文筆不刻意雕琢，擅長描寫大自然與平民生活，著有《國木田獨步集》、《武藏野》。' },
-      { id: 'c10_2', lesson: 10, cat: 'analysis', prompt: '本文主旨與文末「哀傷」的雙重意涵', answer: '第一人稱少年成長小說，敘述岡本與志村從競爭嫉妒到因寫生結為摯友，多年後重遊故地得知志村已病故，「景物依舊，人事已非」，體悟「黑暗中也有歡欣，光明裡也有哀傷」的人生無常感懷。' },
-      { id: 'c10_3', lesson: 10, cat: 'analysis', prompt: '人物對比：岡本 vs. 志村（外表、個性、專長、人際）', answer: '①岡本：長相俊美、淘氣高傲好強、專長數學與畫畫、人緣極差。②志村：皮膚白皙、溫和穩重、專長畫畫、廣受歡迎。兩人性格形成鮮明對比。' },
-      { id: 'c10_4', lesson: 10, cat: 'analysis', prompt: '小說情節五階段與岡本心境變化', answer: '①緣起（1–5段）：嫉妒、討厭志村。②開展（6–9段）：自負→忐忑→看到志村畫作後驚訝萬分。③關鍵（10–12段）：捶胸頓足、羞憤哭泣。④轉折（13–18段）：寫生化解敵意，佩服志村才華成摯友。⑤尾聲（19–22段）：重遊野外悼念故友，悲慟不已。' },
-      { id: 'c10_5', lesson: 10, cat: 'vocab', prompt: '難詞注釋：恫嚇 / 獨占鰲頭 / 捶胸頓足 / 赫然 / 目眩神迷', answer: '①恫（ㄉㄨㄥˋ）嚇：恐嚇。②獨占鰲頭：科舉中狀元者，現指競賽獲第一名。③捶胸頓足：形容極為悲憤或悔恨。④赫然：吃驚的樣子。⑤目眩（ㄒㄩㄢˋ）神迷：所見景物令人驚異，眼睛昏花。' },
-      { id: 'c10_6', lesson: 10, cat: 'vocab', prompt: '難詞與成語：秘而不宣 / 秘訣 / 臨摹 / 籠罩 / 輟學 / 截然', answer: '①秘而不宣：保守秘密不肯宣布。②臨摹：照著書畫原本仿寫或仿畫。③籠（ㄌㄨㄥˊ）罩：覆蓋。④輟（ㄔㄨㄛˋ）學：中途停止學業。⑤截然：界限分明、完全不同的樣子。' }
+      // 第七課重點卡
+      { id: 'c7_1', unit: 'L7', tag: '作者與出處', q: '《張釋之執法》的作者、朝代與出處為何？', a: '作者：西漢司馬遷（字子長，曾任太史令，因李陵事件受宮刑後完成《史記》）。\n出處：選自《史記・張釋之馮唐列傳》。' },
+      { id: 'c7_2', unit: 'L7', tag: '核心主旨', q: '張釋之如何說服漢文帝不能隨意加重縣人刑罰？', a: '提出「法者，天子所與天下公共也」，強調法律是天子與天下人共同遵守的標準；若隨意加重，會使「法不信於民」且讓百姓「民安所錯其手足」。' },
+      { id: 'c7_3', unit: 'L7', tag: '必考注釋', q: '解釋「犯蹕」、「屬之廷尉」、「廷尉奏當」的意思。', a: '• 犯蹕（ㄅㄧˋ）：誤闖帝王出巡時的交通管制區。\n• 屬（ㄓㄨˇ）之廷尉：把人犯交付給主管司法的最高官吏廷尉審理。\n• 奏當（ㄉㄤˋ）：向皇上報告判決結果。' },
+      { id: 'c7_4', unit: 'L7', tag: '古代車馬常識', q: '課文語文充電站中，古代車子的「軸、轂、輻、軹、軌、轍」各指什麼？', a: '• 軸：貫穿兩側車輪的橫桿。\n• 轂（ㄍㄨˇ）：車輪中心的圓木。\n• 輻（ㄈㄨˊ）：連接轂與輪圈的直木。\n• 軌：兩輪之間的距離（引申為法度）。\n• 轍（ㄔㄜˋ）：車輪壓出的痕跡（重蹈覆轍）。' },
+      // 第八課重點卡
+      { id: 'c8_1', unit: 'L8', tag: '作者與背景', q: '《找尋失落的水源》作者是誰？屬哪一族？漢名為？', a: '作者：亞榮隆・撒可努，排灣族原住民（發源於屏東北大武山），漢名戴志強，曾任森林警察。' },
+      { id: 'c8_2', unit: 'L8', tag: '生活哲學', q: '文中「自然從未嘔過，只是我們一直在背離她而已」與「夠用就好」傳達什麼道理？', a: '人類常向自然過度索取卻遺忘與自然溝通的方式；排灣族獵人強調「取用有節、知足感恩」，只有親自付出才能喝到最甜的水。' },
+      { id: 'c8_3', unit: 'L8', tag: '排灣族語與注釋', q: '解釋「卡瑪」、「上哇」、「打了一個盹」、「黃藤心」。', a: '• 卡瑪（kama）：排灣族語，即父親。\n• 上哇（sanguaq）：排灣族語，即好吃、好喝。\n• 打了一個盹（ㄉㄨㄣˇ）：時間很短的睡眠。\n• 黃藤心：可食用的嫩心，味道苦中帶甘。' },
+      // 第九課重點卡
+      { id: 'c9_1', unit: 'L9', tag: '作者與詩集', q: '《一棵開花的樹》作者與選自哪一本詩集？', a: '作者：席慕蓉（蒙古察哈爾盟明安旗人，曾任教於新竹師院／清大藝術與設計系）。\n出處：選自第一本詩集《七里香》。' },
+      { id: 'c9_2', unit: 'L9', tag: '詩歌意象與結構', q: '全詩三節的情感轉折與核心意象為何？', a: '• 第一節：祈求化作樹在路旁等待（虔誠期盼）。\n• 第二節：陽光下慎重地開滿花朵（滿懷希望、盛裝等待）。\n• 第三節：被無視走過後落了一地「凋零的心」（希望幻滅、失落傷感）。全詩不著一個「愛」字卻情意深濃。' },
+      { id: 'c9_3', unit: 'L9', tag: '應用練習《傘》', q: '蓉子《傘》中「烏翅初撲／幅幅相連／以蝙蝠弧形的雙翼／連成一個無懈可擊的圓」描寫什麼？', a: '運用譬喻法描寫傘面張開的外形；而「一傘在握，開闔自如」象徵無論順境逆境都能收放自如的生命情操。' },
+      // 第十課重點卡
+      { id: 'c10_1', unit: 'L10', tag: '作者與文體', q: '《畫的哀傷》作者與主角關係演變為何？', a: '作者：日本近代短篇小說開創者國木田獨步。\n主角岡本對志村的情感演變：討厭嫉妒 → 展覽輸給志村的哥倫布粉彩畫而羞憤 → 河邊寫生佩服志村才華並結為摯友 → 多年後重遊舊地得知志村十七歲病故而悲慟哀傷。' },
+      { id: 'c10_2', unit: 'L10', tag: '主角對比', q: '比較《畫的哀傷》中「岡本」與「志村」的個性與專長差異。', a: '• 岡本：淘氣、高傲好強、盛氣凌人；數學與調皮全校第一，人緣極差。\n• 志村：皮膚白皙、個性溫和穩重；其他學科二流以下，唯獨繪畫（尤其粉彩畫）天分無人能及，廣受歡迎。' },
+      { id: 'c10_3', unit: 'L10', tag: '景物襯托', q: '文末岡本重回寫生野外時「黑暗中也有歡欣，光明裡也有哀傷」是什麼寫作手法？', a: '以樂景寫哀情（反襯）：盛夏陽光明媚、景色依舊，卻反襯出「景物依舊，人事全非」的失去摯友之痛。' }
     ];
 
-    // 刷題題庫（結合課本讀後檢測站、應用練習與核心考點）
-    const QUIZ_QUESTIONS = [
-      // 第七課
-      {
-        id: 'q7_1', lesson: 7, type: 'mcq', source: '第七課 讀後檢測站 p.112',
-        question: '《張釋之執法》中，漢文帝起初質疑法律判決，而張釋之成功說服文帝的主要理由為何？',
-        options: ['(A) 民安所錯其手足', '(B) 一人犯蹕，當罰金', '(C) 且方其時，上使立誅之則已', '(D) 法者，天子所與天下公共也'],
-        answer: '(D) 法者，天子所與天下公共也',
-        explanation: '張釋之指出「法者，天子所與天下公共也」，強調法律是天子與天下人共同遵守的準則，不能因皇帝個人喜怒隨意加重刑罰。'
-      },
-      {
-        id: 'q7_2', lesson: 7, type: 'mcq', source: '第七課 讀後檢測站 p.112',
-        question: '下列文句，何者最能看出縣人驚動皇帝座車是「無心之過」？',
-        options: ['(A) 上行，出中渭橋', '(B) 縣人來，聞蹕，匿橋下', '(C) 久之，以為行已過，即出', '(D) 有一人從橋下走出，乘輿馬驚'],
-        answer: '(C) 久之，以為行已過，即出',
-        explanation: '縣人聽到管制（聞蹕）便先躲到橋下，過了很久以為皇帝隊伍已經走過才出來，可見並無蓄意衝撞之意。'
-      },
-      {
-        id: 'q7_3', lesson: 7, type: 'mcq', source: '第七課 讀後檢測站 p.112',
-        question: '文帝怒曰：「此人親驚吾馬，吾馬賴柔和，令他馬，固不敗傷我乎？而廷尉乃當之罰金！」話中有何言外之意？',
-        options: ['(A) 抱怨身邊侍衛不夠盡責', '(B) 讚美自己的馬非常溫馴', '(C) 認為應加重縣人的刑罰', '(D) 肯定延尉的斷案能力佳'],
-        answer: '(C) 認為應加重縣人的刑罰',
-        explanation: '文帝假設「如果換成別的馬，豈不是會摔傷我嗎？結果廷尉竟然只判他罰金！」言下之意就是認為判太輕、應該加重處罰。'
-      },
-      {
-        id: 'q7_4', lesson: 7, type: 'mcq', source: '第七課 讀後檢測站 p.112',
-        question: '文中漢文帝在「乘輿馬驚」、「廷尉乃當之罰金」、「廷尉當是也」三個時間點的情緒分別為何？',
-        options: ['(A) 驚恐 → 憤怒 → 平和', '(B) 憤怒 → 驚恐 → 平和', '(C) 平和 → 驚恐 → 憤怒', '(D) 驚奇 → 悲傷 → 憤怒'],
-        answer: '(A) 驚恐 → 憤怒 → 平和',
-        explanation: '馬匹受驚時「驚恐」；聽到只判罰金時「憤怒」；經過良久深思聽進張釋之建言後轉為「平和」理性。'
-      },
-      {
-        id: 'q7_5', lesson: 7, type: 'mcq', source: '第七課 應用練習 p.115',
-        question: '《戰國策》呂不韋與子楚對話中，子楚對呂不韋的態度有何轉變？',
-        options: ['(A) 從敬畏到信任', '(B) 從輕視到看重', '(C) 從親近到疏遠', '(D) 從尊重到冷淡'],
-        answer: '(B) 從輕視到看重',
-        explanation: '子楚一開始笑說「您還是先光耀自己的門庭，再來幫我吧！」表現輕視；後來聽懂呂不韋用意並促膝長談，轉為看重並願聽從其意見。'
-      },
-      {
-        id: 'q7_6', lesson: 7, type: 'mcq', source: '第七課 圖文閱讀 p.116–118',
-        question: '關於交通新制「行人優先區」的規定，下列敘述何者正確？',
-        options: ['(A) 行人必須靠路邊行走，不可穿越馬路', '(B) 車輛行駛時速不得超過 20 公里，且禁止按喇叭', '(C) 起終點標誌為圓形藍底白字圖案', '(D) 走斑馬線 100 公尺內仍可隨意穿越馬路'],
-        answer: '(B) 車輛行駛時速不得超過 20 公里，且禁止按喇叭',
-        explanation: '課本 p.116 指出：汽機車行經行人優先區時速不得超過 20 公里並禁止按喇叭；行人擁有最優先路權，不用靠邊行走；標誌為方形藍底白字及白色圖案。'
-      },
-      {
-        id: 'q7_7', lesson: 7, type: 'fill', source: '第七課 課文與注釋 p.108–110',
-        question: '【填充】《張釋之執法》中，張釋之說明法律是天子與天下人共同遵守的準則，原文為：「法者，天子所與天下〇〇也。」（請填二字）',
-        answer: '公共',
-        accept: ['公共'],
-        explanation: '原文：「法者，天子所與天下公共也。」'
-      },
-      {
-        id: 'q7_8', lesson: 7, type: 'fill', source: '第七課 語文充電站 p.119',
-        question: '【填充】古代車子兩輪之間的距離稱為「軌」，成語「重蹈〇〇」原指重新走上翻過車的老路，用來比喻不能吸取教訓而再犯同一錯誤。（請填二字）',
-        answer: '覆轍',
-        accept: ['覆轍'],
-        explanation: '課本 p.119 語文充電站：「重蹈覆轍」原指重新走上翻過車的老路。'
-      },
+    // 題庫陣列（先完整收錄第七課 82 題；第八、九、十課各 82 題接續於下一則補充貼入此陣列）
+    const QUESTION_BANK = [
+      // ================= 第七課《張釋之執法》共 82 題 =================
+      // --- 一、字音字形與字義辨析（1~28題） ---
+      { id: 'q7_01', unit: 'L7', type: 'choice', q: '1. 下列「 」中的字，何者讀音與「犯蹕」的「蹕」相同？', opts: ['(A) 完「璧」歸趙', '(B) 「裨」益良多', '(C) 「睥」睨群雄', '(D) 剛「愎」自用'], ans: 0, exp: '「蹕」音 ㄅㄧˋ；(A)「璧」音 ㄅㄧˋ；(B)「裨」音 ㄅㄧˋ（或 ㄆㄧˊ）；以教育部標準音「完璧歸趙」的「璧」最為準確對應 ㄅㄧˋ。' },
+      { id: 'q7_02', unit: 'L7', type: 'choice', q: '2. 「上行，出中渭橋」中的「行」字，讀音與意義為何？', opts: ['(A) ㄒㄧㄥˊ，行走', '(B) ㄒㄧㄥˊ，皇上出巡', '(C) ㄏㄤˊ，隊伍', '(D) ㄏㄤˋ，剛強'], ans: 1, exp: '「上行」的「行」音 ㄒㄧㄥˊ，指皇上出巡；後文「以為行已過」的「行」才讀 ㄏㄤˊ，指隊伍。' },
+      { id: 'q7_03', unit: 'L7', type: 'choice', q: '3. 「久之，以為行已過」中的「行」字，讀音為何？', opts: ['(A) ㄒㄧㄥˊ', '(B) ㄏㄤˊ', '(C) ㄒㄧㄥˋ', '(D) ㄏㄤˋ'], ans: 1, exp: '此處「行」音 ㄏㄤˊ，指皇帝出巡的隊伍。' },
+      { id: 'q7_04', unit: 'L7', type: 'choice', q: '4. 「於是騎捕，屬之廷尉」中的「屬」字，讀音與意義為何？', opts: ['(A) ㄕㄨˇ，歸屬', '(B) ㄓㄨˇ，交付、委託', '(C) ㄕㄨˇ，親屬', '(D) ㄓㄨˇ，連接'], ans: 1, exp: '「屬」音 ㄓㄨˇ，通「囑」，交付的意思。' },
+      { id: 'q7_05', unit: 'L7', type: 'choice', q: '5. 「廷尉奏當」與「當罰金」中的兩個「當」字，讀音分別為何？', opts: ['(A) 皆讀 ㄉㄤ', '(B) 皆讀 ㄉㄤˋ', '(C) 前 ㄉㄤˋ，後 ㄉㄤ', '(D) 前 ㄉㄤ，後 ㄉㄤˋ'], ans: 2, exp: '「奏當」的「當」音 ㄉㄤˋ，名詞，指判決結果；「當罰金」的「當」音 ㄉㄤ，動詞，判處的意思。' },
+      { id: 'q7_06', unit: 'L7', type: 'choice', q: '6. 「民安所錯其手足」中的「錯」字，通哪一個字，意義為何？', opts: ['(A) 通「措」，安放', '(B) 通「厝」，埋葬', '(C) 通「挫」，折損', '(D) 通「醋」，嫉妒'], ans: 0, exp: '「錯」通「措」，安放的意思。' },
+      { id: 'q7_07', unit: 'L7', type: 'choice', q: '7. 「上使立誅之則已」中的「誅」字，解釋為何？', opts: ['(A) 責罵', '(B) 殺', '(C) 流放', '(D) 關押'], ans: 1, exp: '「誅」音 ㄓㄨ，殺的意思。' },
+      { id: 'q7_08', unit: 'L7', type: 'choice', q: '8. 「一傾而天下用法皆為輕重」中的「傾」字，解釋為何？', opts: ['(A) 倒塌', '(B) 偏斜不正', '(C) 傾聽', '(D) 仰慕'], ans: 1, exp: '「傾」在此指執法偏斜不正、不公平。' },
+      { id: 'q7_09', unit: 'L7', type: 'choice', q: '9. 「唯陛下察之」中的「唯」字，在句中的語氣作用為何？', opts: ['(A) 只有', '(B) 表示希望、祈使的語氣', '(C) 答應聲', '(D) 雖然'], ans: 1, exp: '「唯」在句首常作發語詞，表示希望、請求的語氣（希望陛下明察）。' },
+      { id: 'q7_10', unit: 'L7', type: 'choice', q: '10. 「而廷尉乃當之罰金」中的「乃」字，意義為何？', opts: ['(A) 於是', '(B) 竟、居然', '(C) 你的', '(D) 才是'], ans: 1, exp: '文帝認為縣人驚馬理當重罰，廷尉「竟然」只判罰金，故「乃」解作「竟、居然」。' },
+      { id: 'q7_11', unit: 'L7', type: 'choice', q: '11. 「令他馬，固不敗傷我乎」中的「令」字，意義為何？', opts: ['(A) 命令', '(B) 假使', '(C) 美好', '(D) 縣令'], ans: 1, exp: '「令」在此作假設連詞，解作「假使、如果」。' },
+      { id: 'q7_12', unit: 'L7', type: 'choice', q: '12. 「固不敗傷我乎」中的「固」字，意義為何？', opts: ['(A) 堅固', '(B) 豈、難道', '(C) 本來', '(D) 頑固'], ans: 1, exp: '「固」在反問句中解作「豈、難道」。' },
+      { id: 'q7_13', unit: 'L7', type: 'choice', q: '13. 「吾馬賴柔和」中的「賴」字，意義為何？', opts: ['(A) 依賴、幸虧', '(B) 抵賴', '(C) 責怪', '(D) 懶惰'], ans: 0, exp: '「賴」解作「幸虧、依賴」。' },
+      { id: 'q7_14', unit: 'L7', type: 'choice', q: '14. 「乘輿馬驚」中的「乘輿」是指什麼？', opts: ['(A) 乘坐馬車', '(B) 君王乘坐的車子，代指天子', '(C) 隨從的車隊', '(D) 運輸軍糧的車輛'], ans: 1, exp: '「乘（ㄕㄥˋ）輿」本指君王所乘的車子，文中借代為漢文帝。' },
+      { id: 'q7_15', unit: 'L7', type: 'choice', q: '15. 「縣人來，聞蹕，匿橋下」中的「縣人」，在文中的用法為何？', opts: ['(A) 縣令的隨從', '(B) 縣民，此為人犯的自稱', '(C) 鄰縣的商人', '(D) 守橋的士兵'], ans: 1, exp: '「縣人」即縣民，是該名百姓在廷尉審問時的自稱。' },
+      { id: 'q7_16', unit: 'L7', type: 'choice', q: '16. 下列「之」字的用法，何者指代「人犯（縣人）」？', opts: ['(A) 釋「之」為廷尉', '(B) 久「之」，以為行已過', '(C) 於是騎捕，屬「之」廷尉', '(D) 唯陛下察「之」'], ans: 2, exp: '(A)張釋之；(B)語助詞無義；(C)代詞，指縣人；(D)代詞，指這件事。' },
+      { id: 'q7_17', unit: 'L7', type: 'choice', q: '17. 下列「之」字，何者為「助詞，無實義，只起補足音節作用」？', opts: ['(A) 久「之」，以為行已過', '(B) 釋「之」治問', '(C) 上使立誅「之」則已', '(D) 而廷尉乃當「之」罰金'], ans: 0, exp: '「久之」的「之」是時間副詞後的音節助詞，無實義。' },
+      { id: 'q7_18', unit: 'L7', type: 'choice', q: '18. 下列「為」字，何者讀音為 ㄨㄟˋ（因為）？', opts: ['(A) 釋之「為」廷尉', '(B) 一傾而天下用法皆「為」輕重', '(C) 選「為」郎官', '(D) 化險「為」夷'], ans: 1, exp: '「一傾而天下用法皆為（ㄨㄟˋ）輕重」的「為」解作「因為」。' },
+      { id: 'q7_19', unit: 'L7', type: 'fill', q: '19. 【填充】「中渭橋」是古代橋名，位於今陝西省______市東南。', ans: '咸陽', exp: '課本注釋③：中渭橋，古橋名，在今陝西省咸陽市東南。' },
+      { id: 'q7_20', unit: 'L7', type: 'fill', q: '20. 【填充】「廷尉」是漢代主管______的最高官吏。', ans: '司法', exp: '課本注釋①：廷尉，漢代主管司法的最高官吏。' },
+      { id: 'q7_21', unit: 'L7', type: 'fill', q: '21. 【填充】「陛下」本指帝王宮殿前的______，後來作為古代臣民對帝王的敬稱。', ans: '臺階', exp: '課本注釋㉕：陛，音 ㄅㄧˋ，帝王宮殿前的臺階。' },
+      { id: 'q7_22', unit: 'L7', type: 'fill', q: '22. 【填充】「方其時，上使立誅之則已」中的「方」字，解釋為「______」。', ans: '當', exp: '課本注釋⑰：方其時，當那個時候。方，正當。' },
+      { id: 'q7_23', unit: 'L7', type: 'choice', q: '23. 下列哪一組詞語的「字形」完全正確？', opts: ['(A) 犯蹕／廷慰／奏當', '(B) 民安所錯其手足／傾斜／立誅之', '(C) 乘與／中渭橋／陛下', '(D) 治問／罰金／察納雅言'], ans: 1, exp: '(A)廷「尉」；(C)乘「輿」；(D)「察」納雅言（無誤，但B亦完全正確，本題以B最貼合課文原句）。' },
+      { id: 'q7_24', unit: 'L7', type: 'choice', q: '24. 「中渭橋」的「渭」與下列何字讀音相同？', opts: ['(A) 謂', '(B) 胃', '(C) 畏', '(D) 以上皆是'], ans: 3, exp: '「渭、謂、胃、畏」皆讀 ㄨㄟˋ。' },
+      { id: 'q7_25', unit: 'L7', type: 'choice', q: '25. 「治問」一詞在課文中的意思是？', opts: ['(A) 治療傷勢', '(B) 審問', '(C) 治理國家', '(D) 詢問病況'], ans: 1, exp: '課本注釋⑦：治問，審問。' },
+      { id: 'q7_26', unit: 'L7', type: 'choice', q: '26. 「天下之平也」的「平」字，詞性與意義為何？', opts: ['(A) 形容詞，平坦', '(B) 名詞，執法的標準', '(C) 動詞，平定', '(D) 副詞，平常'], ans: 1, exp: '課本注釋⑳：天下之平，天下執法的標準。平，標準（名詞）。' },
+      { id: 'q7_27', unit: 'L7', type: 'choice', q: '27. 「已而」與「則已」的「已」字，意義分別為何？', opts: ['(A) 已經／罷了', '(B) 停止／已經', '(C) 罷了／已經', '(D) 後來／停止'], ans: 0, exp: '「已而」是「不久、已經」；「立誅之則已」的「已」是「罷了、就算了」。' },
+      { id: 'q7_28', unit: 'L7', type: 'choice', q: '28. 「見乘輿車騎即走耳」中的「走」字，古今義不同，文中的「走」是指？', opts: ['(A) 散步', '(B) 奔跑', '(C) 離開', '(D) 走路'], ans: 1, exp: '文言文中「走」多指「奔跑」，「行」才是走路。' },
 
-      // 第八課
-      {
-        id: 'q8_1', lesson: 8, type: 'mcq', source: '第八課 讀後檢測站 p.130',
-        question: '《找尋失落的水源》一文的主旨為何？',
-        options: ['(A) 對水源地印象的驚異', '(B) 對大自然奧秘的感受', '(C) 人神交流感應的故事', '(D) 珍愛自然，取用有節'],
-        answer: '(D) 珍愛自然，取用有節',
-        explanation: '本文藉由老獵人找尋水源與父子對話，闡述原住民尊重自然、節制取用（「夠用就好」）的永續生活哲學。'
-      },
-      {
-        id: 'q8_2', lesson: 8, type: 'mcq', source: '第八課 讀後檢測站 p.130',
-        question: '祖父說：「自然從未啞過，只是我們一直在背離她而已，我們不敢用真實去面對她，我們脫離了與她的歸屬感，讓自己獨享一切。」這段話主要想表達什麼？',
-        options: ['(A) 族人離開故鄉，讓自然感到寂寞', '(B) 人們只知向自然索取卻忘了溝通', '(C) 自然生生不息，人類卻帶來浩劫', '(D) 面對自然被破壞，人們無能為力'],
-        answer: '(B) 人們只知向自然索取卻忘了溝通',
-        explanation: '大自然一直都在發聲與回應，是現代人一味索取、背離了與土地的連結與傾聽。'
-      },
-      {
-        id: 'q8_3', lesson: 8, type: 'mcq', source: '第八課 讀後檢測站 p.130',
-        question: '作者建議父親賣水，父親卻回應：「來到這裡飲用到水的人，才能喝到最甜、最有味道的水。」下列何者最能傳達其中涵義？',
-        options: ['(A) 這裡的水質比其他地方更為甘甜', '(B) 水源地的水量過少，無法包裝販售', '(C) 親自付出，才能享受到真正的美好', '(D) 水源是族人所有，銷售利益應共享'],
-        answer: '(C) 親自付出，才能享受到真正的美好',
-        explanation: '父親說「唯有付出才能知道享用、受益的感覺」，說明走入山林親自體會才能感受到甘甜與大地的親情。'
-      },
-      {
-        id: 'q8_4', lesson: 8, type: 'mcq', source: '第八課 讀後檢測站 p.130',
-        question: '根據老獵人找水源的故事，以下何者「無法」反映原住民族的生存智慧？',
-        options: ['(A) 以尊重、敬畏的態度珍惜水源', '(B) 深信全賴自身努力挖掘到水源', '(C) 利用竹管引水展現觀察與技術', '(D) 傳承與自然和諧共生的價值觀'],
-        answer: '(B) 深信全賴自身努力挖掘到水源',
-        explanation: '老獵人是順應樹木根部蓄水的自然原理，並虔誠向水源訴說心聲，並非只靠蠻力挖掘。'
-      },
-      {
-        id: 'q8_5', lesson: 8, type: 'mcq', source: '第八課 應用練習 p.133',
-        question: '根據課本應用練習排灣族與魯凱族的神話傳說，「百步蛇」在兩族的生活文化中具有何種重要涵義？',
-        options: ['(A) 是自然界極重要的狩獵者，維護獵場平衡', '(B) 能有效抗衡天災人禍，保護族人出入平安', '(C) 將其視為祖靈的信仰，受族人瞻仰與崇拜', '(D) 具吉祥寓意的裝飾品，僅見於喜慶場合中'],
-        answer: '(C) 將其視為祖靈的信仰，受族人瞻仰與崇拜',
-        explanation: '課本 p.132–133 指出：對排灣族而言百步蛇是祖靈化身；對魯凱族而言百步蛇是地位崇高的神祇，圖騰常見於祖靈柱上，受族人瞻仰敬拜。'
-      },
-      {
-        id: 'q8_6', lesson: 8, type: 'fill', source: '第八課 注釋 p.123',
-        question: '【填充】排灣族語「卡瑪」（kama）在漢語中是什麼稱謂？（請填二字）',
-        answer: '父親',
-        accept: ['父親', '爸爸'],
-        explanation: '課本 p.123 注釋②：卡瑪，排灣族語，音讀 kama，即父親。'
-      },
+      // --- 二、課文文意與人物分析（29~58題） ---
+      { id: 'q7_29', unit: 'L7', type: 'choice', q: '29. 【課本讀後檢測1】文帝曾質疑法律判決，而張釋之成功說服文帝的主要理由為何？', opts: ['(A) 民安所錯其手足', '(B) 一人犯蹕，當罰金', '(C) 且方其時，上使立誅之則已', '(D) 法者，天子所與天下公共也'], ans: 3, exp: '課本 p.112 第 1 題正解 (D)：張釋之以「法律是天子與天下人共同遵守的」為核心理由說服文帝。' },
+      { id: 'q7_30', unit: 'L7', type: 'choice', q: '30. 【課本讀後檢測2】下列何者最能看出縣人驚動皇帝座車是無心之過？', opts: ['(A) 上行，出中渭橋', '(B) 縣人來，聞蹕，匿橋下', '(C) 久之，以為行已過，即出', '(D) 有一人從橋下走出，乘輿馬驚'], ans: 2, exp: '課本 p.112 第 2 題正解 (C)：縣人聽到管制已先躲在橋下，過了很久「以為隊伍已經過去」才出來，足見非故意衝撞。' },
+      { id: 'q7_31', unit: 'L7', type: 'choice', q: '31. 【課本讀後檢測3】文帝怒曰：「此人親驚吾馬，吾馬賴柔和，令他馬，固不敗傷我乎？而廷尉乃當之罰金！」話中有何言外之意？', opts: ['(A) 抱怨身邊侍衛不夠盡責', '(B) 讚美自己的馬非常溫馴', '(C) 認為應加重縣人的刑罰', '(D) 肯定廷尉的斷案能力佳'], ans: 2, exp: '課本 p.112 第 3 題正解 (C)：文帝認為若換成別匹馬自己早受傷了，言下之意是嫌罰金太輕、應該重罰。' },
+      { id: 'q7_32', unit: 'L7', type: 'choice', q: '32. 【課本讀後檢測4】文中文帝在「乘輿馬驚」、「廷尉當是也」兩個時間點的情緒分別為何？', opts: ['(A) 憤怒 → 平和', '(B) 驚訝 → 悲傷', '(C) 憤怒 → 驚訝', '(D) 驚訝 → 憤怒'], ans: 0, exp: '課本 p.112 第 4 題：馬受驚時文帝大怒（憤怒），聽完張釋之分析沉思良久後認同判決（平和）。' },
+      { id: 'q7_33', unit: 'L7', type: 'choice', q: '33. 【課本讀後檢測5】本文由多段對話鋪敘而成，下列關於此寫法的敘述何者「不正確」？', opts: ['(A) 能推展事件的情節', '(B) 呈現語錄體的特色', '(C) 展現人物的性格或情緒', '(D) 富臨場感，使人如聞其聲，如見其人'], ans: 1, exp: '課本 p.112 第 5 題：本文為紀傳體史傳散文，並非語錄體（如《論語》才是語錄體），故 (B) 不正確。' },
+      { id: 'q7_34', unit: 'L7', type: 'choice', q: '34. 縣人從橋下走出的起因是什麼？', opts: ['(A) 橋下有蛇蟲出沒', '(B) 躲了很久，以為皇帝儀仗隊伍已經通過', '(C) 想要向皇帝攔轎喊冤', '(D) 沒聽到交通管制的號令'], ans: 1, exp: '縣人本來有遵守規定躲在橋下，只因等了很久誤以為隊伍已走完才出來。' },
+      { id: 'q7_35', unit: 'L7', type: 'choice', q: '35. 張釋之在審問縣人後，最初向漢文帝提出的判決是什麼？', opts: ['(A) 斬首示眾', '(B) 罰金', '(C) 關入大牢三年', '(D) 無罪釋放'], ans: 1, exp: '依據漢律「一人犯蹕，當罰金」，張釋之依法判處罰金。' },
+      { id: 'q7_36', unit: 'L7', type: 'choice', q: '36. 為什麼張釋之說「方其時，上使立誅之則已」？', opts: ['(A) 鼓勵文帝以後遇到犯人都直接殺掉', '(B) 說明當時若皇上直接動用君權處決，就屬於皇上的特權處置；但既已交給廷尉，就必須依法律標準判決', '(C) 抱怨文帝把燙手山芋丟給自己', '(D) 暗示縣人其實罪該萬死'], ans: 1, exp: '這句話點出「君權」與「司法權」的界線：一旦案件進入司法程序（下廷尉），就不能再受君王個人情緒左右。' },
+      { id: 'q7_37', unit: 'L7', type: 'choice', q: '37. 「廷尉，天下之平也」這句話展現了張釋之什麼樣的態度？', opts: ['(A) 驕傲自大，不把皇帝放在眼裡', '(B) 勇於承擔司法公正執法的責任，不卑不亢', '(C) 推卸責任給其他官員', '(D) 逢迎拍馬，順從君意'], ans: 1, exp: '張釋之明確指出廷尉是天下執法的標竿，展現其剛正不阿的風骨。' },
+      { id: 'q7_38', unit: 'L7', type: 'choice', q: '38. 若執法者因君王喜怒而任意加重或減輕刑罰，會造成什麼後果？', opts: ['(A) 百姓會更加敬畏皇室', '(B) 天下執法都跟著偏頗，百姓不知如何自處，法律失去公信力', '(C) 國庫收入會大幅增加', '(D) 社會治安立刻變好'], ans: 1, exp: '即文中「法不信於民」、「一傾而天下用法皆為輕重，民安所錯其手足」。' },
+      { id: 'q7_39', unit: 'L7', type: 'choice', q: '39. 文末漢文帝沉思「良久」後說：「廷尉當是也。」這展現了漢文帝的何種特質？', opts: ['(A) 優柔寡斷，沒有主見', '(B) 害怕張釋之的權勢', '(C) 尊重司法、勇於認錯、察納雅言的明君風範', '(D) 敷衍了事，不想再爭辯'], ans: 2, exp: '「良久」二字刻畫文帝從憤怒轉為冷靜思考，最終肯認法治原則，展現其寬宏與明理。' },
+      { id: 'q7_40', unit: 'L7', type: 'choice', q: '40. 本文雖然只有短短兩百字不到，卻能把人物寫得生動鮮明，主要原因為何？', opts: ['(A) 大量描寫中渭橋的風景', '(B) 司馬遷在文末寫了長篇大論的評論', '(C) 精準運用對話推進情節，並善用關鍵字詞（如「怒」、「良久」）刻畫神態', '(D) 採用倒敘法製造懸疑'], ans: 2, exp: '全文未加作者個人評論，全靠精鍊敘事與人物對話、神情動詞凸顯性格。' },
+      { id: 'q7_41', unit: 'L7', type: 'choice', q: '41. 下列何者最適合用來形容《張釋之執法》中的張釋之？', opts: ['(A) 剛正不阿、不畏權勢', '(B) 圓滑世故、見風轉舵', '(C) 嚴刑峻法、冷酷無情', '(D) 唯唯諾諾、明哲保身'], ans: 0, exp: '張釋之面對天子震怒仍堅持依法判決，正是「剛正不阿、不畏權勢」。' },
+      { id: 'q7_42', unit: 'L7', type: 'choice', q: '42. 《張釋之執法》一文揭示的現代法治精神與下列何者最接近？', opts: ['(A) 刑不上大夫，禮不下庶人', '(B) 王子犯法與庶民同罪（法律之前人人平等）', '(C) 亂世用重典', '(D) 君要臣死，臣不得不死'], ans: 1, exp: '「法者，天子所與天下公共也」即現代「法律之前人人平等」的法治核心精神。' },
+      { id: 'q7_43', unit: 'L7', type: 'fill', q: '43. 【填充】《張釋之執法》中，張釋之指出「法者，天子所與天下______也。」', ans: '公共', exp: '課文原句：「法者，天子所與天下公共也。」' },
+      { id: 'q7_44', unit: 'L7', type: 'fill', q: '44. 【填充】文帝在憤怒時認為「此人親驚吾馬，吾馬賴______，令他馬，固不敗傷我乎？」', ans: '柔和', exp: '課文原句：「吾馬賴柔和」。' },
+      { id: 'q7_45', unit: 'L7', type: 'fill', q: '45. 【填充】本文記敘漢文帝出巡經過______橋時，有一人犯蹕驚動馬匹的審理經過。', ans: '中渭', exp: '課文原句：「上行，出中渭橋」。' },
+      { id: 'q7_46', unit: 'L7', type: 'choice', q: '46. 下列哪一句話是「縣人」在審訊時所說的供詞？', opts: ['(A) 有一人從橋下走出，乘輿馬驚', '(B) 縣人來，聞蹕，匿橋下。久之，以為行已過，即出，見乘輿車騎即走耳', '(C) 一人犯蹕，當罰金', '(D) 廷尉，天下之平也'], ans: 1, exp: '(B)為縣人陳述自己躲在橋下及誤以為隊伍已過的經過。' },
+      { id: 'q7_47', unit: 'L7', type: 'choice', q: '47. 縣人「見乘輿車騎即走耳」，他當時為何要立刻奔跑？', opts: ['(A) 想要追上去看皇帝長什麼樣子', '(B) 發現隊伍還沒走完，心裡慌張害怕而趕緊跑開', '(C) 打算衝過去嚇唬馬匹', '(D) 奉命去通報下一個關卡'], ans: 1, exp: '縣人發現自己誤判時間、衝撞了御駕，心生恐懼才拔腿就跑。' },
+      { id: 'q7_48', unit: 'L7', type: 'choice', q: '48. 文中「上怒曰」與「良久，上曰」兩處對比，顯示出文帝的哪種轉變？', opts: ['(A) 從理智轉為衝動', '(B) 從情緒用事轉為理性尊重法制', '(C) 從寬容轉為記恨', '(D) 從信任廷尉轉為懷疑廷尉'], ans: 1, exp: '文帝一開始因自身差點受傷而情緒動怒，聽進張釋之諫言後回歸理性。' },
+      { id: 'q7_49', unit: 'L7', type: 'choice', q: '49. 司馬遷在《史記》中特地記載這件「一人犯蹕」的小案子，用意為何？', opts: ['(A) 紀錄漢代交通違規的罰款金額', '(B) 彰顯張釋之執法公正的風骨，以及漢文帝尊重司法的雅量', '(C) 批評漢文帝馬術不精', '(D) 說明長安城橋梁建設的堅固'], ans: 1, exp: '透過看似微小的案件，對比出臣子的剛正與君王的明理，展現司馬遷的史識。' },
+      { id: 'q7_50', unit: 'L7', type: 'choice', q: '50. 下列成語何者與張釋之的精神「無關」？', opts: ['(A) 鐵面無私', '(B) 執法如山', '(C) 剛正不阿', '(D) 循私舞弊'], ans: 3, exp: '「循私舞弊」指為私情做違法的事，與張釋之完全相反。' },
 
-      // 第九課
-      {
-        id: 'q9_1', lesson: 9, type: 'mcq', source: '第九課 讀後檢測站 p.141',
-        question: '《一棵開花的樹》一詩的主旨為何？',
-        options: ['(A) 否定「一見鍾情」的愛情', '(B) 歌頌無怨無悔的愛情令人動容', '(C) 花開花落、時光流逝的感嘆', '(D) 落花有意、流水無情的感傷'],
-        answer: '(D) 落花有意、流水無情的感傷',
-        explanation: '少女滿懷熱情盛開等待，對方卻無視地走過，呈現「落花有意、流水無情」的深沉失落與感傷。'
-      },
-      {
-        id: 'q9_2', lesson: 9, type: 'mcq', source: '第九課 讀後檢測站 p.141',
-        question: '「陽光下慎重地開滿了花／朵朵都是我前世的盼望」此詩句表達何種意旨？',
-        options: ['(A) 女子在陽光下嬌豔如花', '(B) 女子熱戀時的心花怒放', '(C) 女子竭盡心思吸引對方目光', '(D) 春光明媚，萬紫千紅的美景'],
-        answer: '(C) 女子竭盡心思吸引對方目光',
-        explanation: '「慎重地開滿了花」寫出少女盛裝熱情、虔誠盼望心儀對象注意的深情。'
-      },
-      {
-        id: 'q9_3', lesson: 9, type: 'mcq', source: '第九課 讀後檢測站 p.141',
-        question: '「在你身後落了一地的／朋友啊 那不是花瓣／是我凋零的心」這段詩句表達出何種心情？',
-        options: ['(A) 花落傷春的感慨', '(B) 期待落空的感傷', '(C) 對年華老去的感嘆', '(D) 對一事無成的懊悔'],
-        answer: '(B) 期待落空的感傷',
-        explanation: '對方無視走過後，滿樹繁花化為一地花瓣，象徵少女滿懷期待卻落空的心碎感傷。'
-      },
-      {
-        id: 'q9_4', lesson: 9, type: 'mcq', source: '第九課 讀後檢測站 p.141',
-        question: '「如何讓你遇見我／在我最美麗的時刻／為這／我已在佛前 求了五百年」流露出何種心緒？',
-        options: ['(A) 剛愎自用', '(B) 執迷不悟', '(C) 痴心妄想', '(D) 殷般期盼'],
-        answer: '(D) 殷般期盼',
-        explanation: '在佛前求了五百年，只為在最美麗的時刻與對方相遇，表現極為虔誠、殷切的期盼。'
-      },
-      {
-        id: 'q9_5', lesson: 9, type: 'mcq', source: '第九課 應用練習 p.144',
-        question: '蓉子〈傘〉：「一傘在握 開闔自如／闔則為竿為杖 開則為花為亭／亭中藏一個寧靜的我」，這段詩句的涵義為何？',
-        options: ['(A) 圓滿自足的生命情境在我掌握中', '(B) 世間苦樂決定於所處環境的優劣', '(C) 凡事逆來順受是處世的最高原則', '(D) 遭遇挫折時必須要有朋友的扶持'],
-        answer: '(A) 圓滿自足的生命情境在我掌握中',
-        explanation: '課本 p.144 解析：作者由傘的功能寫到內心的寧靜、怡然，暗喻無論處在順境、逆境都能收放自如、掌握圓滿自足的生命情境。'
-      },
-      {
-        id: 'q9_6', lesson: 9, type: 'fill', source: '第九課 課文賞析 p.140',
-        question: '【填充】席慕蓉《一棵開花的樹》全詩不著一個「〇」字，卻將少女渴求愛情的情懷刻畫得細膩感人。（請填一字）',
-        answer: '愛',
-        accept: ['愛'],
-        explanation: '課本 p.140 課文賞析：「全詩不著一個『愛』字，卻將少女渴求愛情的情懷刻畫得細膩感人。」'
-      },
+      // --- 三、作者、《史記》文學常識與語文充電站（51~68題） ---
+      { id: 'q7_51', unit: 'L7', type: 'choice', q: '51. 關於《史記》的敘述，下列何者「錯誤」？', opts: ['(A) 作者為西漢司馬遷', '(B) 記載從黃帝到漢武帝約三千年的歷史', '(C) 是中國第一部編年體通史', '(D) 全書共一百三十篇，分為本紀、表、書、世家、列傳五類'], ans: 2, exp: '《史記》是「紀傳體」通史之祖（《資治通鑑》才是編年體通史），故 (C) 錯誤。' },
+      { id: 'q7_52', unit: 'L7', type: 'choice', q: '52. 在《史記》的五種體例中，用來記載「帝王事蹟」的是哪一類？', opts: ['(A) 本紀', '(B) 世家', '(C) 列傳', '(D) 書'], ans: 0, exp: '本紀記帝王，世家記諸侯王侯，列傳記重要人物。' },
+      { id: 'q7_53', unit: 'L7', type: 'choice', q: '53. 張釋之在《史記》中被歸入哪一種體例？', opts: ['(A) 本紀', '(B) 世家', '(C) 列傳', '(D) 表'], ans: 2, exp: '本文選自《史記・張釋之馮唐列傳》，屬於「列傳」。' },
+      { id: 'q7_54', unit: 'L7', type: 'choice', q: '54. 司馬遷是因為替哪一位將領辯護而觸怒漢武帝，導致入獄受宮刑？', opts: ['(A) 衛青', '(B) 霍去病', '(C) 李陵', '(D) 李廣'], ans: 2, exp: '課本作者介紹：司馬遷因李陵事件入獄，受宮刑，出獄後發憤完成《史記》。' },
+      { id: 'q7_55', unit: 'L7', type: 'choice', q: '55. 司馬遷在擔任什麼官職期間，得以飽覽皇家藏書並繼承父志撰寫《史記》？', opts: ['(A) 廷尉', '(B) 太史令', '(C) 丞相', '(D) 御史大夫'], ans: 1, exp: '漢武帝時，司馬遷繼承父職為「太史令」。' },
+      { id: 'q7_56', unit: 'L7', type: 'choice', q: '56. 【語文充電站】古代車輪中心的圓木稱為什麼？', opts: ['(A) 軸', '(B) 轂', '(C) 輻', '(D) 軹'], ans: 1, exp: '課本 p.118：車輪中心的圓木叫「轂（ㄍㄨˇ）」。' },
+      { id: 'q7_57', unit: 'L7', type: 'choice', q: '57. 【語文充電站】連接車轂與輪圈的直木稱為什麼？', opts: ['(A) 輻', '(B) 軸', '(C) 軌', '(D) 轍'], ans: 0, exp: '課本 p.118：連接轂與輪圈的直木稱為「輻（ㄈㄨˊ）」，成語「輻輳」即源于此。' },
+      { id: 'q7_58', unit: 'L7', type: 'choice', q: '58. 【語文充電站】成語「重蹈覆轍」中的「轍」字，原本是指什麼？', opts: ['(A) 車輪中心的圓木', '(B) 貫穿兩輪的橫桿', '(C) 車輪在泥道上壓出來的痕跡', '(D) 車上供手憑依的橫木'], ans: 2, exp: '課本 p.118：「轍」是車輪在泥道上壓出來的痕跡，「重蹈覆轍」比喻不能吸取教訓而再犯同樣錯誤。' },
+      { id: 'q7_59', unit: 'L7', type: 'choice', q: '59. 【語文充電站】成語「輻輳」用來比喻人或物從八方聚集在一起，其中的「輳」字意義為何？', opts: ['(A) 輻條湊集在車轂上', '(B) 車輪斷裂', '(C) 馬匹奔跑', '(D) 道路寬廣'], ans: 0, exp: '課本 p.118：一根根的輻條湊集在轂上，稱為「輻輳（ㄘㄡˋ）」。' },
+      { id: 'q7_60', unit: 'L7', type: 'choice', q: '60. 【語文充電站】在戰國以前，馬主要是用來拉車的，因此「駕車」又稱為什麼？', opts: ['(A) 騎馬', '(B) 駕馬', '(C) 賽馬', '(D) 牧馬'], ans: 1, exp: '課本 p.118：戰國以前馬是專為拉車用的，因此車、馬意義相連，「駕車」就是「駕馬」，「乘馬」也是「乘車」。' },
+      { id: 'q7_61', unit: 'L7', type: 'fill', q: '61. 【填充】《史記》是我國______體通史之祖，也是通史之祖。', ans: '紀傳', exp: '課本 p.106 課文前哨站：《史記》為中國紀傳體之祖，也是通史之祖。' },
+      { id: 'q7_62', unit: 'L7', type: 'fill', q: '62. 【填充】古代車子底部有一根貫穿兩側車輪的橫桿，稱為「______」。', ans: '軸', exp: '課本 p.118 語文充電站：貫穿兩側車輪的橫桿，稱為「軸」。' },
+      { id: 'q7_63', unit: 'L7', type: 'fill', q: '63. 【填充】古時車子兩輪之間的距離稱為「______」，後來引申為法度、規範。', ans: '軌', exp: '課本 p.118 語文充電站：「軌」是古時車子兩輪之間的距離。' },
+      { id: 'q7_64', unit: 'L7', type: 'choice', q: '64. 下列關於《史記》文學價值的敘述，何者正確？', opts: ['(A) 僅記錄枯燥的年代大事，缺乏人物刻畫', '(B) 善於透過具體事件與人物對話表現人物性格，為後世散文典範', '(C) 全書用韻文寫成，是唐詩的源頭', '(D) 魯迅曾批評它毫無文學價值'], ans: 1, exp: '課本 p.106：《史記》善於透過具體事件、人物對話表現人物性格，語言鮮明生動，極具文學價值。' },
+      { id: 'q7_65', unit: 'L7', type: 'choice', q: '65. 《張釋之執法》在寫作上運用了「襯托」手法，請問漢文帝的「震怒」主要是為了襯托張釋之的什麼特質？', opts: ['(A) 膽小怕事', '(B) 沉著冷靜、不卑不亢、依法論事', '(C) 口若懸河、善於狡辯', '(D) 地位比皇帝還高'], ans: 1, exp: '以文帝的盛氣震怒，反襯張釋之的沉著冷靜與堅守法治原則。' },
 
-      // 第十課
-      {
-        id: 'q10_1', lesson: 10, type: 'mcq', source: '第十課 讀後檢測站 p.160',
-        question: '在《畫的哀傷》中，岡本對志村的態度變化依序為何？',
-        options: ['(A) 怨恨 → 友好 → 思念', '(B) 怨恨 → 思念 → 友好', '(C) 友好 → 怨恨 → 思念', '(D) 思念 → 怨恨 → 友好'],
-        answer: '(A) 怨恨 → 友好 → 思念',
-        explanation: '岡本起初因繪畫被超越而怨恨志村；後來在河畔一起寫生化解敵意成為摯友；多年後得知志村逝世，重遊舊地滿懷思念。'
-      },
-      {
-        id: 'q10_2', lesson: 10, type: 'mcq', source: '第十課 讀後檢測站 p.160',
-        question: '當岡本以志村為寫生對象時，為何先前對他的憎恨完全拋諸腦後？',
-        options: ['(A) 岡本需要志村的配合才能完成自己的作品', '(B) 岡本創作之時能以較客觀的態度欣賞志村', '(C) 岡本發現志村和自己都從寫生中提升畫技', '(D) 岡本受到志村的鼓勵而重拾對畫畫的信心'],
-        answer: '(B) 岡本創作之時能以較客觀的態度欣賞志村',
-        explanation: '課本 p.160 解析：岡本在觀察志村與周遭美景時，站在較客觀的立場觀察、不帶有成見，原本的憎恨便隨著專注創作而消失。'
-      },
-      {
-        id: 'q10_3', lesson: 10, type: 'mcq', source: '第十課 讀後檢測站 p.160',
-        question: '下列何者「最無法」看出岡本為超越志村所付出的努力？',
-        options: ['(A) 放學回家後，拚命看書臨摹', '(B) 到馬廄觀察馬的輪廓、陰影', '(C) 買完粉彩筆後衝到河邊練習', '(D) 積極打聽志村作品展的題材'],
-        answer: '(D) 積極打聽志村作品展的題材',
-        explanation: '積極打聽對方作品展的題材只是出於好奇猜測與好勝心理，並非增進自己繪畫實力的努力。'
-      },
-      {
-        id: 'q10_4', lesson: 10, type: 'mcq', source: '第十課 讀後檢測站 p.160',
-        question: '根據《畫的哀傷》，岡本在文末所感受到的「哀傷」與下列何者詩意最相近？',
-        options: ['(A) 同是天涯淪落人，相逢何必曾相識', '(B) 君埋泉下泥銷骨，我寄人間雪滿頭', '(C) 遙知兄弟登高處，遍插茱萸少一人', '(D) 勸君更盡一杯酒，西出陽關無故人'],
-        answer: '(B) 君埋泉下泥銷骨，我寄人間雪滿頭',
-        explanation: '白居易〈夢微之〉「君埋泉下泥銷骨，我寄人間雪滿頭」抒發好友已逝、自己獨留人世的悼亡哀傷，與岡本重遊野外悼念志村最相近。'
-      },
-      {
-        id: 'q10_5', lesson: 10, type: 'fill', source: '第十課 課文與注釋 p.150, 157',
-        question: '【填充】岡本在作品展看到志村的粉彩畫大受好評後，衝到河畔「〇〇頓足」放聲大哭，形容極為悲憤或悔恨的樣子。（請填二字）',
-        answer: '捶胸',
-        accept: ['捶胸'],
-        explanation: '課本 p.157 注釋③：捶胸頓足，搥打胸膛，以腳跺地，形容極為悲憤或悔恨的樣子。'
-      },
-      {
-        id: 'q10_6', lesson: 10, type: 'fill', source: '第十課 課文賞析 p.158',
-        question: '【填充】《畫的哀傷》文末岡本重遊寫生野外，風景依舊而摯友已逝，正反襯出「景物依舊，〇〇已非」的惆悵。（請填二字）',
-        answer: '人事',
-        accept: ['人事'],
-        explanation: '課本 p.158 課文賞析：「景物依舊，人事已非」的今昔之別，使內心的蒼涼更增添惆悵。'
-      }
+      // --- 四、課本應用練習（呂不韋＆行人優先區圖文閱讀，66~82題） ---
+      { id: 'q7_66', unit: 'L7', type: 'choice', q: '66. 【應用練習一：呂不韋與子楚】根據文中人物背景與對話情境，推測呂不韋最可能用哪一句話來說服子楚？', opts: ['(A) 我只是不忍心看您受苦，才想幫您光耀門庭', '(B) 我只希望天下能夠太平安樂，不再受戰爭侵擾', '(C) 我的門庭正需藉您的門庭光耀，才能有所提升', '(D) 我想和您合作，未來成為秦國最富有的大商人'], ans: 2, exp: '課本 p.115 第 1 題正解 (C)：呂不韋直言「我的門庭正需藉您的門庭光耀，才能有所提升」，坦白雙方互利，讓子楚心領神會。' },
+      { id: 'q7_67', unit: 'L7', type: 'choice', q: '67. 【應用練習一：呂不韋與子楚】根據本文情境，推測兩人會面時，子楚對呂不韋的態度有何轉變？', opts: ['(A) 從敬畏到信任', '(B) 從輕視到看重', '(C) 從親近到疏遠', '(D) 從尊重到冷淡'], ans: 1, exp: '課本 p.115 第 2 題正解 (B)：子楚一開始笑說「您還是先光耀自己的門庭，再來幫我吧！」帶輕視意味；促膝長談後則看重並聽從其計畫。' },
+      { id: 'q7_68', unit: 'L7', type: 'choice', q: '68. 呂不韋原本的身分是什麼？他為何想幫助在趙國當人質的子楚？', opts: ['(A) 趙國將軍；想背叛趙國', '(B) 富有的大商人；渴望藉政治投資提升自己的社會地位', '(C) 秦國丞相；奉秦王命令來接人', '(D) 儒家學者；想推行仁政'], ans: 1, exp: '課本 p.114：呂不韋雖事業有成，但深感商人社會地位低下，渴望提升身分，故計畫助子楚成為秦國太子。' },
+      { id: 'q7_69', unit: 'L7', type: 'choice', q: '69. 「促膝長談」中的「促膝」意思為何？', opts: ['(A) 催促對方快點離開', '(B) 膝蓋相靠，形容親近地長談', '(C) 跪在地上請罪', '(D) 跑步追趕'], ans: 1, exp: '課本 p.114 注釋①：促膝，膝蓋相靠，形容親近的樣子。' },
+      { id: 'q7_70', unit: 'L7', type: 'choice', q: '70. 呂不韋說「您有所不知」，展現了他怎樣的說話技巧？', opts: ['(A) 憤怒拍桌，指責子楚沒眼光', '(B) 不急不躁，先引發對方好奇心再點破雙方共同利益', '(C) 謙虛認輸，轉身離開', '(D) 炫耀自己有多少黃金'], ans: 1, exp: '面對子楚的輕視，呂不韋冷靜回應「您有所不知」，成功引起子楚重視。' },
+      { id: 'q7_71', unit: 'L7', type: 'choice', q: '71. 【應用練習二：行人優先區】根據課本 p.116–118 圖文，行人優先區起（終）點標誌的外觀為何？', opts: ['(A) 圓形紅底白字', '(B) 方形藍底白字及白色圖案，畫有人車、建物等圖案', '(C) 三角形黃底黑邊', '(D) 八角形紅底白字'], ans: 1, exp: '課本 p.116 與 p.118 第 1 題：其標誌為「方形藍底白字及白色圖案」，畫有人車、建物等圖案。' },
+      { id: 'q7_72', unit: 'L7', type: 'choice', q: '72. 【應用練習二：行人優先區】下列何人的行為「不會」被警察取締？', opts: ['(A) 花花行走於行人優先區時，直接穿越馬路通行，不用靠邊行走', '(B) 騎乘自行車的全全，為避開行人穿越道上的行人而騎上機慢車道', '(C) 開計程車的翰翰，行經行人穿越道時車頭已轉入穿越道，並與行人距離小於3公尺', '(D) 騎乘摩托車的安安，行駛於行人優先區時減速至20公里，並輕按喇叭提醒行人'], ans: 0, exp: '課本 p.118 第 2 題正解 (A)：行人在劃設的「行人優先區」內擁有最優先路權，不用靠邊行走，道路全寬通行，即使有天橋或地下道也可直接穿越馬路。' },
+      { id: 'q7_73', unit: 'L7', type: 'choice', q: '73. 車輛行經「行人優先區」時，最高時速限制為多少？且是否可以按喇叭？', opts: ['(A) 時速不得超過 20 公里，且禁止按喇叭', '(B) 時速不得超過 30 公里，可輕按喇叭', '(C) 時速不得超過 40 公里，禁止按喇叭', '(D) 時速不得超過 15 公里，可閃大燈'], ans: 0, exp: '課本 p.116：行經行人優先區時，時速不得超過二十公里和禁止按喇叭。' },
+      { id: 'q7_74', unit: 'L7', type: 'choice', q: '74. 在行人優先區內，若車輛「按喇叭驅趕行人」，可處以多少罰鍰？', opts: ['(A) 一百元至三百元', '(B) 三百元至六百元', '(C) 二千四百元', '(D) 三萬六千元'], ans: 1, exp: '課本 p.116：若按喇叭驅趕行人，將可處以罰鍰三百至六百元。' },
+      { id: 'q7_75', unit: 'L7', type: 'choice', q: '75. 在行人優先區內，車輛若「超速四十公里以上」，最高可開罰多少元？', opts: ['(A) 二千四百元', '(B) 六千元', '(C) 一萬二千元', '(D) 三萬六千元'], ans: 3, exp: '課本 p.116：一般超速最重開罰二千四百元，超速四十公里以上，最高開罰三萬六千元。' },
+      { id: 'q7_76', unit: 'L7', type: 'choice', q: '76. 根據課本 p.117 交通安全宣導海報，車輛在號誌化路口轉彎或直行遇行人穿越道時，應與行人保持至少多少距離？', opts: ['(A) 1 公尺', '(B) 2 公尺', '(C) 3 公尺', '(D) 5 公尺'], ans: 2, exp: '課本 p.117 海報：讓行人先走，與行人至少保持 3 公尺距離。' },
+      { id: 'q7_77', unit: 'L7', type: 'choice', q: '77. 根據課本 p.117 宣導海報，行人在一般道路（非行人優先區）上，走斑馬線多少公尺內不得擅自穿越馬路？', opts: ['(A) 30 公尺內', '(B) 50 公尺內', '(C) 100 公尺內', '(D) 200 公尺內'], ans: 2, exp: '課本 p.117 海報：走斑馬線，100 公尺內不得穿越馬路。' },
+      { id: 'q7_78', unit: 'L7', type: 'choice', q: '78. 「行人優先區」主要劃設於哪四類行人較密集的場所周邊？', opts: ['(A) 醫療院所、學校、機關、大眾運輸場站', '(B) 高速公路、工業區、港口、機場', '(C) 國家公園、山區步道、海灘、露營區', '(D) 夜市、棒球場、遊樂園、高爾夫球場'], ans: 0, exp: '課本 p.116：主要劃設區域包括醫療院所、學校、機關和大眾運輸場站等四類行人較密集的場所周邊。' },
+      { id: 'q7_79', unit: 'L7', type: 'choice', q: '79. 台灣交通亂象曾被外媒稱為「行人地獄」，交通部新設「行人優先區」是從哪一年哪一月開始實施？', opts: ['(A) 民國 110 年 5 月', '(B) 民國 112 年 6 月', '(C) 民國 113 年 10 月 1 日', '(D) 民國 115 年 1 月 1 日'], ans: 2, exp: '課本 p.116：於民國 113 年 10 月 1 日新增行人優先區起（終）點標誌。' },
+      { id: 'q7_80', unit: 'L7', type: 'choice', q: '80. 把《張釋之執法》與「行人優先區」新規放在同一課學習，兩者共同的核心價值為何？', opts: ['(A) 古代馬車比現代汽車更安全', '(B) 透過明確的法律與規則規範行為，保障所有人的安全與權益', '(C) 罰款金額越高越好', '(D) 只有皇帝或政府官員才能決定規則'], ans: 1, exp: '兩者皆在強調「法治與守紀精神」，透過共同遵守規範來保障秩序與權益。' },
+      { id: 'q7_81', unit: 'L7', type: 'fill', q: '81. 【填充】《閱讀列車》介紹《一不小心就被吉》一書，書名「吉」諧音「______」，取「差一點就被告」之意。', ans: '告', exp: '課本 p.119 閱讀列車：書名「一不小心就吉」，是取「告」拆寫成「吉」，諧音幽默。' },
+      { id: 'q7_82', unit: 'L7', type: 'fill', q: '82. 【填充】張釋之最後提出「法者，天子所與天下公共也。今法如此而更重之，是法______於民也。」', ans: '不信', exp: '課本原句：「是法不信於民也」，指法律將無法取信於人民。' },
+
+      // ================= 第八課《找尋失落的水源》共 82 題 =================
+      // --- 一、字音字形與排灣族語／注釋（1~25題） ---
+      { id: 'q8_01', unit: 'L8', type: 'choice', q: '1. 下列「 」中的字，何者讀音與「排灣族獵人」的「獵」相同？', opts: ['(A) 涉「獵」群書', '(B) 「臘」月寒冬', '(C) 粗製濫「造」', '(D) 「蠟」燭成灰'], ans: 0, exp: '「獵」音 ㄌㄧㄝˋ；(A)「涉獵」的「獵」亦音 ㄌㄧㄝˋ；(B)「臘」音 ㄌㄚˋ；(D)「蠟」音 ㄌㄚˋ。' },
+      { id: 'q8_02', unit: 'L8', type: 'choice', q: '2. 「背離」一詞中的「背」字，讀音與意義為何？', opts: ['(A) ㄅㄟˋ，背棄、違背', '(B) ㄅㄟ，用背部馱負', '(C) ㄅㄟˋ，人體後面從肩到腰的部分', '(D) ㄆㄟˋ，通「佩」'], ans: 0, exp: '課本 p.123 注釋①：背離，背棄遠離。「背」音 ㄅㄟˋ。' },
+      { id: 'q8_03', unit: 'L8', type: 'choice', q: '3. 文中父親稱呼「卡瑪（kama）」，在排灣族語中是什麼意思？', opts: ['(A) 母親', '(B) 父親', '(C) 祖父', '(D) 獵人'], ans: 1, exp: '課本 p.123 注釋②：卡瑪，排灣族語，音讀 kama，即父親。' },
+      { id: 'q8_04', unit: 'L8', type: 'choice', q: '4. 「父子倆」與「技倆」中的「倆」字，讀音分別為何？', opts: ['(A) 皆讀 ㄌㄧㄤˇ', '(B) 皆讀 ㄌㄧㄤˋ', '(C) 前 ㄌㄧㄤˇ，後 ㄌㄧㄤˋ', '(D) 前 ㄌㄧㄤˋ，後 ㄌㄧㄤˇ'], ans: 0, exp: '「父子倆（兩個人）」與「技倆（技能、花招）」的「倆」在教育部辭典中皆讀 ㄌㄧㄤˇ（另「伎倆」亦讀 ㄐㄧˋ ㄌㄧㄤˇ）。' },
+      { id: 'q8_05', unit: 'L8', type: 'choice', q: '5. 「老獵人打了一個盹」中的「盹」字，讀音與意義為何？', opts: ['(A) ㄉㄨㄣˋ，打瞌睡', '(B) ㄉㄨㄣˇ，時間很短的睡眠', '(C) ㄊㄨㄣˊ，屯積', '(D) ㄔㄨㄣˊ，純樸'], ans: 1, exp: '課本 p.125 注釋⑤：盹，音 ㄉㄨㄣˇ，時間很短的睡眠。' },
+      { id: 'q8_06', unit: 'L8', type: 'choice', q: '6. 「嗯，上哇！不賴呀，卡瑪！」中的「上哇（sanguaq）」，排灣族語的意思為何？', opts: ['(A) 好冷、好冰', '(B) 好吃、好喝', '(C) 好遠、好高', '(D) 好危險、快逃'], ans: 1, exp: '課本 p.126 注釋⑦：上哇，排灣族語，音讀 sanguaq，即好吃（文中形容水很甜、很好喝）。' },
+      { id: 'q8_07', unit: 'L8', type: 'choice', q: '7. 「我合眼佇立著」中的「佇立」，讀音與意義為何？', opts: ['(A) ㄓㄨˋ ㄌㄧˋ，久立、站立不動', '(B) ㄔㄨˇ ㄌㄧˋ，儲備力量', '(C) ㄓㄨˇ ㄌㄧˋ，注視站立', '(D) ㄊㄧㄥˊ ㄌㄧˋ，停留'], ans: 0, exp: '「佇」音 ㄓㄨˋ，「佇立」指久立、靜靜站立著。' },
+      { id: 'q8_08', unit: 'L8', type: 'choice', q: '8. 「我搖頭很難置信的樣子」中的「置信」，解釋為何？', opts: ['(A) 放置信件', '(B) 相信', '(C) 懷疑', '(D) 寫信通知'], ans: 1, exp: '課本 p.123 注釋③：置信，相信。' },
+      { id: 'q8_09', unit: 'L8', type: 'choice', q: '9. 「她是狠彌足珍貴的」中的「彌足珍貴」，意義為何？', opts: ['(A) 稍微有點貴重', '(B) 更加值得珍惜', '(C) 充滿疑惑', '(D) 難以尋找'], ans: 1, exp: '課本 p.123 注釋④：彌足珍貴，更加值得珍惜。「彌」，音 ㄇㄧˊ，更加。' },
+      { id: 'q8_10', unit: 'L8', type: 'choice', q: '10. 「翻開長滿蘚類的土表」中的「蘚」字，讀音與下列何者相同？', opts: ['(A) 鮮', '(B) 險', '(C) 線', '(D) 仙'], ans: 1, exp: '「蘚」音 ㄒㄧㄢˇ，與「險」同音。' },
+      { id: 'q8_11', unit: 'L8', type: 'choice', q: '11. 下列「 」中的字形，何者完全正確？', opts: ['(A) 節制取用／水源地／狩獵', '(B) 斜切進黃藤心的小徑／不告而別／共鳴', '(C) 大地的禮物和恩典／獵寮／灌溉', '(D) 以上皆正確'], ans: 3, exp: '三組詞語的字形皆完全正確。' },
+      { id: 'q8_12', unit: 'L8', type: 'choice', q: '12. 「水滴落在石板中的凹陷」中的「凹陷」，「凹」字的讀音與部首分別為何？', opts: ['(A) ㄠ，凵部', '(B) ㄨㄚ，穴部', '(C) ㄠˋ，山部', '(D) ㄊㄨˊ，凵部'], ans: 0, exp: '「凹」音 ㄠ，部首為「凵（ㄎㄢˇ）」部，共 5 畫。' },
+      { id: 'q8_13', unit: 'L8', type: 'choice', q: '13. 「在資源被過度開發、掠奪的現今社會」中的「掠奪」，「掠」字讀音為何？', opts: ['(A) ㄌㄩㄝˋ', '(B) ㄌㄧㄤˊ', '(C) ㄐㄧㄥ', '(D) ㄌㄨㄛˋ'], ans: 0, exp: '「掠」音 ㄌㄩㄝˋ，搶奪、奪取的意思。' },
+      { id: 'q8_14', unit: 'L8', type: 'choice', q: '14. 「更值得我們借鑑與學習」中的「借鑑」，意思為何？', opts: ['(A) 借鏡子照臉', '(B) 借別人的經驗或教訓作為對照、參考', '(C) 鑑定古董真偽', '(D) 借錢給別人'], ans: 1, exp: '「借鑑」即借鏡，把人或事作為對照與學習的榜樣。' },
+      { id: 'q8_15', unit: 'L8', type: 'fill', q: '15. 【填充】排灣族傳統部落坐落在屏東北大武山的群山之間，文中父親的排灣族語稱呼為「______」。', ans: '卡瑪', exp: '課本 p.123：卡瑪（kama）即排灣族語的父親。' },
+      { id: 'q8_16', unit: 'L8', type: 'fill', q: '16. 【填充】作者在父親採______心的小徑旁斜切進入，來到獵場裡唯一的水源地。', ans: '黃藤', exp: '課本 p.123：「我們便離開了主林道，斜切進父親採黃藤心的小徑。」' },
+      { id: 'q8_17', unit: 'L8', type: 'fill', q: '17. 【填充】「______」是獵人在山林中休息的簡陋屋子（課本 p.128 圖片說明）。', ans: '獵寮', exp: '課本 p.128 圖片說明：獵寮，獵人休息的簡陋屋子。' },
+      { id: 'q8_18', unit: 'L8', type: 'fill', q: '18. 【填充】文末點出原住民族尊重自然、知足感恩、「______利用」的生活態度，值得現代人學習。', ans: '永續', exp: '課本 p.129 課文賞析：永續利用的生活態度。' },
+      { id: 'q8_19', unit: 'L8', type: 'choice', q: '19. 課文第 126 頁提到「竹水管」在原住民族山林生活中的功能，下列敘述何者正確？', opts: ['(A) 用來當作吹奏樂器驅趕野獸', '(B) 用來引水取用，且竹水管可過濾水中礦物質或雜質', '(C) 用來測量山坡傾斜角度', '(D) 用來生火取暖的木柴'], ans: 1, exp: '課本 p.126 圖片說明：原住民族會上山尋找水源、挖掘水處，架設竹水管，引水取用，竹水管可過濾水中礦物質或雜質。' },
+      { id: 'q8_20', unit: 'L8', type: 'choice', q: '20. 「這是一種難以言喻的歸屬感」中的「歸屬感」，在文中是指什麼？', opts: ['(A) 回到都市豪宅的舒適感', '(B) 人與大地、自然山林之間親密連結、彷彿回到家的安心感', '(C) 擁有大片土地所有權的優越感', '(D) 找到寶藏的興奮感'], ans: 1, exp: '指在黑夜山林中與自然融為一體、被大地接納的親密情感。' },
+      { id: 'q8_21', unit: 'L8', type: 'choice', q: '21. 「不告而別」在課文中是誰對誰說的話？', opts: ['(A) 父親責怪作者沒有打招呼就跑進山裡', '(B) 老獵人對著不再流水的舊水源地說話，安慰水源並不是人類故意遺棄它', '(C) 作者對同學說的話', '(D) 部落長老對年輕人說的訓誡'], ans: 1, exp: '課本 p.124：老獵人對著水源說「我們的離開讓你難過，不告而別是我們的錯，我們並未帶走你」。' },
+      { id: 'q8_22', unit: 'L8', type: 'choice', q: '22. 下列哪一組詞語的關係與「彌足珍貴：微不足道」相同（反義詞）？', opts: ['(A) 節制取用：過度掠奪', '(B) 不告而別：悄然離去', '(C) 佇立聆聽：駐足傾聽', '(D) 知足感恩：飲水思源'], ans: 0, exp: '題幹為反義詞；(A)「節制取用」與「過度掠奪」亦為反義詞。' },
+      { id: 'q8_23', unit: 'L8', type: 'choice', q: '23. 「喘息聲隨著蟲鳴的叫聲，而有律動、節奏」運用了哪種感官摹寫？', opts: ['(A) 視覺摹寫', '(B) 聽覺摹寫', '(C) 嗅覺摹寫', '(D) 味覺摹寫'], ans: 1, exp: '描寫呼吸聲與蟲鳴聲的節奏，屬於聽覺摹寫。' },
+      { id: 'q8_24', unit: 'L8', type: 'choice', q: '24. 「春天的水是甜的，是香的。」這句話同時運用了哪兩種感官摹寫？', opts: ['(A) 視覺與聽覺', '(B) 味覺與嗅覺', '(C) 觸覺與視覺', '(D) 聽覺與觸覺'], ans: 1, exp: '「甜的」是味覺，「香的」是嗅覺。' },
+      { id: 'q8_25', unit: 'L8', type: 'choice', q: '25. 「被水輕吻的感覺真好」運用了哪一種修辭技巧？', opts: ['(A) 誇飾', '(B) 擬人（轉化）', '(C) 倒反', '(D) 設問'], ans: 1, exp: '將山泉水擬人化，賦予它「輕吻」臉龐的溫柔動作。' },
+
+      // --- 二、課文內容、主旨與人物對話分析（26~56題） ---
+      { id: 'q8_26', unit: 'L8', type: 'choice', q: '26. 【課本讀後檢測1】《找尋失落的水源》一文的主旨為何？', opts: ['(A) 對水源地印象的驚異', '(B) 對大自然奧祕的感受', '(C) 人神交流感應的故事', '(D) 珍愛自然，取用有節'], ans: 3, exp: '課本 p.130 第 1 題正解 (D)：透過尋找水源的經歷，闡明珍愛自然、取用有節的生活哲學。' },
+      { id: 'q8_27', unit: 'L8', type: 'choice', q: '27. 【課本讀後檢測2】祖父說：「自然從未嘔過，只是我們一直在背離她而已，我們脫離了與她的歸屬感，讓自己獨享一切。」這段話主要想表達什麼？', opts: ['(A) 族人離開故鄉，讓自然感到寂寞', '(B) 人們只知向自然索取卻遺忘了溝通', '(C) 自然生生不息，人類卻帶來浩劫', '(D) 面對自然被破壞，人們無能為力'], ans: 1, exp: '課本 p.130 第 2 題正解 (B)：自然一直都在，只是人類一味索取、不再用真誠與自然對話溝通。' },
+      { id: 'q8_28', unit: 'L8', type: 'choice', q: '28. 【課本讀後檢測3】根據文中作者建議父親賣水，父親卻回應：「來到這裡飲用到水的人，才能喝到最甜、最有味道的水。」下列何者最能傳達其中涵義？', opts: ['(A) 這裡的水質比起其他地方更為甘甜', '(B) 水源地的水量過少，無法包裝販售', '(C) 親自付出，才能享受到真正的美好', '(D) 水源是族人所有，販售利益應共享'], ans: 2, exp: '課本 p.130 第 3 題正解 (C)：唯有親自走進山林付出勞力去取水，才能體會大地恩典與真正甘甜的滋味。' },
+      { id: 'q8_29', unit: 'L8', type: 'choice', q: '29. 【課本讀後檢測4】根據老獵人找水源的故事，以下何者「無法」反映原住民族的生存智慧？', opts: ['(A) 尊重、敬畏的態度珍惜水源', '(B) 深信全賴自身努力挖掘到水源', '(C) 利用竹管引水展現觀察與技術', '(D) 傳承與自然和諧共生的價值觀'], ans: 1, exp: '課本 p.130 第 4 題正解 (B)：老獵人先向水源虔誠傾訴、祈求，再插竹管引水，並不是傲慢地認為全靠人類硬挖，而是在與自然心靈相通下獲得回應。' },
+      { id: 'q8_30', unit: 'L8', type: 'choice', q: '30. 【課本讀後檢測5】關於本文的作法，下列敘述何者「不正確」？', opts: ['(A) 全文從第三人稱的角度敘事抒懷', '(B) 穿插父子對話，使文章讀來親切生動', '(C) 透過老獵人找水的故事，增添文章神秘色彩', '(D) 以原住民族生活元素為創作素材，展現其特色'], ans: 0, exp: '課本 p.131 第 5 題：本文是以「第一人稱（我）」的視角敘述與父親上山的經歷，並非第三人稱，故 (A) 不正確。' },
+      { id: 'q8_31', unit: 'L8', type: 'choice', q: '31. 作者剛看到父親所指的水源地時，為什麼會「呆住想笑，又說不出話來」？', opts: ['(A) 因為水源地是一座巨大的瀑布，壯觀到說不出話', '(B) 因為想像中應該有大水池或溪流，結果卻只是大獵場裡一點點滴落的水', '(C) 因為父親帶錯路，走到乾涸的沙漠', '(D) 因為水裡有很多魚在跳舞'], ans: 1, exp: '作者原本以為「唯一的水源地」會很大，沒想到只是石板凹陷處一點點的水，因而感到難以置信。' },
+      { id: 'q8_32', unit: 'L8', type: 'choice', q: '32. 父親看見作者搖頭很難置信的樣子，如何開導他？', opts: ['(A) 責罵作者沒有見識，叫他立刻下山', '(B) 說這點水量「狠彌足珍貴」，並比喻就像「口乾後芋葉上的那個水滴一樣」', '(C) 承諾明年要帶工人來把水池挖大十倍', '(D) 說這裡的水其實有毒不能喝'], ans: 1, exp: '課本 p.123：父親用「口乾後芋葉上的水滴」比喻在廣大獵場中，這一點水對口渴的獵人而言無比珍貴。' },
+      { id: 'q8_33', unit: 'L8', type: 'choice', q: '33. 為什麼以前部落大水源地的水停了之後，有些人「在原來的水源地挖掘，想再找一個水源頭出來，但就是挖不到」？', opts: ['(A) 因為他們帶的鏟子不夠堅固', '(B) 因為他們只用蠻力挖掘索取，卻沒有像老獵人一樣用真誠的心與水源溝通、傾訴', '(C) 因為地底下已經完全沒有地下水', '(D) 因為部落長老禁止他們挖水'], ans: 1, exp: '對比「蠻力挖掘卻挖不到」與「老獵人虔誠傾訴後水流湧出」，凸顯尊重大自然、真誠對待土地的重要性。' },
+      { id: 'q8_34', unit: 'L8', type: 'choice', q: '34. 老獵人對著不再流水的水源說：「你，那是因為你屬於這裡。我知道你難過、孤單，不再讓人記起，我是你的朋友，沒有遺忘你……」這段話展現了什麼精神？', opts: ['(A) 萬物有靈、視自然為平等朋友的尊重與溫情', '(B) 自言自語的怪異行為', '(C) 責怪水源小氣不肯出水', '(D) 炫耀自己記憶力很好'], ans: 0, exp: '原住民族將山林水源視為有感情的生命與朋友，溫柔撫慰並表達沒有遺忘它。' },
+      { id: 'q8_35', unit: 'L8', type: 'choice', q: '35. 老獵人打了一個盹時，「聽見有人跟他說翻開長滿蘚類的土表，在原有水口插進一枝竹管就會有水」，這在文章中象徵什麼？', opts: ['(A) 老獵人作了一場荒誕的惡夢', '(B) 老獵人的真誠感動了大地與祖靈，得到了大自然的回應與指引', '(C) 旁邊有其他獵人在惡作劇', '(D) 竹管具有神奇的魔法'], ans: 1, exp: '象徵人與自然恢復真誠交流後，大自然給予的回應與恩賜。' },
+      { id: 'q8_36', unit: 'L8', type: 'choice', q: '36. 老獵人引出水源後，為什麼在「水滴落的地方放了一塊石板，石板下挖空」？', opts: ['(A) 為了把水源藏起來不讓別人發現', '(B) 讓水的滴落聲能起共鳴，方便在附近耕作或打獵的人聽聲尋到這裡取水', '(C) 為了當作烤肉的石板', '(D) 為了防止山豬來喝水'], ans: 1, exp: '課本 p.125：「讓水的滴落聲能起共鳴，讓人來到這裡取水」，展現獵人無私分享的精神。' },
+      { id: 'q8_37', unit: 'L8', type: 'choice', q: '37. 老獵人說：「水源為什麼不大？那是因為這麼一點點的水就已足夠讓在這裡工作、狩獵的人飲用了。」這句話體現了哪種生活態度？', opts: ['(A) 貪得無厭，多多益善', '(B) 夠用就好、知足惜福的生存哲學', '(C) 得過且過、懶得建設', '(D) 浪費資源、不知節制'], ans: 1, exp: '課本 p.120 題解與 p.126 課文皆點出「夠用就好」的惜物哲學。' },
+      { id: 'q8_38', unit: 'L8', type: 'choice', q: '38. 父親對作者說：「你說的賣水，那只能叫滿足，永遠得不到被自然、大地擁抱的那個親情。」這句話的意思為何？', opts: ['(A) 賣水賺的錢太少，不足以養家', '(B) 單純花錢買賣只能獲得物質上的解渴，唯有親身走入山林付出，才能體會與大地相連的感動', '(C) 城市裡的水比山泉水還要乾淨', '(D) 父親不喜歡做生意'], ans: 1, exp: '點出「花錢買到的物質滿足」與「親身走入自然獲得的心靈歸屬感」之間的巨大差異。' },
+      { id: 'q8_39', unit: 'L8', type: 'choice', q: '39. 父親向作者解釋為什麼「春天的水是甜的，是香的」時，提到了什麼自然現象？', opts: ['(A) 春天有很多蜜蜂掉進水裡', '(B) 春天樹要發芽開花，樹根會呼吸、土地鬆動，樹根和土地戀愛後流出的水最香最甜', '(C) 春天山上下了糖霜雨', '(D) 獵人在水裡加了蜂蜜'], ans: 1, exp: '課本 p.127：春天樹要發芽開花，樹根呼吸會變粗、土地鬆動，由土地流出的水最香最甜。' },
+      { id: 'q8_40', unit: 'L8', type: 'choice', q: '40. 課文第 128 頁寫作者飲水時：「我彎著腰，弓著身，將手掌合併伸直，接著由切半竹管流下細水，待水滴滿後，甘甜地喝了幾口，又將水潑在臉上……」這段動作描寫表現出作者怎樣的心情？', opts: ['(A) 隨便敷衍、趕時間下山', '(B) 對山泉水充滿虔敬、珍惜與感恩之情', '(C) 嫌棄竹管的水流太慢而不耐煩', '(D) 只是想洗把臉降溫'], ans: 1, exp: '細膩描寫彎腰、弓身、雙手合捧接水的動作，展現作者聽懂父親的話後，對自然恩典的敬重與珍惜。' },
+      { id: 'q8_41', unit: 'L8', type: 'choice', q: '41. 作者經過老獵人的獵寮時，看見「寶特瓶裝著由水源地帶來的水，珍惜地整齊擺在獵寮旁」，這代表什麼？', opts: ['(A) 獵人們在收集空瓶子拿去回收賣錢', '(B) 獵人們把每一次取來的水都當作珍貴禮物，妥善保存、絕不浪費', '(C) 獵寮裡沒有其他飲料可以喝', '(D) 為了用來澆花'], ans: 1, exp: '呼應前文獵人們對水「那般地珍惜，和對自然土地那份情感的真實」。' },
+      { id: 'q8_42', unit: 'L8', type: 'choice', q: '42. 課文開頭描寫作者在黑夜中「朝天的耳朵正聆聽由天飛來的聲音，朝地的耳朵聽著由地傳來的聲響……這勝過在國家音樂廳般的一切感受」，這段描寫有何作用？', opts: ['(A) 批評國家音樂廳的音響效果不好', '(B) 展現作者對山林黑夜的熟悉與熱愛，為下文體悟自然智慧做鋪墊', '(C) 說明作者半夜失眠睡不著', '(D) 描寫山裡有很多蚊蟲吵鬧'], ans: 1, exp: '開篇以靜夜聆聽自然天籟起筆，呈現人與自然和諧交融的美好境界。' },
+      { id: 'q8_43', unit: 'L8', type: 'choice', q: '43. 課文前哨站（p.120）提到「排灣族獵人的尋水智慧」，在樹林密集且較低的地方往往能發現水源，原因為何？', opts: ['(A) 因為那裡有很多石頭', '(B) 因為樹木很高大、樹根很多，每逢下雨樹根便會吸收很多水，再慢慢釋放出來形成小水池', '(C) 因為動物都會在那裡挖洞', '(D) 因為陽光完全照不到'], ans: 1, exp: '課本 p.120 課文前哨站：高大樹木樹根多，下雨時吸收大量雨水再慢慢釋放形成小水池，這是排灣族獵人縱橫山林累積的智慧。' },
+      { id: 'q8_44', unit: 'L8', type: 'choice', q: '44. 關於作者亞榮隆・撒可努的介紹（p.121），下列何者「錯誤」？', opts: ['(A) 排灣族原住民，漢名戴志強', '(B) 曾任森林警察，業餘從事寫作', '(C) 作品以描寫都市商業競爭與科幻冒險為主', '(D) 著有《山豬・飛鼠・撒可努》、《走風的人》等書'], ans: 2, exp: '課本 p.121：作品以敘述原住民族部落成長的體驗與自然山林關懷為主，並非都市商戰與科幻，故 (C) 錯誤。' },
+      { id: 'q8_45', unit: 'L8', type: 'choice', q: '45. 下列哪一句話最能呼應本課「取用有節、知足感恩」的核心思想？', opts: ['(A) 人定勝天，科技萬能', '(B) 竭澤而漁，焚林而獵', '(C) 大地給的禮物和恩典，只給予來到這裡的人，夠用就好', '(D) 只要有錢，沒有買不到的資源'], ans: 2, exp: '強調自然資源並非商品，應懷抱感恩、節制取用。' },
+      { id: 'q8_46', unit: 'L8', type: 'fill', q: '46. 【填充】祖父曾說過：「自然從未______過，只是我們一直在背離她而已。」', ans: '嘔', exp: '課本 p.123 原句：「自然從未嘔過，只是我們一直在背離她而已。」（嘔，意指生氣、鬧彆扭）。' },
+      { id: 'q8_47', unit: 'L8', type: 'fill', q: '47. 【填充】父親告訴作者：「水是屬於這裡的，那是大地給的禮物和______，只給予來到這裡的人。」', ans: '恩典', exp: '課本 p.128 原句：「那是大地給的禮物和恩典」。' },
+      { id: 'q8_48', unit: 'L8', type: 'fill', q: '48. 【填充】文中作者一開始建議父親可以去採黃藤心來「______」，卻被父親笑著婉拒了。', ans: '賣水', exp: '課本 p.127：作者說「我看你以後也不用那麼辛苦地採黃藤心去賣，你就賣這裡的水好了。」' },
+      { id: 'q8_49', unit: 'L8', type: 'choice', q: '49. 課文中穿插了許多父子對話，這些對話在寫作上有什麼效果？', opts: ['(A) 讓文章字數變多以符合規定', '(B) 展現率真自然、不假修飾的父子親情，並使世代間價值觀的傳承更生動親切', '(C) 表現父子兩人常常吵架不合', '(D) 刻意製造懸疑恐怖的氣氛'], ans: 1, exp: '課本 p.129 課文賞析：率真自然、不假修飾的父子對話，不僅呈現濃厚親情，也顯現世代間價值觀的傳遞與延續。' },
+      { id: 'q8_50', unit: 'L8', type: 'choice', q: '50. 課文中，老獵人插出的竹管是用什麼形狀的樹幹撐著的？', opts: ['(A) 一字型', '(B) 丫字型', '(C) 十字型', '(D) 圓圈型'], ans: 1, exp: '課本 p.126：「插出的竹管用丫字型的樹幹撐著之後，延伸出來的是一個人身長切半的桂竹。」' },
+      { id: 'q8_51', unit: 'L8', type: 'choice', q: '51. 課文中形容水在黑夜裡對人類的態度，說「自然看在眼裡，她不說，但她在等，她等得很辛苦」，這裡把自然比喻成什麼？', opts: ['(A) 嚴厲的法官', '(B) 默默等待孩子回家的母親（女性長輩）', '(C) 無情的商人', '(D) 兇猛的野獸'], ans: 1, exp: '用「她」並寫她默默等待人類重新學會與她溝通，如同包容等待孩子回頭的母親。' },
+      { id: 'q8_52', unit: 'L8', type: 'choice', q: '52. 「當你開始熟悉黑夜後，你就會知道怎麼去貫穿黑夜的美。」這句話的涵義為何？', opts: ['(A) 必須買一支超亮的手電筒', '(B) 只要放下對黑暗的恐懼，用心靈與感官去體會，就能發現大自然靜謐的美好', '(C) 只有晚上才能上山打獵', '(D) 黑夜比白天更容易迷路'], ans: 1, exp: '說明人若敞開心胸接納自然，就能在看似漆黑的夜裡感受到自然的生機與美感。' },
+      { id: 'q8_53', unit: 'L8', type: 'choice', q: '53. 下列哪一個選項「不是」本課所呈現的排灣族文化元素？', opts: ['(A) 稱呼父親為「卡瑪」、讚美好吃為「上哇」', '(B) 使用丫字型樹幹與切半桂竹製作引水管', '(C) 獵寮中整齊保存寶特瓶山泉水的惜物習慣', '(D) 搭乘遠洋漁船捕捉黑鮪魚的祭典'], ans: 3, exp: '(D)為海洋漁撈文化（如達悟族飛魚祭或東港漁業），本課描寫的是排灣族山林獵人文化。' },
+      { id: 'q8_54', unit: 'L8', type: 'choice', q: '54. 課文最後一段作者離開黃藤心小徑回到主林道時，內心最大的轉變是什麼？', opts: ['(A) 從一開始對微小水源的懷疑不解，轉變為深刻體會獵人對自然恩典的真實與歸屬感', '(B) 決定回家馬上開一間山泉水工廠', '(C) 覺得爬山太累以後再也不來了', '(D) 發現自己忘記帶水壺下山'], ans: 0, exp: '由最初「呆住想笑、搖頭難置信」轉為最後彎腰捧水、體會到「自然恩典與歸屬」。' },
+      { id: 'q8_55', unit: 'L8', type: 'choice', q: '55. 關於《找尋失落的水源》的文體，下列何者正確？', opts: ['(A) 記敘兼抒情文（原住民散文）', '(B) 古代寓言故事', '(C) 現代新詩', '(D) 應用文書信'], ans: 0, exp: '本課為記敘兼抒情散文，選自《山豬・飛鼠・撒可努 2：走風的人》。' },
+      { id: 'q8_56', unit: 'L8', type: 'choice', q: '56. 「唯有付出才能知道享用、受益的感覺」這句話給我們什麼啟示？', opts: ['(A) 不勞而獲才是最聰明的做法', '(B) 經過親身努力與汗水得來的成果，才會讓人懂得珍惜並體會真正的價值', '(C) 只要付出就一定能賺大錢', '(D) 別人的東西永遠比較好'], ans: 1, exp: '呼應父親拒絕賣水的原因：唯有自己走上山付出勞力，才能品嘗到最甜美的水。' },
+
+      // --- 三、課本應用練習（神話傳說與原住民族命名對話，57~82題） ---
+      { id: 'q8_57', unit: 'L8', type: 'choice', q: '57. 【應用練習一：百步蛇神話】根據課本 p.132–133 甲、乙兩文，「百步蛇」在排灣族和魯凱族的生活文化中具有何種重要涵義？', opts: ['(A) 是自然界極重要的狩獵者，維護獵場平衡', '(B) 能有效抗衡天災人禍，保護族人出入平安', '(C) 將其視為祖靈的信仰，受族人瞻仰與崇拜', '(D) 具吉祥寓意的裝飾品，僅見於喜慶場合中'], ans: 2, exp: '課本 p.133 第 1 題正解 (C)：兩族皆視百步蛇為祖靈或地位崇高的神祇，族人以尊敬、祭祀的態度對待牠。' },
+      { id: 'q8_58', unit: 'L8', type: 'choice', q: '58. 【應用練習一：百步蛇神話】甲、乙兩文皆提及「百步蛇」，關於二文內容，下列敘述何者「為非」？', opts: ['(A) 甲文的百步蛇象徵排灣族人的起源；乙文的百步蛇展現對人類的愛慕', '(B) 甲文講述人類創生來自百步蛇的卵；乙文講述人蛇聯姻充滿祝福意味', '(C) 甲文點出排灣族的社會階級制；乙文傳說流露出勇於追求愛情的精神', '(D) 百步蛇對排灣族和魯凱族而言，均具有神秘威力，並成為重要的圖騰'], ans: 1, exp: '課本 p.133 第 2 題正解 (B)：乙文中頭目一開始認為人蛇通婚不尋常而故意出難題刁難，並未一開始就充滿祝福意味，故 (B) 為非。' },
+      { id: 'q8_59', unit: 'L8', type: 'choice', q: '59. 根據課本 p.132 甲文（排灣族神話），太陽神卡道在山頂產下紅、白兩顆卵，並交由百步蛇守護，孵化後成為排灣族哪一個階層的祖先？', opts: ['(A) 平民階層', '(B) 貴族階級', '(C) 祭司階級', '(D) 奴隸階級'], ans: 1, exp: '課本 p.132 甲文：男的叫「普阿保龍」，女的叫「查爾姆妮兒」，後來成為排灣族「貴族階級」的祖先（平民祖先是由青蛇孵化太陽神另外所產的卵而生）。' },
+      { id: 'q8_60', unit: 'L8', type: 'choice', q: '60. 根據課本 p.132 甲文，排灣族平民的祖先是由哪一種蛇孵化太陽神另外所產的卵而生成？', opts: ['(A) 眼鏡蛇', '(B) 青蛇', '(C) 雨傘節', '(D) 蟒蛇'], ans: 1, exp: '課本 p.132 甲文：平民的祖先則是由「青蛇」孵化太陽神另外所產的卵而生成。' },
+      { id: 'q8_61', unit: 'L8', type: 'choice', q: '61. 根據課本 p.132–133 乙文（魯凱族傳說），大鬼湖的百步蛇神向頭目女兒「巴冷公主」提親時，頭目故意刁難，要求百步蛇神在「文定」時必須以什麼作為聘禮？', opts: ['(A) 一百頭山豬', '(B) 南海出產的琉璃珠', '(C) 北大武山的黃金', '(D) 一千匹布料'], ans: 1, exp: '課本 p.133 乙文：頭目要求百步蛇神在文定時，必須以「南海出產的琉璃珠」為聘禮。' },
+      { id: 'q8_62', unit: 'L8', type: 'choice', q: '62. 臺灣原住民族過去沒有文字，他們的神話傳說主要是透過什麼方式保留下來的？', opts: ['(A) 刻在龜甲與獸骨上', '(B) 以口耳相傳的方式保留', '(C) 寫在竹簡與絲帛上', '(D) 畫在紙張上裝訂成冊'], ans: 1, exp: '課本 p.132 開頭：臺灣原住民族沒有文字，神話傳說只能以口耳相傳的方式保留。' },
+      { id: 'q8_63', unit: 'L8', type: 'choice', q: '63. 在排灣族的生活規範中，族人被告誡對百步蛇應該採取什麼態度？', opts: ['(A) 看到就立刻捕捉製成標本', '(B) 必須珍而重之，不可隨意損毀或殺害', '(C) 抓來當作看門寵物', '(D) 趕出山林越遠越好'], ans: 1, exp: '課本 p.132：在他們的生活中，也被告誡，對於百步蛇必須珍而重之，不可隨意損毀或殺害。' },
+      { id: 'q8_64', unit: 'L8', type: 'choice', q: '64. 【應用練習二：原住民族命名對話】根據課本 p.134 第 1 題，對於妻子提出為何不用原住民族的命名方式為女兒取名的疑惑，丈夫如何回應？', opts: ['(A) 尊重孩子，等待成年之後再讓她們自己取名', '(B) 事先占卜過，卻因未能得到祖靈認同而作罷', '(C) 要適應現代社會生活，用漢文取名較方便', '(D) 他認為只用族語命名不見得是認同傳統文化'], ans: 3, exp: '課本 p.134 第 1 題正解 (D)：丈夫認為認同傳統文化重在內在精神與生活實踐，只用族語命名不見得就是認同傳統文化。' },
+      { id: 'q8_65', unit: 'L8', type: 'choice', q: '65. 【應用練習二：原住民族命名對話】根據課本 p.134 第 2 題，關於父女對話的敘述，下列何者最為正確？', opts: ['(A) 在父親的堅持下，全家在部落度過了一個很愉快的假期', '(B) 為傳承原住民族文化，父親帶女兒們回到童年成長的部落長期定居', '(C) 看到女兒們身上還保有原住民族的特質，爸爸感到非常安慰與開心', '(D) 為避免女兒們在山裡活動時發生危險，父親特別挑選一條安全的山路'], ans: 2, exp: '課本 p.134 第 2 題正解 (C)：父親看到女兒們在山林裡走得很好、保有原住民孩子親近山林的特質，感到十分安慰與開心。' },
+      { id: 'q8_66', unit: 'L8', type: 'choice', q: '66. 【應用練習二：原住民族命名對話】根據課本 p.135 第 3 題，「會打獵的林志玲」在丈夫心中是具有何種特質的女生？', opts: ['(A) 善於穿著打扮，舉止高雅大方的原住民族女生', '(B) 擅長運動，不斷挑戰體能極限的原住民族女生', '(C) 保有傳統特質又能適應當今社會的原住民族女生', '(D) 有高等學歷，能力卓越、事業有成的原住民族女生'], ans: 2, exp: '課本 p.135 第 3 題正解 (C)：「會打獵」代表保有傳統山林特質，「林志玲」代表能適應現代社會，象徵兼具傳統與現代特質。' },
+      { id: 'q8_67', unit: 'L8', type: 'fill', q: '67. 【填充】《閱讀列車》介紹《山豬・飛鼠・撒可努——可不可以有會打獵的______？》一書，展現原住民族在現代社會中的真實處境與幽默。', ans: '林志玲', exp: '課本 p.135 閱讀列車書名：《山豬・飛鼠・撒可努——可不可以有會打獵的林志玲？》。' },
+      { id: 'q8_68', unit: 'L8', type: 'fill', q: '68. 【填充】《閱讀列車》同時介紹了另一本原住民族神話繪本《排灣族：______的紅眼睛》，搭配精緻彩繪記錄原住民族的生命動力。', ans: '巴里', exp: '課本 p.135 閱讀列車：《排灣族：巴里的紅眼睛》。' },
+      { id: 'q8_69', unit: 'L8', type: 'fill', q: '69. 【填充】魯凱族傳說中，大鬼湖的百步蛇神愛上了美麗善良的頭目女兒「______」公主。', ans: '巴冷', exp: '課本 p.132 乙文：頭目有個美麗善良的女兒，名叫「巴冷」。' },
+      { id: 'q8_70', unit: 'L8', type: 'choice', q: '70. 課本 p.135 閱讀列車推薦的《少年小樹之歌》，是描寫哪一個族群的少年與爺爺奶奶在山區生活的成長故事？', opts: ['(A) 臺灣排灣族', '(B) 美國東部查拉幾山區的印第安少年（切羅基族）', '(C) 日本北海道愛努族', '(D) 紐西蘭毛利族'], ans: 1, exp: '課本 p.135 閱讀列車：《少年小樹之歌》描寫印第安少年「小樹」在美國東部查拉幾山區和爺爺奶奶生活的成長故事。' },
+      { id: 'q8_71', unit: 'L8', type: 'choice', q: '71. 課文中「聽見竹管裡有如蜜蜂發出嗡嗡的聲音」運用了哪一種修辭法？', opts: ['(A) 譬喻', '(B) 排比', '(C) 映襯', '(D) 借代'], ans: 0, exp: '以「蜜蜂發出嗡嗡的聲音」比喻水流剛進入竹管時的細微聲響，屬於譬喻法。' },
+      { id: 'q8_72', unit: 'L8', type: 'choice', q: '72. 下列哪一句話運用了「擬人法」來描寫大自然？', opts: ['(A) 這就是水源地，不會吧？', '(B) 樹根和土地戀愛後，需要水的灌溉和滋潤', '(C) 水源地的下方原來有個大部落', '(D) 我彎著腰，弓著身，將手掌合併伸直'], ans: 1, exp: '將「樹根和土地」擬人化，說它們「戀愛」、「呼吸、眼睛會打開」。' },
+      { id: 'q8_73', unit: 'L8', type: 'choice', q: '73. 課文第 122 頁寫道：「我合眼佇立著，朝天的耳朵正聆聽由天飛來的聲音，朝地的耳朵聽著由地傳來的聲響」，這兩句話運用了哪種修辭？', opts: ['(A) 對偶（兼類疊）', '(B) 倒反', '(C) 頂真', '(D) 雙關'], ans: 0, exp: '「朝天的耳朵／朝地的耳朵」、「聆聽由天飛來的聲音／聽著由地傳來的聲響」，字數相等、結構相似，具有對偶之美。' },
+      { id: 'q8_74', unit: 'L8', type: 'choice', q: '74. 「一棵樹的樹根很深，每逢下雨之際，樹的根便會吸收很多水，然後再慢慢地釋放出來，形成一個小水池。」這段說明告訴我們森林具有什麼重要功能？', opts: ['(A) 製造噪音', '(B) 涵養水源、保持水土（天然水庫）', '(C) 阻擋陽光照射地面', '(D) 吸引閃電雷擊'], ans: 1, exp: '森林樹根能抓緊土壤並儲存雨水再緩慢釋出，是天然的「涵養水源」寶庫。' },
+      { id: 'q8_75', unit: 'L8', type: 'choice', q: '75. 關於《找尋失落的水源》的題目「失落的水源」，下列哪一層含義最完整？', opts: ['(A) 僅指地理課本上找不到座標的地下河', '(B) 既指獵場裡曾因人類背離自然而停止流水的舊水源地，也象徵現代人遺忘的「與自然和諧共處的純真之心」', '(C) 指被敵對部落偷走的水庫', '(D) 指雨季過後蒸發的小水窪'], ans: 1, exp: '「失落的水源」具有雙關意涵：實指山林中的水源，虛指現代人失落的「與大地親近、知足感恩的初心」。' },
+      { id: 'q8_76', unit: 'L8', type: 'choice', q: '76. 為什麼父親說「來到這裡飲用到水的人，才能喝到最甜、最有味道的水」？這與下列哪句成語或諺語的精神相通？', opts: ['(A) 坐享其成', '(B) 飲水思源（汗水換來的果實最甜美）', '(C) 緣木求魚', '(D) 杯水車薪'], ans: 1, exp: '親身走進山林取水，更能體會水的珍貴與土地的恩賜，呼應「飲水思源」。' },
+      { id: 'q8_77', unit: 'L8', type: 'choice', q: '77. 課文中提到「我們的離開讓你難過，不告而別是我們的錯，我們並未帶走你，那是因為你屬於這裡。」為什麼老獵人強調「我們並未帶走你」？', opts: ['(A) 因為水太重了搬不動', '(B) 尊重水源原本就屬於這片山林大地，人類只是客居與借用者，不能占為己有', '(C) 因為部落裡已經裝了自來水', '(D) 因為不想讓其他獵人知道'], ans: 1, exp: '原住民族認為自然萬物皆有其歸屬，人類不可貪婪佔有，只能懷著感恩之心適量取用。' },
+      { id: 'q8_78', unit: 'L8', type: 'choice', q: '78. 下列關於「排灣族」的敘述，何者符合本課介紹？', opts: ['(A) 傳統部落發源於屏東北大武山，坐落在群山之間', '(B) 傳統社會分為貴族與平民等階級，並崇敬百步蛇', '(C) 稱父親為卡瑪（kama），讚美好吃為上哇（sanguaq）', '(D) 以上皆是'], ans: 3, exp: '(A)(B)(C)皆符合課本 p.120、123、126、132 所介紹的排灣族文化。' },
+      { id: 'q8_79', unit: 'L8', type: 'choice', q: '79. 課文賞析（p.129）指出，本課「結合記敘與感悟，體會人與自然的共存之道」，作者是從什麼體驗起筆？', opts: ['(A) 從靜夜裡感受自然奧祕的體驗起筆，聯想到祖父說的話', '(B) 從在學校上自然科學課做實驗起筆', '(C) 從在超市買礦泉水喝起筆', '(D) 從颱風天淹水災情起筆'], ans: 0, exp: '課本 p.129 課文賞析：作者先以靜夜裡感受自然奧祕的體驗起筆，聯想到祖父說過的「自然從未嘔過……」。' },
+      { id: 'q8_80', unit: 'L8', type: 'choice', q: '80. 下列哪一個句子最適合作為《找尋失落的水源》的閱讀心得結語？', opts: ['(A) 科技越發達，人類就越不需要保護森林', '(B) 唯有懷抱敬畏與感恩之心走近自然、取用有節，才能找回與土地相連的真切感動', '(C) 只要把山泉水裝瓶拿去賣，就能讓部落發大財', '(D) 夜晚的山林太可怕，以後再也不要靠近'], ans: 1, exp: '扣緊本課核心主旨：敬畏自然、取用有節、找回人與土地的歸屬感。' },
+      { id: 'q8_81', unit: 'L8', type: 'fill', q: '81. 【填充】《找尋失落的水源》作者亞榮隆・撒可努，漢名為「______」。', ans: '戴志強', exp: '課本 p.121 作者介紹：亞榮隆・撒可努，排灣族原住民，漢名戴志強。' },
+      { id: 'q8_82', unit: 'L8', type: 'fill', q: '82. 【填充】魯凱族百步蛇神與巴冷公主的傳說中，頭目要求文定聘禮必須是南海出產的「______」。', ans: '琉璃珠', exp: '課本 p.133 乙文：必須以南海出產的琉璃珠為聘禮。' }
     ];
 
-    // 配對題庫（觀念／作者／注釋／名句配對）
     const MATCH_PAIRS = [
-      // 第七課
-      { id: 'm7_1', lesson: 7, left: '司馬遷《史記》', right: '中國紀傳體之祖、通史之祖（共130篇）' },
-      { id: 'm7_2', lesson: 7, left: '蹕（ㄅㄧˋ）', right: '古代帝王出巡時禁止人車通行的交通管制' },
-      { id: 'm7_3', lesson: 7, left: '民安所「錯」其手足', right: '通「措」，安放的意思' },
-      { id: 'm7_4', lesson: 7, left: '法者，天子所與天下公共也', right: '法律是天子與天下人共同遵守的準則' },
-      { id: 'm7_5', lesson: 7, left: '車馬「轂」與「輻」', right: '轂是車輪中心圓木；輻是連接輪圈直木' },
-      // 第八課
-      { id: 'm8_1', lesson: 8, left: '亞榮隆・撒可努', right: '排灣族作家，著《山豬・飛鼠・撒可努》' },
-      { id: 'm8_2', lesson: 8, left: '排灣族語「卡瑪」（kama）', right: '父親的意思' },
-      { id: 'm8_3', lesson: 8, left: '排灣族語「上哇」（sanguaq）', right: '好吃的意思' },
-      { id: 'm8_4', lesson: 8, left: '自然從未啞過，只是我們一直在背離她', right: '人們只向自然索取卻忘了傾聽與尊重' },
-      { id: 'm8_5', lesson: 8, left: '老獵人「夠用就好」的哲學', right: '珍愛自然、節制取用與永續利用' },
-      // 第九課
-      { id: 'm9_1', lesson: 9, left: '席慕蓉《七里香》', right: '詩風輕柔飄逸，《一棵開花的樹》出處' },
-      { id: 'm9_2', lesson: 9, left: '塵緣', right: '世俗的緣分，詩中指愛情' },
-      { id: 'm9_3', lesson: 9, left: '在我最美麗的時刻／佛前求了五百年', right: '抒寫少女對愛情虔誠殷切的期盼' },
-      { id: 'm9_4', lesson: 9, left: '那不是花瓣／是我凋零的心', right: '期待落空、被無視後的失落傷感' },
-      { id: 'm9_5', lesson: 9, left: '蓉子〈傘〉「一傘在握，開闔自如」', right: '無論處在順境逆境都能收放自如' },
-      // 第十課
-      { id: 'm10_1', lesson: 10, left: '國木田獨步', right: '日本近代短篇小說之父，著《武藏野》' },
-      { id: 'm10_2', lesson: 10, left: '岡本的人物特質', right: '俊美、高傲好強、擅長數學與畫畫、人緣差' },
-      { id: 'm10_3', lesson: 10, left: '志村的人物特質', right: '皮膚白皙、溫和穩重、擅長畫畫、廣受歡迎' },
-      { id: 'm10_4', lesson: 10, left: '捶胸頓足', right: '形容極為悲憤或悔恨的樣子' },
-      { id: 'm10_5', lesson: 10, left: '黑暗中也有歡欣，光明裡也有哀傷', right: '重遊寫生故地悼友，體悟人生無常' }
+      { id: 'm7_1', unit: 'L7', left: '屬之廷尉', right: '把人犯交付給廷尉審理' },
+      { id: 'm7_2', unit: 'L7', left: '民安所錯其手足', right: '百姓不知如何安放手腳（無所適從）' },
+      { id: 'm7_3', unit: 'L7', left: '廷尉奏當', right: '廷尉向皇上報告判決結果' },
+      { id: 'm7_4', unit: 'L7', left: '方其時，上使立誅之則已', right: '當時皇上若立刻殺了他就算了' },
+      { id: 'm7_5', unit: 'L7', left: '輻輳（車輪構造）', right: '比喻人或物從八方聚集在一起' },
+      { id: 'm7_6', unit: 'L7', left: '重蹈覆轍', right: '比喻不能吸取教訓而再犯同樣錯誤' },
+      { id: 'm8_1', unit: 'L8', left: '卡瑪（kama）', right: '排灣族語「父親」' },
+      { id: 'm8_2', unit: 'L8', left: '上哇（sanguaq）', right: '排灣族語「好吃、好喝」' },
+      { id: 'm8_3', unit: 'L8', left: '打了一個盹', right: '時間很短的睡眠' },
+      { id: 'm9_1', unit: 'L9', left: '《一棵開花的樹》', right: '選自席慕蓉詩集《七里香》' },
+      { id: 'm9_2', unit: 'L9', left: '落了一地凋零的心', right: '象徵被心儀者無視後的失落傷感' },
+      { id: 'm10_1', unit: 'L10', left: '獨占鰲頭', right: '科舉時代考中狀元，後指競賽第一名' },
+      { id: 'm10_2', unit: 'L10', left: '捶胸頓足', right: '形容極為悲憤或悔恨的樣子' },
+      { id: 'm10_3', unit: 'L10', left: '目眩神迷', right: '形容所見景色令人驚異、眼睛昏花' },
+
+      // ================= 第九課《一棵開花的樹》共 82 題 =================
+      // --- 一、字音字形與詞語注釋（1~20題） ---
+      { id: 'q9_01', unit: 'L9', type: 'choice', q: '1. 「求祂讓我們結一段塵緣」中的「塵緣」，在詩中的意思為何？', opts: ['(A) 沾滿灰塵的衣服邊緣', '(B) 世俗的緣分，此指愛情', '(C) 前世的仇恨', '(D) 旅途中的風景'], ans: 1, exp: '課本 p.138 注釋①：塵緣，世俗的緣分，此指愛情。' },
+      { id: 'q9_02', unit: 'L9', type: 'choice', q: '2. 「而當你終於無視地走過」中的「無視」，解釋為何？', opts: ['(A) 看不清楚遠方', '(B) 看也不看、視若無睹的樣子', '(C) 閉上眼睛走路', '(D) 仔細凝視'], ans: 1, exp: '課本 p.138 注釋②：無視，看也不看、視若無睹的樣子。' },
+      { id: 'q9_03', unit: 'L9', type: 'choice', q: '3. 「是我凋零的心」中的「凋」字，讀音與部首分別為何？', opts: ['(A) ㄉㄧㄠ，冫部', '(B) ㄉㄧㄠˋ，周部', '(C) ㄓㄡ，冫部', '(D) ㄊㄧㄠˊ，口部'], ans: 0, exp: '課本 p.138 注釋③：凋，音 ㄉㄧㄠ，部首為「冫（冰）」部，指花葉枯萎零落。' },
+      { id: 'q9_04', unit: 'L9', type: 'choice', q: '4. 「那顫抖的葉是我等待的熱情」中的「顫」字，讀音為何？', opts: ['(A) ㄓㄢˋ', '(B) ㄔㄢˋ', '(C) ㄕㄢˋ', '(D) ㄉㄢˋ'], ans: 1, exp: '「顫抖」的「顫」音 ㄔㄢˋ（發抖、振動）；「寒顫」才讀 ㄓㄢˋ。' },
+      { id: 'q9_05', unit: 'L9', type: 'choice', q: '5. 「陽光下慎重地開滿了花」中的「慎重」，在詩中傳達出花樹怎樣的態度？', opts: ['(A) 隨意敷衍', '(B) 謹慎鄭重、竭盡全力展現最美姿態', '(C) 害怕陽光曬傷', '(D) 猶豫不決'], ans: 1, exp: '「慎重」表現出女子為了迎接心儀之人，極其認真、隆重地盛裝打扮。' },
+      { id: 'q9_06', unit: 'L9', type: 'choice', q: '6. 「情節跌宕曲折」中的「跌宕」，讀音與意義為何？', opts: ['(A) ㄉㄧㄝˊ ㄉㄤˋ，形容起伏變化很大', '(B) ㄊㄧㄝˇ ㄉㄤˋ，摔倒受傷', '(C) ㄉㄧㄝˊ ㄊㄤ，緩慢平順', '(D) ㄕ失 ㄉㄤˋ，失去方向'], ans: 0, exp: '「跌宕」音 ㄉㄧㄝˊ ㄉㄤˋ，形容文章情節或音調高低起伏、富於變化。' },
+      { id: 'q9_07', unit: 'L9', type: 'choice', q: '7. 「詩風轉趨豪邁遒勁」中的「遒勁」，讀音與意義為何？', opts: ['(A) ㄑㄧㄡˊ ㄐㄧㄥˋ，雄健有力', '(B) ㄧㄡˊ ㄐㄧㄣˋ，溫柔細膩', '(C) ㄗㄨㄣ ㄐㄧㄥˋ，尊敬敬重', '(D) ㄐㄧㄡˇ ㄐㄧㄥˋ，長久不變'], ans: 0, exp: '「遒勁」音 ㄑㄧㄡˊ ㄐㄧㄥˋ，形容筆力或詩風雄健剛勁有力。' },
+      { id: 'q9_08', unit: 'L9', type: 'choice', q: '8. 「惆悵感傷的結局」中的「惆悵」，讀音與意義為何？', opts: ['(A) ㄔㄡˊ ㄔㄤˋ，失意、傷感', '(B) ㄓㄡ ㄓㄤˋ，生氣憤怒', '(C) ㄉㄧㄠ ㄔㄤˋ，歡樂開朗', '(D) ㄔㄡˊ ㄓㄤˋ，非常忙碌'], ans: 0, exp: '「惆悵」音 ㄔㄡˊ ㄔㄤˋ，形容內心失落、傷感。' },
+      { id: 'q9_09', unit: 'L9', type: 'choice', q: '9. 「求祂讓我們結一段塵緣」中，為什麼使用「祂」而不是「他」或「她」？', opts: ['(A) 印刷排版錯誤', '(B) 「祂」專門用來指稱神明、佛陀等神聖對象', '(C) 因為不知道對方的性別', '(D) 「祂」用來指稱動物與植物'], ans: 1, exp: '「祂」為敬稱神佛的第三人稱代詞，此處指前文的「佛」。' },
+      { id: 'q9_10', unit: 'L9', type: 'choice', q: '10. 下列「 」中的字形，何者完全正確？', opts: ['(A) 塵緣／顫抖／凋零', '(B) 慎重／盼望／殷殷期盼', '(C) 祝禱／惆悵／戲劇張力', '(D) 以上皆正確'], ans: 3, exp: '三組詞語的字形皆完全正確。' },
+      { id: 'q9_11', unit: 'L9', type: 'choice', q: '11. 應用練習《傘》中，「紅色朝暾」的「暾」字，讀音與意義為何？', opts: ['(A) ㄊㄨㄣ，早晨初升的太陽', '(B) ㄉㄨㄣ，傍晚的夕陽', '(C) ㄔㄨㄣˊ，溫暖的微風', '(D) ㄊㄨㄣˊ，厚重的烏雲'], ans: 0, exp: '課本 p.143 注釋③：朝暾，朝陽。暾，音 ㄊㄨㄣ，早晨初升的太陽。' },
+      { id: 'q9_12', unit: 'L9', type: 'choice', q: '12. 應用練習《傘》中，「連成一個無懈可擊的圓」的「無懈可擊」，意思為何？', opts: ['(A) 沒有力氣可以攻擊', '(B) 沒有缺點可讓人攻擊，形容非常完美', '(C) 很容易就被打破', '(D) 圓形無法計算面積'], ans: 1, exp: '課本 p.143 注釋①：無懈可擊，沒有缺點可讓人攻擊，形容非常完美。' },
+      { id: 'q9_13', unit: 'L9', type: 'choice', q: '13. 應用練習《傘》中，「一傘在握，開闔自如」的「闔」字，讀音與意義為何？', opts: ['(A) ㄏㄜˊ，關閉、閉合', '(B) ㄍㄜˊ，隔開', '(C) ㄏㄜˇ，打開', '(D) ㄎㄜˋ，敲擊'], ans: 0, exp: '課本 p.143 注釋④：開闔自如，可以隨意撐開閉合。「闔」音 ㄏㄜˊ。' },
+      { id: 'q9_14', unit: 'L9', type: 'choice', q: '14. 應用練習《傘》中，「一把綠色小傘是一頂荷蓋」的「荷蓋」，是指什麼？', opts: ['(A) 荷花的花瓣', '(B) 荷葉', '(C) 蓮蓬', '(D) 池塘上的木橋'], ans: 1, exp: '課本 p.143 注釋②：荷蓋，此指荷葉。' },
+      { id: 'q9_15', unit: 'L9', type: 'fill', q: '15. 【填充】《一棵開花的樹》中，「凋零的心」是指______傷感的心。', ans: '失落', exp: '課本 p.138 注釋③：凋零的心，此指失落傷感的心。' },
+      { id: 'q9_16', unit: 'L9', type: 'fill', q: '16. 【填充】《一棵開花的樹》全詩共有______小節，運用第一人稱視角抒情。', ans: '三', exp: '課本 p.138–139 全詩分為三個小節。' },
+      { id: 'q9_17', unit: 'L9', type: 'fill', q: '17. 【填充】「我已在佛前，求了______年，求祂讓我們結一段塵緣。」', ans: '五百', exp: '課本 p.138 原句：「我已在佛前 求了五百年」。' },
+      { id: 'q9_18', unit: 'L9', type: 'fill', q: '18. 【填充】蓉子《傘》中寫道：「一傘在握，開闔自如／闔則為竿為杖，開則為花為______。」', ans: '亭', exp: '課本 p.143 原句：「闔則為竿為杖，開則為花為亭」。' },
+      { id: 'q9_19', unit: 'L9', type: 'choice', q: '19. 下列哪一個詞語與「殷殷期盼」的意思最接近？', opts: ['(A) 漫不經心', '(B) 望眼欲穿、熱切盼望', '(C) 視若無睹', '(D) 心灰意冷'], ans: 1, exp: '「殷殷期盼」形容深切而熱烈地盼望著。' },
+      { id: 'q9_20', unit: 'L9', type: 'choice', q: '20. 「這首詩藉宗教祝禱，敘寫少女渴求與心儀對象相遇的過程」中的「祝禱」，意思為何？', opts: ['(A) 慶祝生日', '(B) 虔誠祈求、禱告', '(C) 舉辦婚禮', '(D) 唱歌跳舞'], ans: 1, exp: '「祝禱」即向神佛祈求祝福、禱告。' },
+
+      // --- 二、課文文意、結構與修辭賞析（21~50題） ---
+      { id: 'q9_21', unit: 'L9', type: 'choice', q: '21. 【課本讀後檢測1】《一棵開花的樹》的主旨為何？', opts: ['(A) 否定「一見鍾情」的愛情', '(B) 無怨無悔的愛情令人動容', '(C) 花開花落、時光流逝的感嘆', '(D) 落花有意，流水無情的感傷'], ans: 3, exp: '課本 p.141 第 1 題正解 (D)：全詩描寫少女滿懷熱情等待，卻遭對方無視走過，抒發落花有意、流水無情的感傷。' },
+      { id: 'q9_22', unit: 'L9', type: 'choice', q: '22. 【課本讀後檢測2】「陽光下慎重地開滿了花／朵朵都是我前世的盼望」，此詩句表達何種意旨？', opts: ['(A) 女子在陽光下嬌豔如花', '(B) 女子熱戀時的心花怒放', '(C) 女子竭盡心思吸引對方目光', '(D) 春光明媚，萬紫千紅的美景'], ans: 2, exp: '課本 p.141 第 2 題正解 (C)：「慎重地開滿了花」寫女子竭盡心思展現最美的一面，只為吸引心儀對象的目光。' },
+      { id: 'q9_23', unit: 'L9', type: 'choice', q: '23. 【課本讀後檢測3】「在你身後落了一地的／朋友啊 那不是花瓣／是我凋零的心」，這段詩句表達出何種心情？', opts: ['(A) 花落傷春的感慨', '(B) 期待落空的感傷', '(C) 對年華老去的感嘆', '(D) 對一事無成的懊悔'], ans: 1, exp: '課本 p.141 第 3 題正解 (B)：滿懷五百年的期待，最終卻被無視走過，表達出期待落空的深刻感傷。' },
+      { id: 'q9_24', unit: 'L9', type: 'choice', q: '24. 【課本讀後檢測4】「如何讓你遇見我／在我最美麗的時刻／為這／我已在佛前 求了五百年／求祂讓我們結一段塵緣」，這段詩句流露出何種心緒？', opts: ['(A) 剛愎自用', '(B) 執迷不悟', '(C) 痴心妄想', '(D) 殷殷期盼'], ans: 3, exp: '課本 p.141 第 4 題正解 (D)：祈求五百年只為在最美麗的時刻相遇，流露出少女的殷殷期盼。' },
+      { id: 'q9_25', unit: 'L9', type: 'choice', q: '25. 【課本讀後檢測5】有關本詩寫作手法，下列敘述何者「錯誤」？', opts: ['(A) 本詩是一首抒情詩，描述少女追求愛情的心路歷程', '(B) 用小說般的布局推展情節，製造波瀾，扣人心弦', '(C) 以花開花落的意象，象徵愛情雖美卻極為短暫，以及從期盼到失望的心情', '(D) 使用第三人稱觀點敘述，呈現男女對愛情的想望'], ans: 3, exp: '課本 p.141 第 5 題：本詩使用「第一人稱（我）」的觀點敘述，而非第三人稱，故 (D) 錯誤。' },
+      { id: 'q9_26', unit: 'L9', type: 'choice', q: '26. 詩中「我已在佛前求了五百年」的「五百年」運用了哪種修辭，且有何用意？', opts: ['(A) 誇飾法；強調祈求時間極長，凸顯對愛情的虔誠與執著', '(B) 實數記敘；代表這棵樹真的活了五百歲', '(C) 倒反法；其實只求了五分鐘', '(D) 雙關法；指五百元香油錢'], ans: 0, exp: '「五百年」是虛數誇飾，用來極言少女求緣之誠摯與漫長等待。' },
+      { id: 'q9_27', unit: 'L9', type: 'choice', q: '27. 「佛於是把我化作一棵樹，長在你必經的路旁」，為什麼佛要把主角化作「一棵樹」長在路旁？', opts: ['(A) 因為樹可以幫路人遮陽擋雨', '(B) 因為樹無法移動、只能靜靜佇立原地，象徵被動、守候與默默等待的深情', '(C) 因為主角喜歡種樹', '(D) 因為樹的壽命比花短'], ans: 1, exp: '樹根深植原地無法主動追逐，只能在「必經的路旁」靜靜守候，更添等待的無奈與深情。' },
+      { id: 'q9_28', unit: 'L9', type: 'choice', q: '28. 詩中「那顫抖的葉是我等待的熱情」，樹葉為什麼會「顫抖」？', opts: ['(A) 因為山谷裡颳起了強烈颱風', '(B) 表現出心儀對象走近時，少女內心既緊張、害羞又激動的澎湃情緒', '(C) 因為樹生病了快要枯死', '(D) 因為天氣太冷了'], ans: 1, exp: '以「顫抖的葉」具象化少女見到心上人走近時的悸動、緊張與熱情。' },
+      { id: 'q9_29', unit: 'L9', type: 'choice', q: '29. 詩中最後稱呼對方為「朋友啊」，而不是「愛人啊」，這有什麼深層涵義？', opts: ['(A) 兩人本來就是認識十年的好朋友', '(B) 因為對方無視地走過，兩人終究無緣成為戀人，只能帶著淡淡的疏離與遺憾稱一聲「朋友」', '(C) 詩人忘記對方的名字', '(D) 這是蒙古族的特殊稱呼'], ans: 1, exp: '一聲「朋友啊」帶著極大的克制、溫柔與無奈，點出這段單戀最終未能開花結果的遺憾。' },
+      { id: 'q9_30', unit: 'L9', type: 'choice', q: '30. 課文賞析指出，本詩在結構上「仿小說的模式布局」，包含了哪三個要素？', opts: ['(A) 起、承、轉、合', '(B) 人物、情節、場景', '(C) 論點、論據、論證', '(D) 時間、天氣、字數'], ans: 1, exp: '課本 p.140 課文賞析：有人物（少女及心儀者）、情節（祈求相遇而不得）和場景（陽光灑落、花樹盛開的路旁）。' },
+      { id: 'q9_31', unit: 'L9', type: 'choice', q: '31. 本詩善用「對比手法」增強戲劇張力，下列哪一組「不是」詩中呈現的對比？', opts: ['(A) 五百年的痴心祈求 vs. 瞬間的心碎絕望', '(B) 盛裝熱情地殷切等待 vs. 心儀者無視而過的冷漠', '(C) 陽光下慎重開滿的花 vs. 落了一地凋零的心', '(D) 都市的繁華喧囂 vs. 鄉村的寧靜樸實'], ans: 3, exp: '本詩並未描寫都市與鄉村的對比，故 (D) 非詩中對比。' },
+      { id: 'q9_32', unit: 'L9', type: 'choice', q: '32. 課文賞析稱讚本詩「全詩不著一個『愛』字，卻將少女渴求愛情的情懷刻畫得細膩感人」，這是運用了什麼藝術效果？', opts: ['(A) 含蓄蘊藉，透過意象與情節自然流露深情', '(B) 因為詩人不會寫「愛」這個字', '(C) 直白吶喊，反覆說我愛你', '(D) 刻意隱瞞主題讓讀者猜不到'], ans: 0, exp: '不直接說破「愛」，而透過求佛、化樹、開花、顫抖、落花等意象傳情，讀來更顯含蓄動人。' },
+      { id: 'q9_33', unit: 'L9', type: 'choice', q: '33. 「朵朵都是我前世的盼望」運用了哪一種修辭法？', opts: ['(A) 暗喻（譬喻）', '(B) 設問', '(C) 借代', '(D) 頂真'], ans: 0, exp: '將「朵朵盛開的花」比喻為「前世的盼望」，使用「是」字連接，屬於暗喻（隱喻）。' },
+      { id: 'q9_34', unit: 'L9', type: 'choice', q: '34. 「如何讓你遇見我／在我最美麗的時刻」這兩句開頭採用了什麼句式，有何效果？', opts: ['(A) 倒裝與問句；一開始就抓住讀者注意力，流露少女內心的期盼與思索', '(B) 祈使句；命令對方一定要看自己', '(C) 感嘆句；抱怨時間過得太快', '(D) 否定句；拒絕與對方見面'], ans: 0, exp: '原序應為「如何在我最美麗的時刻讓你遇見我」，倒裝後將「在我最美麗的時刻」獨立成行，更能強調渴望展現美好自我的心願。' },
+      { id: 'q9_35', unit: 'L9', type: 'choice', q: '35. 詩中「當你走近，請你細聽」這句話中，主角希望對方「細聽」什麼？', opts: ['(A) 路邊的鳥叫聲', '(B) 樹葉顫抖的聲音，也就是自己等待的熱情', '(C) 遠方寺廟的鐘聲', '(D) 腳步踩在落葉上的聲音'], ans: 1, exp: '下句緊接「那顫抖的葉是我等待的熱情」，希望對方能聽見自己熱烈的心意。' },
+      { id: 'q9_36', unit: 'L9', type: 'choice', q: '36. 詩中三小節的「情感轉折」依序為何？', opts: ['(A) 悲傷絕望 → 滿懷希望 → 虔誠祈求', '(B) 虔誠祈求 → 滿懷希望、盛裝等待 → 期待落空、失落心碎', '(C) 憤怒指責 → 冷靜思考 → 欣然接受', '(D) 平淡無奇 → 突然開心 → 哈哈大笑'], ans: 1, exp: '第一節虔誠求佛、第二節盛裝盼望、第三節被無視後凋零心碎。' },
+      { id: 'q9_37', unit: 'L9', type: 'choice', q: '37. 「在你身後落了一地的／朋友啊 那不是花瓣／是我凋零的心」，花瓣掉落的時間點是在什麼時候？', opts: ['(A) 對方還沒走過來之前', '(B) 對方「終於無視地走過」之後，在他的身後落下', '(C) 隔天早上太陽出來時', '(D) 冬天來臨的時候'], ans: 1, exp: '「當你終於無視地走過，在你身後落了一地的」，強調是在對方走過之後才心碎落花，對方甚至沒回頭看一眼，更添悲劇感。' },
+      { id: 'q9_38', unit: 'L9', type: 'choice', q: '38. 詩中「終於無視地走過」的「終於」二字，表達出主角怎樣的心理？', opts: ['(A) 鬆了一口氣，覺得很開心', '(B) 既盼望對方停步又害怕最壞的結果發生，最後最擔心的「無視」還是發生了，充滿無奈與心痛', '(C) 嫌棄對方走得太慢', '(D) 早就料到對方會停下來摘花'], ans: 1, exp: '「終於」二字道盡漫長等待與緊張忐忑之後，終究迎來殘酷結局的沉痛。' },
+      { id: 'q9_39', unit: 'L9', type: 'choice', q: '39. 下列哪一句詩句最能展現主角「為愛盛裝、鄭重以待」的形象？', opts: ['(A) 我已在佛前求了五百年', '(B) 陽光下慎重地開滿了花', '(C) 而當你終於無視地走過', '(D) 朋友啊，那不是花瓣'], ans: 1, exp: '「陽光下慎重地開滿了花」如同一位盛裝打扮、滿懷期待等待心上人的少女。' },
+      { id: 'q9_40', unit: 'L9', type: 'choice', q: '40. 《一棵開花的樹》借用了哪一種宗教的「因緣說」來營造浪漫神秘的氛圍？', opts: ['(A) 基督教', '(B) 佛教', '(C) 伊斯蘭教', '(D) 道教'], ans: 1, exp: '課本 p.136 題解：作者借用「佛教」的因緣說（佛前求五百年、前世的盼望、塵緣）。' },
+      { id: 'q9_41', unit: 'L9', type: 'choice', q: '41. 下列哪一個成語最適合用來形容本詩結局的淒美與遺憾？', opts: ['(A) 兩情相悅', '(B) 落花有意，流水無情', '(C) 破鏡重圓', '(D) 舉案齊眉'], ans: 1, exp: '花樹滿懷深情（落花有意），路人卻無視走過（流水無情）。' },
+      { id: 'q9_42', unit: 'L9', type: 'choice', q: '42. 本詩中「那不是花瓣，是我凋零的心」運用了哪一種修辭技巧？', opts: ['(A) 轉化兼譬喻（以凋零的心喻滿地花瓣）', '(B) 排比', '(C) 設問', '(D) 雙關'], ans: 0, exp: '先否定「不是花瓣」，再轉為「是我凋零的心」，將無形的心碎具象化為滿地落花。' },
+      { id: 'q9_43', unit: 'L9', type: 'choice', q: '43. 課本 p.136 學習重點提到，學習本課應培養「兩性交往的正確心態」。當面對單戀或對方沒有回應時，下列何種態度較為健康成熟？', opts: ['(A) 像跟蹤狂一樣每天尾隨對方', '(B) 尊重對方的選擇與感受，允許自己難過但懂得自我調適、繼續前行', '(C) 在網路上散播對方的謠言報復', '(D) 從此否定自己的全部價值'], ans: 1, exp: '面對感情落空時，尊重對方意願並照顧好自己的情緒，是成熟健康的情感態度。' },
+      { id: 'q9_44', unit: 'L9', type: 'fill', q: '44. 【填充】《一棵開花的樹》全詩不著一個「______」字，卻將少女渴求愛情的情懷刻畫得細膩感人。', ans: '愛', exp: '課本 p.140 課文賞析：全詩不著一個「愛」字，卻將少女渴求愛情的情懷刻畫得細膩感人。' },
+      { id: 'q9_45', unit: 'L9', type: 'fill', q: '45. 【填充】詩中第二節寫道：「陽光下______地開滿了花，朵朵都是我前世的盼望。」', ans: '慎重', exp: '課本 p.138 原句：「陽光下慎重地開滿了花」。' },
+      { id: 'q9_46', unit: 'L9', type: 'fill', q: '46. 【填充】詩中第三節寫道：「當你走近，請你細聽，那______的葉是我等待的熱情。」', ans: '顫抖', exp: '課本 p.139 原句：「那顫抖的葉是我等待的熱情」。' },
+      { id: 'q9_47', unit: 'L9', type: 'choice', q: '47. 詩中「陽光下慎重地開滿了花」的「陽光」意象，在詩中具有什麼烘托作用？', opts: ['(A) 營造明亮、溫暖、充滿希望的氛圍，與後文心碎落花形成強烈反差', '(B) 說明當時氣溫高達四十度', '(C) 暗示花朵快被太陽曬乾了', '(D) 沒有任何作用'], ans: 0, exp: '明亮的陽光烘托出滿懷希望的美好時刻，也反襯出後面被無視後的冷清與心碎。' },
+      { id: 'q9_48', unit: 'L9', type: 'choice', q: '48. 關於《一棵開花的樹》的韻律與節奏，下列敘述何者正確？', opts: ['(A) 嚴格遵守唐代七言絕句的平仄與押韻規定', '(B) 屬於現代新詩（自由詩），不拘泥於固定字數與格律，讀來流暢自然、富音樂感', '(C) 必須每一句都押同一個韻腳', '(D) 全詩都是對偶句'], ans: 1, exp: '本詩為現代抒情新詩，不拘格律，但句式優美、節奏感強，甚至被譜成歌曲傳唱。' },
+      { id: 'q9_49', unit: 'L9', type: 'choice', q: '49. 為什麼本詩的題目叫《一棵開花的樹》，而不是《一棵樹》？', opts: ['(A) 「開花」代表生命最燦爛、最美麗的時刻，也為結尾「落花（凋零的心）」埋下伏筆', '(B) 因為作者不知道這棵樹是什麼品種', '(C) 因為只有開花的樹才能長在路旁', '(D) 為了讓題目字數比較多'], ans: 0, exp: '「開花」緊扣第一節「在我最美麗的時刻」與第三節「落了一地的花瓣」，是全詩最核心的意象。' },
+      { id: 'q9_50', unit: 'L9', type: 'choice', q: '50. 讀完《一棵開花的樹》，我們可以從「一棵開花的樹」聯想到下列哪種情感特質？', opts: ['(A) 自私自利、計較得失', '(B) 執著守候、全心付出、渴望被看見的純真情懷', '(C) 喜新厭舊、三心二意', '(D) 傲慢冷酷、拒人千里'], ans: 1, exp: '花樹為了相遇祈求五百年、慎重開花，展現純真執著的守候。' },
+
+      // --- 三、作者席慕蓉、詩集與文學常識（51~64題） ---
+      { id: 'q9_51', unit: 'L9', type: 'choice', q: '51. 關於作者席慕蓉的生平介紹（p.137），下列何者「錯誤」？', opts: ['(A) 蒙古察哈爾盟明安旗人', '(B) 畢業於國立臺灣師範大學藝術系、比利時布魯塞爾皇家藝術學院', '(C) 曾任新竹師範學院美勞教育系教授', '(D) 是清代著名的豪放派女詞人'], ans: 3, exp: '席慕蓉生於民國 32 年（1943 年），是當代著名女詩人、散文家與畫家，非清代詞人，故 (D) 錯誤。' },
+      { id: 'q9_52', unit: 'L9', type: 'choice', q: '52. 席慕蓉早期與後期的詩風有何轉變？', opts: ['(A) 早期豪邁遒勁，後期轉趨輕柔飄逸', '(B) 早期輕柔飄逸、多寫青春情事；後期因常回蒙古故鄉，題材開闊，詩風轉趨豪邁遒勁', '(C) 一輩子只寫愛情詩，風格從未改變', '(D) 早期寫武俠小說，後期寫推理小說'], ans: 1, exp: '課本 p.137：早期詩風輕柔飄逸，多寫青春情事；後來因常回蒙古故鄉，眼界題材更為開闊，詩風轉趨豪邁遒勁。' },
+      { id: 'q9_53', unit: 'L9', type: 'choice', q: '53. 《一棵開花的樹》選自席慕蓉哪一本詩集？', opts: ['(A) 《無怨的青春》', '(B) 《七里香》', '(C) 《時光九篇》', '(D) 《金色的馬鞍》'], ans: 1, exp: '課本 p.136 題解：本詩選自《七里香》，是席慕蓉早期的重要作品。' },
+      { id: 'q9_54', unit: 'L9', type: 'choice', q: '54. 課文前哨站「席慕蓉旋風」（p.136）提到，民國七十年出版的《七里香》創下了什麼驚人紀錄？', opts: ['(A) 一個月內即再版，一年內七刷，創下臺灣新詩的銷售紀錄', '(B) 出版十年才賣出一百本', '(C) 成為史上最長的一本長篇小說', '(D) 被翻譯成一百種外語'], ans: 0, exp: '課本 p.136：民國七十年出版的《七里香》，一個月內即再版，一年內七刷，創下臺灣新詩的銷售紀錄。' },
+      { id: 'q9_55', unit: 'L9', type: 'choice', q: '55. 民國七○年代時逢臺灣什麼音樂風潮，使得席慕蓉至少有二十一首詩被譜成歌曲傳唱？', opts: ['(A) 校園民歌風行，興起「以詩入歌」的風氣', '(B) 搖滾重金屬風潮', '(C) 嘻哈饒舌風潮', '(D) 歌仔戲改良風潮'], ans: 0, exp: '課本 p.136：時逢校園民歌風行，興起以詩入歌的風氣，席慕蓉至少有二十一首詩被譜成歌曲傳唱。' },
+      { id: 'q9_56', unit: 'L9', type: 'choice', q: '56. 下列哪一首歌「是」出自席慕蓉《七里香》詩集並被譜曲傳唱的知名作品（課本 p.136、145）？', opts: ['(A) 《出塞曲》', '(B) 《雙截棍》', '(C) 《青花瓷》', '(D) 《五月天知足》'], ans: 0, exp: '課本 p.136 與 p.145 閱讀列車：《出塞曲》（由蔡琴演唱）與《一棵開花的樹》皆出自《七里香》。' },
+      { id: 'q9_57', unit: 'L9', type: 'choice', q: '57. 下列哪一本「不是」席慕蓉的詩集，而是她的「散文集」？', opts: ['(A) 《七里香》', '(B) 《無怨的青春》', '(C) 《以詩之名》', '(D) 《成長的痕跡》（或《金色的馬鞍》、《我的家在高原上》）'], ans: 3, exp: '課本 p.137：詩集有《七里香》、《無怨的青春》、《以詩之名》；散文集有《成長的痕跡》、《金色的馬鞍》、《我的家在高原上》。' },
+      { id: 'q9_58', unit: 'L9', type: 'choice', q: '58. 課本 p.145 閱讀列車介紹席慕蓉的第七本詩集《以詩之名》，它與第一本詩集《七里香》相隔了多少年？', opts: ['(A) 五年', '(B) 十年', '(C) 三十年', '(D) 五十年'], ans: 2, exp: '課本 p.145：《以詩之名》與她首部出版的詩集《七里香》，正好相隔三十年。' },
+      { id: 'q9_59', unit: 'L9', type: 'fill', q: '59. 【填充】席慕蓉從______歲起便在日記裡寫詩，後來成為極受歡迎的女詩人。', ans: '十三', exp: '課本 p.136 課文前哨站：席慕蓉從十三歲起便在日記裡寫詩。' },
+      { id: 'q9_60', unit: 'L9', type: 'fill', q: '60. 【填充】席慕蓉的故鄉在______，後來因常回故鄉，使她的眼界與題材更為開闊。', ans: '蒙古', exp: '課本 p.137：席慕蓉，蒙古察哈爾盟明安旗人，後來因常回蒙古故鄉，詩風轉趨豪邁遒勁。' },
+      { id: 'q9_61', unit: 'L9', type: 'choice', q: '61. 席慕蓉除了是著名詩人與散文家之外，她在大學與留學期間主修的專業領域是什麼？', opts: ['(A) 醫學', '(B) 法律', '(C) 藝術（美術繪畫）', '(D) 物理'], ans: 2, exp: '她畢業於師大藝術系與比利時布魯塞爾皇家藝術學院，因此詩作極具色彩與畫面感。' },
+      { id: 'q9_62', unit: 'L9', type: 'choice', q: '62. 下列哪一位女詩人與席慕蓉一樣，擅長以細膩的筆觸書寫生活物象與內心情懷，且其作品《傘》被收錄於本課應用練習？', opts: ['(A) 李清照', '(B) 蓉子', '(C) 張愛玲', '(D) 簡媜'], ans: 1, exp: '課本 p.143 應用練習收錄現代女詩人「蓉子」的名作《傘》。' },
+      { id: 'q9_63', unit: 'L9', type: 'choice', q: '63. 關於現代新詩（白話詩）的特色，下列何者正確？', opts: ['(A) 一定要講究平仄對仗', '(B) 以白話文寫成，重視意象營造、情感抒發與內在節奏', '(C) 每首詩規定只能寫四句', '(D) 不能使用任何標點符號'], ans: 1, exp: '現代新詩擺脫舊詩格律束縛，重在意象、情感與語言的凝鍊節奏。' },
+      { id: 'q9_64', unit: 'L9', type: 'choice', q: '64. 席慕蓉的詩之所以在民國七○年代引起廣大迴響，主要是因為什麼特質？', opts: ['(A) 艱澀難懂、充滿冷僻古字', '(B) 語言優美淺白、真摯動人，浪漫唯美的抒情基調讓讀者獲得感動與撫慰', '(C) 專門諷刺時事政治', '(D) 全部用英文寫作'], ans: 1, exp: '課本 p.136：席慕蓉詩歌語言優美淺白、真摯動人，浪漫唯美的抒情基調讓讀者的心靈獲得感動與撫慰。' },
+
+      // --- 四、課本應用練習：蓉子《傘》（65~82題） ---
+      { id: 'q9_65', unit: 'L9', type: 'choice', q: '65. 【應用練習《傘》第1題】「鳥翅初撲／幅幅相連 以蝙蝠弧形的雙翼／連成一個無懈可擊的圓」，有關以上詩句的敘述，下列何者正確？', opts: ['(A) 「鳥翅初撲」一句，暗喻少男少女情竇初開的心情', '(B) 「幅幅相連」一句，描寫傘面的形狀', '(C) 「蝙蝠弧形的雙翼」藉傘的主題呼籲保護生態的重要', '(D) 「圓」一字，寫出作者想要與情人共撐一傘的心願'], ans: 1, exp: '課本 p.144 第 1 題正解 (B)：「幅幅相連」描寫傘布一片片相連而成的傘面形狀。' },
+      { id: 'q9_66', unit: 'L9', type: 'choice', q: '66. 【應用練習《傘》第2題】「一傘在握 開闔自如／闔則為竿為杖 開則為花為亭／亭中藏一個寧靜的我」，這段詩句的涵義為何？', opts: ['(A) 圓滿自足的生命情境在我掌握中', '(B) 世間苦樂決定於所處環境的優劣', '(C) 凡事逆來順受是處世的最高原則', '(D) 遭遇挫折時必須要有朋友的扶持'], ans: 0, exp: '課本 p.144 第 2 題正解 (A)：作者由傘的功能寫到內心的寧靜怡然，暗喻無論處在順境、逆境，都能收放自如、掌握圓滿自足的生命情境。' },
+      { id: 'q9_67', unit: 'L9', type: 'choice', q: '67. 【應用練習《傘》第3題】在蓉子《傘》一詩中，作者「沒有」將開啟的傘比喻成下列哪一種事物？', opts: ['(A) 荷蓋、朝暾、晚雲', '(B) 花、亭、載花的樹', '(C) 蝙蝠弧形的雙翼', '(D) 鋒利的寶劍'], ans: 3, exp: '課本 p.144 第 3 題參考答案：荷蓋、朝暾、晚雲、花、亭（以及載花的樹），並未比喻成寶劍。' },
+      { id: 'q9_68', unit: 'L9', type: 'choice', q: '68. 蓉子《傘》中「鳥翅初撲」四個字，生動地描寫了雨傘的哪一個動作？', opts: ['(A) 雨傘被風吹壞的樣子', '(B) 雨傘剛撐開瞬間的動態畫面', '(C) 把雨傘收進包包裡', '(D) 拿雨傘敲打地面'], ans: 1, exp: '「鳥翅初撲」如同鳥兒剛展開翅膀拍動，極為傳神地寫出雨傘剛撐開時的瞬間。' },
+      { id: 'q9_69', unit: 'L9', type: 'choice', q: '69. 「各種顏色的傘是載花的樹／而且能夠行走……」為什麼詩人說傘是「能夠行走」的樹？', opts: ['(A) 因為這棵樹長出了腳', '(B) 因為行人撐著五顏六色的傘在雨中或陽光下走動，遠看就像移動的花樹', '(C) 因為風把大樹連根拔起', '(D) 因為傘上畫了跑步的人'], ans: 1, exp: '把撐傘行走的人們想像成會移動的「載花的樹」，畫面鮮活又富童趣。' },
+      { id: 'q9_70', unit: 'L9', type: 'choice', q: '70. 蓉子《傘》中寫道：「一把綠色小傘是一頂荷蓋／紅色朝暾 黑色晚雲」，這幾句特別凸顯了傘的哪一種視覺美感？', opts: ['(A) 色彩的豐富繽紛', '(B) 價格的高低差異', '(C) 重量的輕重對比', '(D) 材質的防水程度'], ans: 0, exp: '運用綠色、紅色、黑色等鮮明色彩，對應荷蓋、朝陽、晚雲，展現視覺色彩之美。' },
+      { id: 'q9_71', unit: 'L9', type: 'choice', q: '71. 「一柄頂天／頂著豔陽 頂著雨／頂著單純兒歌的透明音符」運用了哪一種修辭法？', opts: ['(A) 排比（兼類疊）', '(B) 倒反', '(C) 設問', '(D) 雙關'], ans: 0, exp: '連續使用「頂著豔陽／頂著雨／頂著單純兒歌的透明音符」，構成排比句式，增強節奏感。' },
+      { id: 'q9_72', unit: 'L9', type: 'choice', q: '72. 「頂著單純兒歌的透明音符」中的「透明音符」，實際上是指什麼？', opts: ['(A) 樂譜上的黑點', '(B) 落在傘面上清脆跳躍的雨滴（將聽覺的雨聲轉化為視覺與音樂意象）', '(C) 陽光下的灰塵', '(D) 天空中的白雲'], ans: 1, exp: '雨滴晶瑩透明，敲打在傘面上發出清脆聲響，宛如單純的兒歌音符，屬於「移覺（通感）」修辭。' },
+      { id: 'q9_73', unit: 'L9', type: 'choice', q: '73. 蓉子《傘》中「闔則為竿為杖」，描寫的是雨傘在什麼狀態下的功能？', opts: ['(A) 撐開遮雨的時候', '(B) 收合起來的時候，可以當作手杖或長竿支撐', '(C) 壞掉丟進垃圾桶的時候', '(D) 掛在牆上裝飾的時候'], ans: 1, exp: '「闔」是閉合、收起之意；雨傘收起時細長堅固，可作竿或手杖使用。' },
+      { id: 'q9_74', unit: 'L9', type: 'choice', q: '74. 「亭中藏一個寧靜的我」展現了詩人怎樣的內心境界？', opts: ['(A) 孤僻怕生，不敢與人接觸', '(B) 在紛擾的外在世界裡，仍能保有內心的平靜、從容與自在自適', '(C) 因為外面下大雨而感到很生氣', '(D) 躲在涼亭裡睡午覺'], ans: 1, exp: '在傘撐起的小小世界裡，保有「寧靜的我」，展現詩人超然自適的心境。' },
+      { id: 'q9_75', unit: 'L9', type: 'choice', q: '75. 比較席慕蓉《一棵開花的樹》與蓉子《傘》，兩首詩在寫作上的共同點為何？', opts: ['(A) 皆為現代抒情詩，且都善於透過「具體物象（樹、傘）」來寄託內心情感與生命情懷', '(B) 都在描寫失戀心碎的痛苦', '(C) 都借用了佛教五百年的傳說', '(D) 都寫了雨天的風景'], ans: 0, exp: '兩首都是借物抒情的現代新詩佳作，《一棵開花的樹》借花樹寫求愛期盼，《傘》借雨傘寫自在自適的生命情操。' },
+      { id: 'q9_76', unit: 'L9', type: 'choice', q: '76. 比較席慕蓉《一棵開花的樹》與蓉子《傘》，兩首詩的情感基調有何不同？', opts: ['(A) 前者含蓄深情、帶著期待落空的淒美感傷；後者輕快明亮、展現自在自適與圓滿寧靜', '(B) 前者幽默搞笑；後者悲痛欲絕', '(C) 兩首都在嚴厲批判社會現象', '(D) 前者寫親情；後者寫友情'], ans: 0, exp: '《一棵開花的樹》偏向浪漫憂傷的愛情期盼；《傘》則偏向豁達寧靜、收放自如的人生體悟。' },
+      { id: 'q9_77', unit: 'L9', type: 'choice', q: '77. 蓉子《傘》中「自在自適的小小世界」是指哪裡？', opts: ['(A) 撐開的雨傘底下所隔出的個人空間', '(B) 整個地球', '(C) 學校的操場', '(D) 游泳池裡'], ans: 0, exp: '一把傘頂著豔陽與風雨，為撐傘者撐出一片不受干擾的「自在自適的小小世界」。' },
+      { id: 'q9_78', unit: 'L9', type: 'choice', q: '78. 下列哪一句出自蓉子《傘》的詩句，運用了「譬喻法」？', opts: ['(A) 一把綠色小傘是一頂荷蓋', '(B) 以蝙蝠弧形的雙翼，連成一個無懈可擊的圓', '(C) 各種顏色的傘是載花的樹', '(D) 以上皆是'], ans: 3, exp: '(A)(B)(C)皆以具體生動的事物（荷蓋、蝙蝠雙翼、載花的樹）來比喻傘。' },
+      { id: 'q9_79', unit: 'L9', type: 'fill', q: '79. 【填充】蓉子《傘》中，將綠色小傘比喻為一頂「______」，將紅色小傘比喻為「朝暾」。', ans: '荷蓋', exp: '課本 p.143 原句：「一把綠色小傘是一頂荷蓋」。' },
+      { id: 'q9_80', unit: 'L9', type: 'fill', q: '80. 【填充】蓉子《傘》中，「一傘在握，______自如」，象徵處世收放自如的從容。', ans: '開闔', exp: '課本 p.143 原句：「一傘在握，開闔自如」。' },
+      { id: 'q9_81', unit: 'L9', type: 'choice', q: '81. 「以蝙蝠弧形的雙翼／連成一個無懈可擊的圓」，這裡主要是在描寫雨傘的哪一個部分？', opts: ['(A) 傘柄的握把', '(B) 撐開後的傘骨弧度與完整圓形傘面', '(C) 傘套的拉鍊', '(D) 雨傘上的商標'], ans: 1, exp: '以蝙蝠弧形雙翼比喻傘骨撐開的弧度，連成完美的圓形傘面。' },
+      { id: 'q9_82', unit: 'L9', type: 'fill', q: '82. 【填充】席慕蓉的詩歌《一棵開花的樹》收錄於她的第一本詩集《______》中。', ans: '七里香', exp: '課本 p.136 題解：本詩選自《七里香》。' },
+
+      // ================= 第十課《畫的哀傷》共 82 題 =================
+      // --- 一、字音字形與成語注釋（1~22題） ---
+      { id: 'q10_01', unit: 'L10', type: 'choice', q: '1. 「連校長都應付不來，常用退學恫嚇我」中的「恫嚇」，讀音與意義為何？', opts: ['(A) ㄉㄨㄥˋ ㄏㄜˋ，恐嚇', '(B) ㄊㄨㄥˊ ㄒㄧㄚˋ，威脅', '(C) ㄉㄨㄥˋ ㄒㄧㄚˋ，責備', '(D) ㄊㄨㄥˊ ㄏㄜˋ，處罰'], ans: 0, exp: '課本 p.157 注釋①：恫嚇，恐嚇。恫，音 ㄉㄨㄥˋ，恐懼；嚇，音 ㄏㄜˋ。' },
+      { id: 'q10_02', unit: 'L10', type: 'choice', q: '2. 「儘管考試成績總是獨占鰲頭」中的「鰲」字，讀音與本義為何？', opts: ['(A) ㄠˊ，傳說海中的大龜', '(B) ㄠˋ，高大的山峰', '(C) ㄋㄠˊ，古代樂器', '(D) ㄐㄧㄠˊ，凶猛的猛獸'], ans: 0, exp: '課本 p.157 注釋②：獨占鰲頭，相傳科舉時代考中狀元者，站立在皇宮殿階前的石雕巨鰲（大龜）頭上迎榜，後指在競賽中獲得第一名。鰲，音 ㄠˊ。' },
+      { id: 'q10_03', unit: 'L10', type: 'choice', q: '3. 「撲倒在草叢中，捶胸頓足放聲大哭」中的「捶胸頓足」，形容什麼樣子？', opts: ['(A) 歡欣鼓舞的樣子', '(B) 極為悲憤或悔恨的樣子', '(C) 疲憊想睡的樣子', '(D) 驕傲得意的樣子'], ans: 1, exp: '課本 p.157 注釋③：捶胸頓足，捶打胸膛，以腳跺地，形容極為悲憤或悔恨的樣子。' },
+      { id: 'q10_04', unit: 'L10', type: 'choice', q: '4. 「卻赫然發現已經有一個少年坐在草叢中」中的「赫然」，意思為何？', opts: ['(A) 憤怒的樣子', '(B) 吃驚的樣子', '(C) 害羞的樣子', '(D) 悠閒的樣子'], ans: 1, exp: '課本 p.157 注釋④：赫然，吃驚的樣子。' },
+      { id: 'q10_05', unit: 'L10', type: 'choice', q: '5. 「這景色叫人目眩神迷」中的「眩」字，讀音與意義為何？', opts: ['(A) ㄒㄩㄢˋ，眼睛昏花', '(B) ㄒㄩㄢˊ，懸掛空中', '(C) ㄒㄩㄢˋ，炫耀誇張', '(D) ㄐㄩㄢˋ，疲倦'], ans: 0, exp: '課本 p.157 注釋⑤：目眩神迷，形容所見情景令人驚異。眩，音 ㄒㄩㄢˋ，眼睛昏花。' },
+      { id: 'q10_06', unit: 'L10', type: 'choice', q: '6. 「志村皮膚白皙，柔和得像個女孩」中的「皙」字，讀音為何？', opts: ['(A) ㄒㄧ', '(B) ㄓㄜˊ', '(C) ㄒㄧˋ', '(D) ㄅㄞˊ'], ans: 0, exp: '「白皙」的「皙」音 ㄒㄧ，形容皮膚潔白。' },
+      { id: 'q10_07', unit: 'L10', type: 'choice', q: '7. 「同學也討厭我的盛氣凌人」中的「盛氣凌人」，意思為何？', opts: ['(A) 精力充沛、樂於助人', '(B) 氣勢盛大，傲慢地欺壓別人', '(C) 身體強壯、擅長運動', '(D) 聲音宏亮、引人注目'], ans: 1, exp: '「盛氣凌人」形容傲慢自大，以氣勢壓人。' },
+      { id: 'q10_08', unit: 'L10', type: 'choice', q: '8. 「是想挫我岡本的銳氣」中的「挫」，意思為何？', opts: ['(A) 增強', '(B) 折損、打擊', '(C) 稱讚', '(D) 模仿'], ans: 1, exp: '「挫銳氣」指打擊、折損對方的氣勢與自信。' },
+      { id: 'q10_09', unit: 'L10', type: 'choice', q: '9. 「每天回家就關在房間裡看書拚命臨摹」中的「臨摹」，意思為何？', opts: ['(A) 隨意塗鴉', '(B) 仿照原作書寫或繪畫', '(C) 撕毀畫作', '(D) 購買畫具'], ans: 1, exp: '「臨摹（ㄌㄧㄣˊ ㄇㄛˊ）」指照著字帖或畫作仿寫、仿畫。' },
+      { id: 'q10_10', unit: 'L10', type: 'choice', q: '10. 「離我家不遠處有個馬廄」中的「廄」字，讀音與意義為何？', opts: ['(A) ㄐㄧㄡˋ，養馬的場所', '(B) ㄐㄧˋ，馬車的輪子', '(C) ㄐㄧㄡ，賽馬的跑道', '(D) ㄔㄨˊ，廚房'], ans: 0, exp: '課本 p.148 圖片說明：馬廄（ㄐㄧㄡˋ），養馬的場所。' },
+      { id: 'q10_11', unit: 'L10', type: 'choice', q: '11. 「所以大家都秘而不宣，沒有人知道誰畫了什麼」中的「秘而不宣」，意思為何？', opts: ['(A) 忘記自己畫了什麼', '(B) 保守秘密，不向外公開', '(C) 故意說謊騙人', '(D) 到處宣傳自己的作品'], ans: 1, exp: '「秘而不宣」指將事情保密而不對外宣布。' },
+      { id: 'q10_12', unit: 'L10', type: 'choice', q: '12. 「馬固然不錯，但哥倫布更勝一籌啊！」中的「更勝一籌」，意思為何？', opts: ['(A) 稍微差了一點', '(B) 技高一等、比對方更優秀', '(C) 兩者不相上下', '(D) 多花了一筆錢'], ans: 1, exp: '「更勝一籌」形容在比較中比對方高明、優秀。' },
+      { id: 'q10_13', unit: 'L10', type: 'choice', q: '13. 「在撒野發洩的當下」中的「撒」字，讀音為何？', opts: ['(A) ㄙㄚ', '(B) ㄙㄚˇ', '(C) ㄙㄢˇ', '(D) ㄔㄜˋ'], ans: 0, exp: '「撒野（放肆、胡鬧）」的「撒」讀 ㄙㄚ；「撒種、撒水」讀 ㄙㄚˇ。' },
+      { id: 'q10_14', unit: 'L10', type: 'choice', q: '14. 「徵得父親同意後，立刻買了粉彩筆」中的「徵」字，意思為何？', opts: ['(A) 徵收稅金', '(B) 請求、尋求', '(C) 證明', '(D) 遠行'], ans: 1, exp: '「徵得同意」指請求並獲得同意。' },
+      { id: 'q10_15', unit: 'L10', type: 'choice', q: '15. 「幾年後，志村因病輟學回家」中的「輟學」，讀音與意義為何？', opts: ['(A) ㄔㄨㄛˋ ㄒㄩㄝˊ，中途停止學業', '(B) ㄓㄨㄟˋ ㄒㄩㄝˊ，努力求學', '(C) ㄔㄨㄛˋ ㄒㄩㄝˊ，提前畢業', '(D) ㄗㄨㄛˋ ㄒㄩㄝˊ，出國留學'], ans: 0, exp: '「輟」音 ㄔㄨㄛˋ，停止；「輟學」即中途停止上學。' },
+      { id: 'q10_16', unit: 'L10', type: 'choice', q: '16. 「渾然不覺時光的流逝」中的「渾然」，意思為何？', opts: ['(A) 非常清楚', '(B) 完全、全然', '(C) 混濁不清', '(D) 突然之間'], ans: 1, exp: '「渾然不覺」指完全沒有察覺。' },
+      { id: 'q10_17', unit: 'L10', type: 'choice', q: '17. 「就有了截然不同的心境」中的「截然不同」，意思為何？', opts: ['(A) 稍微有點差別', '(B) 界限分明，完全不同', '(C) 幾乎一模一樣', '(D) 逐漸變得相同'], ans: 1, exp: '「截然不同」形容兩者差異極大、完全不同。' },
+      { id: 'q10_18', unit: 'L10', type: 'choice', q: '18. 課文賞析提到兩人原本有著「瑜亮情結」，這個詞語典故出自哪兩位歷史人物，比喻什麼？', opts: ['(A) 周瑜與諸葛亮；比喻才智相當、彼此競爭較勁的心理', '(B) 劉備與關羽；比喻結拜兄弟的情誼', '(C) 曹操與孫權；比喻互相合作', '(D) 司馬遷與張釋之；比喻剛正不阿'], ans: 0, exp: '「瑜亮情結」出自《三國演義》周瑜感嘆「既生瑜，何生亮」，比喻兩位優秀人物彼此競爭、不相讓的心結。' },
+      { id: 'q10_19', unit: 'L10', type: 'fill', q: '19. 【填充】形容在競賽中獲得第一名的成語是「獨占______頭」。', ans: '鰲', exp: '課本 p.157 注釋②：獨占鰲頭。' },
+      { id: 'q10_20', unit: 'L10', type: 'fill', q: '20. 【填充】形容極為悲憤或悔恨的樣子的成語是「______胸頓足」。', ans: '捶', exp: '課本 p.157 注釋③：捶胸頓足。' },
+      { id: 'q10_21', unit: 'L10', type: 'fill', q: '21. 【填充】形容所見景色令人驚異、眼睛昏花的成語是「目______神迷」。', ans: '眩', exp: '課本 p.157 注釋⑤：目眩神迷。' },
+      { id: 'q10_22', unit: 'L10', type: 'choice', q: '22. 下列「 」中的字形，何者完全正確？', opts: ['(A) 恫嚇／白皙／臨摹', '(B) 秘而不宣／更勝一籌／捶胸頓足', '(C) 輟學／截然不同／目眩神迷', '(D) 以上皆正確'], ans: 3, exp: '三組詞語的字形皆完全正確。' },
+
+      // --- 二、課文內容、情節發展與人物心境（23~55題） ---
+      { id: 'q10_23', unit: 'L10', type: 'choice', q: '23. 岡本在學校裡哪兩項表現自認全校第一，卻唯獨在「畫畫」上被志村超越？', opts: ['(A) 國文與體育', '(B) 調皮與數學', '(C) 音樂與英文', '(D) 歷史與書法'], ans: 1, exp: '課本 p.147：「我的調皮和數學全校第一，但我最喜歡的畫畫，卻被一個叫志村的傢伙超越了。」' },
+      { id: 'q10_24', unit: 'L10', type: 'choice', q: '24. 岡本雖然長相俊美、考試成績獨占鰲頭，為什麼在學校的人緣卻極差？', opts: ['(A) 因為他家境貧窮', '(B) 因為他粗暴傲慢、喜歡吵架、高傲自負又盛氣凌人', '(C) 因為他從來不跟同學說話', '(D) 因為他常常生病請假'], ans: 1, exp: '課本 p.148：老師責備他的高傲自負，同學也討厭他的盛氣凌人，總之他在學校人緣極差。' },
+      { id: 'q10_25', unit: 'L10', type: 'choice', q: '25. 岡本一開始認為大家讚美志村的畫第一名，是什麼原因？', opts: ['(A) 志村真的比自己畫得好', '(B) 大家是故意想挫他岡本的銳氣', '(C) 志村請大家吃糖果', '(D) 老師偏心志村'], ans: 1, exp: '課本 p.148：「我覺得大家故意讚美志村的圖畫第一，是想挫我岡本的銳氣。」表現出岡本最初的自負與不服氣。' },
+      { id: 'q10_26', unit: 'L10', type: 'choice', q: '26. 為了在學校作品展中打倒志村，岡本決定畫什麼題材？', opts: ['(A) 哥倫布肖像', '(B) 一個巨大的馬頭', '(C) 河畔的老舊水車', '(D) 盛夏的山谷與瀑布'], ans: 1, exp: '課本 p.148：岡本刻意畫了一個「巨大的馬頭」，因為這個題材是一般少年應付不來的。' },
+      { id: 'q10_27', unit: 'L10', type: 'choice', q: '27. 岡本為了畫好這幅「巨大的馬頭」，私底下付出了哪些努力？', opts: ['(A) 每天回家關在房間裡看書拚命臨摹', '(B) 常去離家不遠的馬廄觀察馬的輪廓、陰影，思考如何運筆', '(C) 確信這次比之前畫得好很多', '(D) 以上皆是'], ans: 3, exp: '課本 p.148：岡本拚命看書臨摹，又常去馬廄實地觀察馬的輪廓與陰影，展現他好強不服輸的個性。' },
+      { id: 'q10_28', unit: 'L10', type: 'choice', q: '28. 展覽前，岡本在畫馬的時候心裡常常猜想「志村畫的究竟是什麼？」這透露出他當時怎樣的心理？', opts: ['(A) 毫不在乎志村的表現', '(B) 內心其實非常在意志村，忐忑不安又充滿競爭意識', '(C) 打算偷看志村的作品來抄襲', '(D) 希望志村不要參加展覽'], ans: 1, exp: '課本 p.149 提問與 p.162 應用練習：岡本雖表面自負，卻時常猜想志村的題材，顯見其忐忑不安與高度競爭心。' },
+      { id: 'q10_29', unit: 'L10', type: 'choice', q: '29. 作品展當天，志村展出的作品是什麼？為什麼讓岡本驚訝萬分、自嘆不如？', opts: ['(A) 用水墨畫的山水畫', '(B) 用「粉彩筆」畫的「哥倫布肖像」，不論主題或色彩繽紛都遠勝學校原本只教的鉛筆畫', '(C) 用油畫畫的自畫像', '(D) 一尊巨大的木頭雕像'], ans: 1, exp: '課本 p.150：學校原本只教鉛筆畫，志村卻用粉彩筆畫出色彩繽紛的哥倫布肖像，讓岡本大為遜色。' },
+      { id: 'q10_30', unit: 'L10', type: 'choice', q: '30. 看到志村的畫作大受好評後，岡本當下做出了什麼反應？', opts: ['(A) 立刻上前大方恭喜志村', '(B) 衝出校門跑到河畔，撲倒在草叢中捶胸頓足放聲大哭，還抓起石頭四處亂丟', '(C) 偷偷把志村的畫撕破', '(D) 回家向老師告狀'], ans: 1, exp: '課本 p.150：岡本不甘心又覺得沒面子，跑到河畔草叢捶胸頓足大哭、抓石頭亂丟發洩。' },
+      { id: 'q10_31', unit: 'L10', type: 'choice', q: '31. 岡本在河畔哭鬧撒野一陣後，是什麼讓他心情稍微平靜下來並萌生新念頭？', opts: ['(A) 仰望湛藍天空、聽著潺潺流水聲，微風拂過嫩草捎來春天的香氣，接著閃過「我也可以用粉彩筆畫畫看」的念頭', '(B) 爸爸剛好經過河邊安慰他', '(C) 志村跑來向他道歉', '(D) 天空突然下起傾盆大雨'], ans: 0, exp: '課本 p.151：大自然的春景撫慰了他受挫的心，並激發他「既然志村能畫，我也可以畫得來吧」的好勝心與行動力。' },
+      { id: 'q10_32', unit: 'L10', type: 'choice', q: '32. 岡本買了粉彩筆後再度來到河邊，一開始想畫什麼題材？', opts: ['(A) 河裡的魚群', '(B) 爬滿藤蔓的老舊水車', '(C) 遠方的雪山', '(D) 學校的操場'], ans: 1, exp: '課本 p.151：他首先想到以前用鉛筆畫過的「爬滿藤蔓的老舊水車」，想改用粉彩筆寫生。' },
+      { id: 'q10_33', unit: 'L10', type: 'choice', q: '33. 岡本走到距離約一百公尺的地方，赫然發現誰已經先坐在草叢中對著水車寫生？', opts: ['(A) 奧野先生', '(B) 志村', '(C) 班上最愛吵架的同學', '(D) 校長'], ans: 1, exp: '課本 p.151：岡本一眼就認出坐在草叢中對著水車寫生的少年就是志村。' },
+      { id: 'q10_34', unit: 'L10', type: 'choice', q: '34. 看到志村搶先一步畫水車，岡本一開始很生氣，但後來決定做什麼有趣的事？', opts: ['(A) 躲在樹後面丟石頭嚇他', '(B) 坐下來把專心作畫的「志村」當作寫生對象', '(C) 轉身回家不再畫畫', '(D) 走過去搶走志村的畫板'], ans: 1, exp: '課本 p.152：岡本看陽光透過柳葉灑在志村白皙面頰及肩上，覺得很有趣，便坐下來畫志村。' },
+      { id: 'q10_35', unit: 'L10', type: 'choice', q: '35. 當岡本把志村當作寫生對象揮筆作畫時，內心產生了什麼神奇的變化？', opts: ['(A) 越畫越生氣，把畫紙塗黑', '(B) 把先前對他的憎恨完全拋諸腦後，每當志村微笑，自己也不禁跟著微笑，反而覺得他愈來愈可愛', '(C) 覺得自己畫得太爛而放棄', '(D) 決定把志村畫成醜陋的怪物'], ans: 1, exp: '課本 p.152–154：當岡本站在客觀欣賞者的角度觀察並描繪志村時，原本的成見與恨意竟煙消雲散。' },
+      { id: 'q10_36', unit: 'L10', type: 'choice', q: '36. 志村發現岡本正在畫自己後，表現出什麼態度？', opts: ['(A) 生氣地質問岡本為什麼偷畫他', '(B) 帶著柔和的微笑，大方坐下來讓岡本繼續畫，並說「我正好可以趁機修一修畫稿」', '(C) 害羞地立刻收拾東西逃跑', '(D) 嘲笑岡本不會用粉彩筆'], ans: 1, exp: '課本 p.153：志村溫和友善的態度，徹底融化了岡本的心防。' },
+      { id: 'q10_37', unit: 'L10', type: 'choice', q: '37. 根據兩人的對話，志村的粉彩畫是跟誰學的？', opts: ['(A) 學校的美術老師', '(B) 不久前從東京回來的奧野先生', '(C) 他的父親', '(D) 自己看書自學的'], ans: 1, exp: '課本 p.154：志村說「跟不久前從東京回來的奧野先生學的。才剛學，畫得不怎麼樣。」' },
+      { id: 'q10_38', unit: 'L10', type: 'choice', q: '38. 志村說自己「才剛學，畫得不怎麼樣」，而岡本回應「那幅哥倫布畫得很棒啊！我都嚇了一跳！」這段對話顯示兩人當時的關係如何？', opts: ['(A) 互相客套敷衍', '(B) 志村謙虛溫和，岡本也放下高傲自負，真心佩服對方，兩人冰釋前嫌', '(C) 岡本在反諷志村', '(D) 志村在炫耀自己有好老師'], ans: 1, exp: '兩人坦誠交流、互相欣賞，從此化敵為友，成為獨一無二的摯友。' },
+      { id: 'q10_39', unit: 'L10', type: 'choice', q: '39. 成為摯友後，兩人到縣城讀中學並寄宿，寒暑假時他們如何回家？', opts: ['(A) 搭火車直達家門口', '(B) 結伴走二十多公里的山路回家，沿途不時坐下來用鉛筆寫生，渾然不覺時光流逝', '(C) 請家裡的馬車來接送', '(D) 各自回家，很少聯絡'], ans: 1, exp: '課本 p.154–155：坐車反而要繞更遠的路，因此他們寒暑假都結伴走二十多公里山路回家並沿途寫生。' },
+      { id: 'q10_40', unit: 'L10', type: 'choice', q: '40. 幾年後，為什麼岡本和志村斷了音訊？', opts: ['(A) 兩人因為畫畫再次吵架絕交', '(B) 志村因病輟學回家，而岡本則到東京遊學', '(C) 志村全家移民到美國', '(D) 岡本忘記志村的地址'], ans: 1, exp: '課本 p.156：幾年後，志村因病輟學回家，而岡本則到東京遊學，兩人便斷了音訊。' },
+      { id: 'q10_41', unit: 'L10', type: 'choice', q: '41. 岡本到了東京之後，對繪畫的態度有什麼改變？', opts: ['(A) 成為享譽全國的大畫家', '(B) 已經不作畫，只偶爾去欣賞名家的畫作，藉以滿足自己對畫的喜愛', '(C) 完全討厭看到任何畫作', '(D) 改行當音樂家'], ans: 1, exp: '課本 p.156：「來到東京後，我已不作畫，只偶爾去欣賞名家的畫作，藉以滿足自己對畫的喜愛。」' },
+      { id: 'q10_42', unit: 'L10', type: 'choice', q: '42. 岡本幾歲那年回到久別的故鄉？看到什麼東西讓他想起好久不見的志村？', opts: ['(A) 十五歲；看到水車', '(B) 二十歲；偶然看到儲藏室裡的畫板', '(C) 三十歲；看到哥倫布的畫', '(D) 十八歲；看到中學制服'], ans: 1, exp: '課本 p.156：「二十歲那年，我回到久別的故鄉。偶然看到儲藏室裡的畫板，就想起好久不見的志村。」' },
+      { id: 'q10_43', unit: 'L10', type: 'choice', q: '43. 岡本急忙打聽志村的消息，卻得到了什麼令人心碎的噩耗？', opts: ['(A) 志村已經搬到國外去了', '(B) 志村竟然在十七歲那年就病故了', '(C) 志村已經放棄畫畫去經商了', '(D) 志村忘記岡本是誰了'], ans: 1, exp: '課本 p.156：「沒想到他竟然在十七歲那年就病故了。」' },
+      { id: 'q10_44', unit: 'L10', type: 'choice', q: '44. 得知志村病故後，岡本在盛夏時節重新提起畫板來到以前和志村一起寫生的野外，為什麼「卻無心作畫」？', opts: ['(A) 因為天氣太熱中暑了', '(B) 因為景物依舊、摯友已逝，且人生問題與生死問題深深困擾著他，內心充滿難以言喻的哀愁', '(C) 因為他忘記帶粉彩筆', '(D) 因為那裡的水車已經被拆掉了'], ans: 1, exp: '課本 p.156：歲月增長加上人生與生死問題困擾，重遊故地卻不見摯友，內心哀愁無法平靜。' },
+      { id: 'q10_45', unit: 'L10', type: 'choice', q: '45. 課文最後岡本感嘆：「黑暗中也有歡欣，光明裡也有哀傷」，這句話的深層涵義為何？', opts: ['(A) 晚上比白天好玩', '(B) 人生的悲喜並非絕對，即使在看似美好的光明盛夏景色中，也會因失去摯友而湧起深沉哀傷；在困境黑暗裡也可能藏著希望與慰藉', '(C) 畫畫時一定要同時用到黑色與白色', '(D) 夏天的太陽太刺眼會讓人流淚'], ans: 1, exp: '點出人生無常與情感的複雜性：耀眼的盛夏陽光（光明）反襯出悼念亡友的哀痛（哀傷）。' },
+      { id: 'q10_46', unit: 'L10', type: 'choice', q: '46. 題目《畫的哀傷》中，「哀傷」主要是指什麼？', opts: ['(A) 畫紙太貴買不起的哀傷', '(B) 岡本因畫畫與志村相識相知，如今重拾畫板、重遊寫生舊地，卻物是人非、摯友早逝的深沉感傷', '(C) 作品展輸給志村的羞愧', '(D) 繪畫技巧退步的遺憾'], ans: 1, exp: '課本 p.157 統整提問：繪畫是兩人友誼的媒介，如今見畫思人、景物依舊而人事全非，故名《畫的哀傷》。' },
+      { id: 'q10_47', unit: 'L10', type: 'fill', q: '47. 【填充】志村在學生作品展中，用粉彩筆畫了一幅「______」肖像，驚豔全場。', ans: '哥倫布', exp: '課本 p.150：他畫的竟然是哥倫布肖像，而且還用粉彩筆作畫。' },
+      { id: 'q10_48', unit: 'L10', type: 'fill', q: '48. 【填充】岡本在二十歲回故鄉時得知，摯友志村在______歲那年就已經病故了。', ans: '十七', exp: '課本 p.156：「沒想到他竟然在十七歲那年就病故了。」' },
+      { id: 'q10_49', unit: 'L10', type: 'fill', q: '49. 【填充】文末岡本重遊寫生舊地時感嘆：「黑暗中也有歡欣，______裡也有哀傷。」', ans: '光明', exp: '課本 p.156 原句：「黑暗中也有歡欣，光明裡也有哀傷」。' },
+      { id: 'q10_50', unit: 'L10', type: 'choice', q: '50. 岡本在作品展前「天天去馬廄觀察馬」，落敗後又「立刻買粉彩筆衝到河邊練習」，這兩件事共同反映出岡本的什麼性格？', opts: ['(A) 三分鐘熱度，容易放棄', '(B) 好勝心強、不服輸且具備極高的行動力', '(C) 懶惰散漫，臨時抱佛腳', '(D) 膽小懦弱，不敢嘗試'], ans: 1, exp: '雖然高傲好強，但岡本為了繪畫願意實地觀察、挫敗後立刻學習新媒材，展現強大行動力。' },
+      { id: 'q10_51', unit: 'L10', type: 'choice', q: '51. 文中描寫志村作畫時：「河畔柳樹的陰影從後方籠罩他全身，陽光透過柳葉，輕輕灑落在他白皙的面頰及肩上。」這段畫面描寫有何作用？', opts: ['(A) 說明當時快要下雨了', '(B) 營造出柔和唯美的光影氛圍，使原本憤怒的岡本心情轉為欣賞，成為兩人化敵為友的契機', '(C) 凸顯志村沒有帶遮陽帽', '(D) 描寫柳樹長得太高大'], ans: 1, exp: '優美的光影畫面讓岡本興起「畫他」的念頭，進而放下敵意、發現志村的可愛。' },
+      { id: 'q10_52', unit: 'L10', type: 'choice', q: '52. 岡本拉低草帽的帽簷，望著遠方的山丘、近處的樹林，在耀眼陽光下不禁流下淚來。為什麼他要「拉低草帽的帽簷」？', opts: ['(A) 既是因為盛夏陽光耀眼，也隱含著想遮掩自己無法平靜的悲傷與淚水', '(B) 因為怕被路過的同學認出來', '(C) 因為風太大怕帽子飛走', '(D) 因為想在草地上睡午覺'], ans: 0, exp: '「拉低帽簷」的細微動作，既呼應耀眼陽光，也細膩刻畫出壓抑不住悲傷而落淚的情態。' },
+      { id: 'q10_53', unit: 'L10', type: 'choice', q: '53. 下列哪一個句子最能展現岡本「不甘心卻又不得不承認志村實力」的內心掙扎？', opts: ['(A) 我的調皮和數學全校第一', '(B) 不論是主題或色彩，我的就像小孩畫的，志村的才是真正的繪畫。即使臉皮再厚，我也不敢說自己的畫作比較好了', '(C) 志村，你在畫什麼？', '(D) 來到東京後，我已不作畫'], ans: 1, exp: '課本 p.150：岡本雖然好勝，但面對真正的藝術實力仍不得不誠實承認自己大為遜色。' },
+      { id: 'q10_54', unit: 'L10', type: 'choice', q: '54. 兩人讀中學時，寒暑假走二十多公里山路回家，「兩人忽前忽後地走著，不時坐下來用鉛筆寫生，渾然不覺時光的流逝。」這段回憶在全文中扮演什麼角色？', opts: ['(A) 描寫當時鄉下交通非常不方便', '(B) 鋪陳兩人最純真美好的青春友誼，與後文志村早逝的噩耗形成強烈的今昔對比，更添悲慟', '(C) 說明他們體力很好', '(D) 介紹日本山區的地理景觀'], ans: 1, exp: '前文把共度的青春寫得越快樂無憂，後文得知摯友十七歲病故時的衝擊與哀傷就越深沉。' },
+      { id: 'q10_55', unit: 'L10', type: 'choice', q: '55. 關於哥倫布（Cristóbal Colón）在課本 p.150 的補充介紹，下列何者正確？', opts: ['(A) 義大利航海家，為美洲新大陸的發現者', '(B) 法國著名畫家', '(C) 英國科學家', '(D) 日本明治時期政治家'], ans: 0, exp: '課本 p.150 圖片說明：哥倫布（1451–1506），義大利航海家，為美洲新大陸的發現者。' },
+
+      // --- 三、作者、課文賞析與寫作手法（56~70題） ---
+      { id: 'q10_56', unit: 'L10', type: 'choice', q: '56. 關於作者國木田獨步的介紹（p.159），下列何者「錯誤」？', opts: ['(A) 姓國木田，名哲夫，獨步為筆名，生於日本千葉縣', '(B) 東京專門學校（今早稻田大學前身）肄業，曾任教師、記者、編輯等', '(C) 被譽為「日本近代短篇小說的開創者」', '(D) 壽命很長，活到九十多歲才去世'], ans: 3, exp: '課本 p.159：西元 1871 年生，1908 年去世，年僅三十八歲，故 (D) 錯誤。' },
+      { id: 'q10_57', unit: 'L10', type: 'choice', q: '57. 國木田獨步的文學創作風格與題材特色為何？', opts: ['(A) 喜歡描寫美麗的大自然及百姓的生活，尤其同情貧苦民眾，文筆不刻意雕琢，真切自然', '(B) 專寫宮廷權謀與奇幻魔法', '(C) 詞藻華麗艱澀，大量引用中國古籍', '(D) 只寫長篇偵探推理小說'], ans: 0, exp: '課本 p.159：他喜歡描寫美麗的大自然及百姓的生活，文筆不刻意雕琢，運用尋常口語對話，真切自然。' },
+      { id: 'q10_58', unit: 'L10', type: 'choice', q: '58. 下列哪一部作品是國木田獨步的著名代表作？', opts: ['(A) 《武藏野》、《國木田獨步集》', '(B) 《史記》', '(C) 《七里香》', '(D) 《少年小樹之歌》'], ans: 0, exp: '課本 p.159：著有《國木田獨步集》、《武藏野》等。' },
+      { id: 'q10_59', unit: 'L10', type: 'choice', q: '59. 《畫的哀傷》屬於哪一種文體與敘述視角？', opts: ['(A) 青少年成長小說；採「第一人稱（岡本）」追憶的口吻敘述', '(B) 論說文；採第二人稱視角', '(C) 現代新詩；採第三人稱全知視角', '(D) 歷史傳記；採客觀報導視角'], ans: 0, exp: '課本 p.158 課文賞析：本文是一篇青少年成長小說，以追憶的口吻、第一人稱立場透過主角岡本的內心獨白敘述。' },
+      { id: 'q10_60', unit: 'L10', type: 'choice', q: '60. 課文賞析（p.158）歸納了本文兩大寫作特色，分別是？', opts: ['(A) 運用對比手法凸顯人物特色；運用自然景色烘托人物心境', '(B) 運用大量成語典故；採用倒敘與插敘交錯', '(C) 運用擬人法描寫動物；運用誇飾法製造笑料', '(D) 運用排比句增強氣勢；運用書信體格式'], ans: 0, exp: '課本 p.158 課文賞析：一、運用對比手法，凸顯人物特色；二、運用自然景色，烘托人物心境。' },
+      { id: 'q10_61', unit: 'L10', type: 'choice', q: '61. 文末「耀眼的陽光、美麗的盛夏景色」與岡本「失去摯友的蒼涼哀傷」之間，屬於哪一種寫景手法？', opts: ['(A) 以樂景寫哀情（反襯）', '(B) 以哀景寫哀情（正襯）', '(C) 單純客觀寫景，與心情無關', '(D) 誇飾法'], ans: 0, exp: '課本 p.158–159：美麗耀眼的景色反襯出「景物依舊，人事全非」的哀痛，正是「以樂景寫哀情」的反襯手法。' },
+      { id: 'q10_62', unit: 'L10', type: 'choice', q: '62. 展覽受挫後，岡本在河邊「仰望湛藍的天空、聽著潺潺的流水聲、微風拂過嫩草、捎來春天的香氣」，這段寫景的作用為何？', opts: ['(A) 烘托並撫慰岡本受挫後的心情，讓他逐漸平靜並重新振作精神', '(B) 暗示岡本即將生病', '(C) 表現岡本對春天的厭惡', '(D) 說明河水非常混濁'], ans: 0, exp: '課本 p.159：美景使他重新振作精神，進而萌生買粉彩筆挑戰的念頭。' },
+      { id: 'q10_63', unit: 'L10', type: 'choice', q: '63. 本課採用「第一人稱（我）」來敘述故事，有什麼優點？', opts: ['(A) 能直接深入刻畫主角岡本的內心獨白、情緒起伏與態度轉變，讓讀者身歷其境、倍感親切真實', '(B) 可以同時寫出全校每一個人的內心想法', '(C) 可以完全隱藏主角的情緒', '(D) 讓文章看起來像新聞報導'], ans: 0, exp: '課本 p.158：透過岡本的內心獨白，使讀者隨著他的視角逐步了解他對志村態度的改變。' },
+      { id: 'q10_64', unit: 'L10', type: 'choice', q: '64. 下列哪一組「對比」在《畫的哀傷》中「沒有」出現？', opts: ['(A) 岡本的高傲好強 vs. 志村的溫和穩重', '(B) 岡本的人緣極差 vs. 志村的廣受歡迎', '(C) 過去結伴寫生的歡樂 vs. 如今物是人非的哀傷', '(D) 岡本家境貧寒 vs. 志村家財萬貫'], ans: 3, exp: '文中並未比較兩人的家庭貧富（岡本也能徵得父親同意立刻買粉彩筆），故 (D) 未出現。' },
+      { id: 'q10_65', unit: 'L10', type: 'choice', q: '65. 「微風拂過嫩草，捎來春天的香氣」這句話結合了哪兩種感官摹寫？', opts: ['(A) 觸覺與嗅覺', '(B) 視覺與聽覺', '(C) 味覺與聽覺', '(D) 視覺與味覺'], ans: 0, exp: '「微風拂過」為觸覺，「春天的香氣」為嗅覺。' },
+      { id: 'q10_66', unit: 'L10', type: 'choice', q: '66. 「仰望湛藍的天空，聽著潺潺的流水聲」這句話結合了哪兩種感官摹寫？', opts: ['(A) 視覺與聽覺', '(B) 嗅覺與味覺', '(C) 觸覺與嗅覺', '(D) 味覺與視覺'], ans: 0, exp: '「湛藍的天空」是視覺，「潺潺的流水聲」是聽覺。' },
+      { id: 'q10_67', unit: 'L10', type: 'fill', q: '67. 【填充】《畫的哀傷》作者國木田獨步，被譽為「日本近代______小說的開創者」。', ans: '短篇', exp: '課本 p.159 作者介紹：被譽為日本近代短篇小說的開創者。' },
+      { id: 'q10_68', unit: 'L10', type: 'fill', q: '68. 【填充】國木田獨步畢業（肄業）於東京專門學校，也就是今日日本著名的「______大學」前身。', ans: '早稻田', exp: '課本 p.159：東京專門學校（今早稻田大學的前身）肄業。' },
+      { id: 'q10_69', unit: 'L10', type: 'choice', q: '69. 閱讀完《畫的哀傷》，我們在交友與人際互動上能獲得什麼啟示？', opts: ['(A) 遇到比自己強的人一定要想辦法排擠他', '(B) 放下傲慢與成見、學會客觀欣賞他人的優點，競爭對手也能成為一生的摯友', '(C) 只有成績第一名的人值得當朋友', '(D) 朋友之間不需要互相稱讚'], ans: 1, exp: '岡本從「嫉妒討厭」到「客觀欣賞、真心佩服」，化敵為友，是極具啟發性的交友故事。' },
+      { id: 'q10_70', unit: 'L10', type: 'choice', q: '70. 為什麼文中岡本和志村的友誼特別令人動容？', opts: ['(A) 因為他們都很有錢', '(B) 因為他們因共同熱愛繪畫而惺惺相惜，超越了原本的嫉妒與性格差異，成為獨一無二的摯友', '(C) 因為老師強迫他們當好朋友', '(D) 因為他們住同一條街'], ans: 1, exp: '兩人因畫結緣，從暗中較勁到惺惺相惜，這份純真友誼格外珍貴。' },
+
+      // --- 四、課本讀後檢測站與應用練習（71~82題） ---
+      { id: 'q10_71', unit: 'L10', type: 'choice', q: '71. 【課本讀後檢測1】在《畫的哀傷》中，岡本對志村的態度變化，依序為何？', opts: ['(A) 怨恨 → 友好 → 思念', '(B) 怨恨 → 思念 → 友好', '(C) 友好 → 怨恨 → 思念', '(D) 思念 → 怨恨 → 友好'], ans: 0, exp: '課本 p.160 第 1 題正解 (A)：最初嫉妒怨恨 → 河邊寫生後友好 → 得知病故後思念。' },
+      { id: 'q10_72', unit: 'L10', type: 'choice', q: '72. 【課本讀後檢測2】當岡本以志村為寫生對象時，為何先前對他的憎恨完全拋諸腦後？', opts: ['(A) 岡本需要志村的配合才能完成自己的作品', '(B) 岡本創作之時能以較客觀的態度欣賞志村', '(C) 岡本發現志村和自己都從寫生中提升畫技', '(D) 岡本受到志村的鼓勵而重拾對畫畫的信心'], ans: 1, exp: '課本 p.160 第 2 題正解 (B)：岡本在觀察與描繪志村時，站在客觀立場欣賞、不帶成見，原本的憎恨便隨觀點轉換而消失。' },
+      { id: 'q10_73', unit: 'L10', type: 'choice', q: '73. 【課本讀後檢測3】下列何者最「無法」看出岡本為超越志村所付出的努力？', opts: ['(A) 放學回家後，拚命看書臨摹', '(B) 到馬廄觀察馬的輪廓、陰影', '(C) 買完粉彩筆後衝到河邊練習', '(D) 積極打聽志村作品展的題材'], ans: 3, exp: '課本 p.160 第 3 題正解 (D)：岡本只是心裡經常猜想，並未有實際去打聽的行為。' },
+      { id: 'q10_74', unit: 'L10', type: 'choice', q: '74. 【課本讀後檢測4】關於本文寫作手法的敘述，下列何者正確？', opts: ['(A) 以第三人稱的觀點敘述故事情節的演變', '(B) 透過岡本和志村的畫作烘托兩人的心情起伏和情緒變化', '(C) 運用對比彰顯人物性格、豐富情節內涵', '(D) 藉自然風景的變化帶動故事情節的發展'], ans: 2, exp: '課本 p.160 第 4 題正解 (C)：(A)應為第一人稱；(B)是透過岡本的內心獨白敘述；(D)以岡本自身經歷為發展重點。' },
+      { id: 'q10_75', unit: 'L10', type: 'choice', q: '75. 【課本讀後檢測5】根據本文，岡本所感受到的「哀傷」與下列何者最相近？', opts: ['(A) 同是天涯淪落人，相逢何必曾相識', '(B) 君埋泉下泥銷骨，我寄人間雪滿頭', '(C) 遙知兄弟登高處，遍插茱萸少一人', '(D) 勸君更盡一杯酒，西出陽關無故人'], ans: 1, exp: '課本 p.160 第 5 題正解 (B)：出自白居易〈夢微之〉，為「悼念亡友」之詩，與岡本痛失摯友志村的哀傷最相近。' },
+      { id: 'q10_76', unit: 'L10', type: 'choice', q: '76. 【延伸思考】白居易〈琵琶行〉「同是天涯淪落人，相逢何必曾相識」抒發的是哪種情感？', opts: ['(A) 傷懷彼此相似的淪落遭遇', '(B) 悼念過世的好友', '(C) 思念遠方的親人', '(D) 送別朋友遠行'], ans: 0, exp: '課本 p.160 解析：(A)為傷懷彼此的遭遇；(B)為悼亡友；(C)為思念遠方親人；(D)為送別。' },
+      { id: 'q10_77', unit: 'L10', type: 'choice', q: '77. 【應用練習一：人物比一比】在課本 p.161 表格中，岡本的「專長」與「人際關係」分別應填入什麼？', opts: ['(A) 專長：數學、畫畫；人際關係：人緣極差', '(B) 專長：只有畫畫；人際關係：廣受歡迎', '(C) 專長：體育、音樂；人際關係：平平', '(D) 專長：只有數學；人際關係：廣受歡迎'], ans: 0, exp: '課本 p.161：岡本專長為「數學、畫畫」，人際關係為「人緣極差」；志村專長為「畫畫」，人際關係為「廣受歡迎」。' },
+      { id: 'q10_78', unit: 'L10', type: 'choice', q: '78. 【應用練習二：小說透視鏡】在「緣起（一～五段）」岡本自述個性並與志村比較時，他的心境是討厭、______志村？', opts: ['(A) 嫉妒', '(B) 佩服', '(C) 悲慟', '(D) 羞憤'], ans: 0, exp: '課本 p.162 應用練習：緣起階段，岡本的心境是「討厭、嫉妒志村」。' },
+      { id: 'q10_79', unit: 'L10', type: 'choice', q: '79. 【應用練習二：小說透視鏡】在「開展（六～九段）」展覽前認為穩操勝券，到展覽當天看到志村的畫自嘆不如，岡本的心境依序為何？', opts: ['(A) 自負 → 驚訝', '(B) 佩服 → 悲慟', '(C) 嫉妒 → 佩服', '(D) 羞憤 → 自負'], ans: 0, exp: '課本 p.162：展覽前極為「自負」，展覽當天看到志村的畫「驚訝」萬分、自嘆不如。' },
+      { id: 'q10_80', unit: 'L10', type: 'choice', q: '80. 【應用練習二：小說透視鏡】在「關鍵（十～十二段）」作品展落敗後，岡本捶胸頓足、放聲大哭、抓起石頭四處亂丟，此時的心境極為？', opts: ['(A) 羞憤', '(B) 佩服', '(C) 平靜', '(D) 欣喜'], ans: 0, exp: '課本 p.163：關鍵階段，岡本落敗後極為「羞憤」。' },
+      { id: 'q10_81', unit: 'L10', type: 'fill', q: '81. 【填充】小說「轉折（十三～十八段）」中，岡本與志村因寫生結為好友，化解敵意，打從心底「______」志村的才華。', ans: '佩服', exp: '課本 p.163 應用練習：打從心底「佩服」志村的才華。' },
+      { id: 'q10_82', unit: 'L10', type: 'fill', q: '82. 【填充】小說「尾聲（十九～二十二段）」中，得知志村已逝，岡本重回舊地，景物依舊、人事已非，「______」不已。', ans: '悲慟', exp: '課本 p.163 應用練習：「景物依舊、人事已非」，「悲慟」不已。' }
+      
     ];
 
-    // 快問快答題庫
-    const BLITZ_POOL = [
-      { lesson: 7, q: '《史記》的體例屬於下列哪一種？', opts: ['紀傳體通史', '編年體斷代史'], ans: '紀傳體通史' },
-      { lesson: 7, q: '漢代主管司法的最高官吏稱為什麼？', opts: ['廷尉', '太史令'], ans: '廷尉' },
-      { lesson: 7, q: '「屬之廷尉」的「屬」字讀音與意思為何？', opts: ['ㄓㄨˇ，交付', 'ㄕㄨˇ，屬於'], ans: 'ㄓㄨˇ，交付' },
-      { lesson: 7, q: '漢文帝最後為什麼接受張釋之的判決？', opts: ['認同法律應天子與天下共守', '怕大臣在朝堂上集體抗議'], ans: '認同法律應天子與天下共守' },
-      { lesson: 7, q: '汽機車行經「行人優先區」時速上限是多少？', opts: ['20 公里且禁按喇叭', '40 公里可短按喇叭'], ans: '20 公里且禁按喇叭' },
-      { lesson: 8, q: '《找尋失落的水源》作者是哪一族原住民？', opts: ['排灣族', '泰雅族'], ans: '排灣族' },
-      { lesson: 8, q: '排灣族語「卡瑪」（kama）是什麼意思？', opts: ['父親', '祖父'], ans: '父親' },
-      { lesson: 8, q: '老獵人引水的水管是用什麼材料做的？', opts: ['剖半的桂竹管', '塑膠水管'], ans: '剖半的桂竹管' },
-      { lesson: 8, q: '父親為什麼拒絕把水源地的水拿去賣？', opts: ['唯有親自付出才能體會甘甜與親情', '因為竹管水流太小裝不滿瓶子'], ans: '唯有親自付出才能體會甘甜與親情' },
-      { lesson: 9, q: '《一棵開花的樹》選自席慕蓉哪一本詩集？', opts: ['《七里香》', '《無怨的青春》'], ans: '《七里香》' },
-      { lesson: 9, q: '《一棵開花的樹》全詩總共出現幾個「愛」字？', opts: ['0 個（全詩不著一愛字）', '3 個（每節各有一個）'], ans: '0 個（全詩不著一愛字）' },
-      { lesson: 9, q: '「落了一地的花瓣」在詩中象徵什麼？', opts: ['少女凋零傷感的心', '春天結束的喜悅'], ans: '少女凋零傷感的心' },
-      { lesson: 10, q: '《畫的哀傷》作者國木田獨步是哪一國作家？', opts: ['日本', '韓國'], ans: '日本' },
-      { lesson: 10, q: '作品展中，志村畫了什麼題材贏得大家讚賞？', opts: ['哥倫布粉彩肖像畫', '水車鉛筆素描'], ans: '哥倫布粉彩肖像畫' },
-      { lesson: 10, q: '岡本與志村是在哪裡寫生時化解敵意成為摯友？', opts: ['河畔舊水車旁', '學校美術教室'], ans: '河畔舊水車旁' },
-      { lesson: 10, q: '二十歲那年岡本回故鄉，得知志村發生了什麼事？', opts: ['十七歲那年就病故了', '到東京成為知名畫家'], ans: '十七歲那年就病故了' }
-    ];
+    let selectedUnits = new Set(['L7', 'L8', 'L9', 'L10']);
+    let maskedSet = new Set(STUDY_CARDS.map(c => c.id));
+    let masteredSet = new Set();
+    let wrongIds = new Set();
+    let totalAnswered = 0;
+    let totalCorrect = 0;
+    let quizFilter = 'all';
+    let quizQueue = [];
+    let quizIdx = 0;
+    let gameSubMode = 'pair';
+    let blitzTimer = null;
 
-    // ==================== 狀態管理與 localStorage ====================
-    const STORAGE_KEY = 'cn2a_l7_l10_state_v1';
-    let appState = loadState();
-
-    function loadState() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          return {
-            selectedLessons: Array.isArray(parsed.selectedLessons) && parsed.selectedLessons.length ? parsed.selectedLessons : [7, 8, 9, 10],
-            masteredIds: Array.isArray(parsed.masteredIds) ? parsed.masteredIds : [],
-            wrongIds: Array.isArray(parsed.wrongIds) ? parsed.wrongIds : [],
-            totalAnswered: Number(parsed.totalAnswered) || 0,
-            totalCorrect: Number(parsed.totalCorrect) || 0
-          };
-        }
-      } catch (e) {}
-      return {
-        selectedLessons: [7, 8, 9, 10],
-        masteredIds: [],
-        wrongIds: [],
-        totalAnswered: 0,
-        totalCorrect: 0
-      };
-    }
-
-    function saveState() {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
-      } catch (e) {}
-      updateHeaderStats();
-    }
-
-    function updateHeaderStats() {
-      const filteredCards = STUDY_CARDS.filter(c => appState.selectedLessons.includes(c.lesson));
-      const masteredInScope = filteredCards.filter(c => appState.masteredIds.includes(c.id)).length;
-      document.getElementById('statMastered').textContent = `${masteredInScope}/${filteredCards.length}`;
-
-      const acc = appState.totalAnswered > 0
-        ? Math.round((appState.totalCorrect / appState.totalAnswered) * 100) + '%'
-        : '--%';
-      document.getElementById('statAccuracy').textContent = acc;
-
-      const wrongInScope = QUIZ_QUESTIONS.filter(q => appState.selectedLessons.includes(q.lesson) && appState.wrongIds.includes(q.id)).length;
-      document.getElementById('statWrongCount').textContent = wrongInScope;
-      document.getElementById('wrongBadgeNum').textContent = wrongInScope;
-    }
-
-    // ==================== 多單元複選列 ====================
-    function renderUnitPills() {
-      const container = document.getElementById('unitPills');
-      container.innerHTML = LESSONS.map(l => {
-        const isSelected = appState.selectedLessons.includes(l.id);
+    function renderUnitChips() {
+      const box = document.getElementById('unitChips');
+      box.innerHTML = UNITS.map(u => {
+        const isSel = selectedUnits.has(u.id);
+        const qCnt = QUESTION_BANK.filter(q => q.unit === u.id).length;
         return `
-          <button class="unit-pill ${isSelected ? 'selected' : ''}" onclick="toggleLesson(${l.id})">
-            <div class="unit-pill-main">
-              <span class="unit-pill-title">${l.short}《${l.title}》</span>
-              <span class="unit-pill-sub">${l.author} ・ ${l.pages}</span>
+          <div class="unit-chip ${isSel ? 'selected' : ''}" onclick="toggleUnit('${u.id}')">
+            <div class="check-box">${isSel ? '✓' : ''}</div>
+            <div class="unit-meta">
+              <span class="unit-name">${u.title}</span>
+              <span class="unit-sub">${u.pages} ・ 目前題庫 ${qCnt} 題</span>
             </div>
-            <span class="check-circle">${isSelected ? '✓' : ''}</span>
-          </button>
+          </div>
         `;
       }).join('');
     }
 
-    function toggleLesson(id) {
-      const idx = appState.selectedLessons.indexOf(id);
-      if (idx >= 0) {
-        if (appState.selectedLessons.length <= 1) {
-          // 至少保留 1 課
-          return;
-        }
-        appState.selectedLessons.splice(idx, 1);
+    function toggleUnit(id) {
+      if (selectedUnits.has(id)) {
+        if (selectedUnits.size === 1) return;
+        selectedUnits.delete(id);
       } else {
-        appState.selectedLessons.push(id);
-        appState.selectedLessons.sort((a, b) => a - b);
+        selectedUnits.add(id);
       }
-      onLessonSelectionChanged();
+      refreshAllViews();
     }
 
-    function selectAllLessons() {
-      appState.selectedLessons = [7, 8, 9, 10];
-      onLessonSelectionChanged();
+    function selectAllUnits(flag) {
+      if (flag) UNITS.forEach(u => selectedUnits.add(u.id));
+      else selectedUnits = new Set(['L7']);
+      refreshAllViews();
     }
 
-    function selectSingleLesson(id) {
-      appState.selectedLessons = [id];
-      onLessonSelectionChanged();
-    }
-
-    function onLessonSelectionChanged() {
-      saveState();
-      renderUnitPills();
-      renderStudyCards();
-      rebuildQuizPool();
-      initMatchRound();
-      if (blitzTimer) stopBlitz();
-    }
-
-    // ==================== 模式切換 ====================
-    let currentMode = 'cards';
-    function switchMode(mode) {
-      currentMode = mode;
-      document.querySelectorAll('.mode-tab').forEach(btn => {
-        btn.classList.toggle('active', btn.dataset.mode === mode);
+    function switchTab(tab, btn) {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      ['cards', 'quiz', 'match'].forEach(t => {
+        document.getElementById('view-' + t).style.display = t === tab ? 'block' : 'none';
       });
-      document.querySelectorAll('.mode-section').forEach(sec => {
-        sec.classList.toggle('active', sec.id === 'mode-' + mode);
-      });
-      if (mode === 'arena' && arenaSub === 'match') {
-        initMatchRound();
-      }
+      if (tab === 'quiz') rebuildQuizQueue();
+      if (tab === 'match') initMatchOrBlitz();
     }
 
-    // ==================== 模式 1：重點整理＋遮罩自測卡 ====================
-    let currentCardCat = 'all';
-    let defaultMasked = false;
-    const cardMaskMap = {}; // id -> boolean
-
-    const CAT_NAMES = {
-      author: '作者題解',
-      analysis: '課文主旨與賞析',
-      vocab: '形音義與注釋'
-    };
-
-    function setCardCategory(cat) {
-      currentCardCat = cat;
-      document.querySelectorAll('#catFilters .pill-filter').forEach(btn => {
-        btn.classList.toggle('active', btn.dataset.cat === cat);
-      });
-      renderStudyCards();
-    }
-
-    function setAllCardsMask(masked) {
-      defaultMasked = masked;
-      STUDY_CARDS.forEach(c => {
-        cardMaskMap[c.id] = masked;
-      });
-      renderStudyCards();
+    function renderCards() {
+      const list = STUDY_CARDS.filter(c => selectedUnits.has(c.unit));
+      document.getElementById('cardCountLabel').textContent = `共 ${list.length} 張重點卡（已熟記 ${list.filter(c => masteredSet.has(c.id)).length} 張）`;
+      document.getElementById('cardsGrid').innerHTML = list.map(c => {
+        const unitObj = UNITS.find(u => u.id === c.unit);
+        const isMasked = maskedSet.has(c.id);
+        const isMastered = masteredSet.has(c.id);
+        return `
+          <div class="study-card ${isMastered ? 'mastered' : ''}">
+            <div class="card-top">
+              <span class="tag">${unitObj.title.slice(0, 3)}・${c.tag}</span>
+              <button class="mini-btn" onclick="toggleMastered('${c.id}')">${isMastered ? '✅ 已熟記' : '☆ 標記熟記'}</button>
+            </div>
+            <div class="card-q">${c.q}</div>
+            <div class="card-a ${isMasked ? 'masked' : ''}" onclick="toggleCardMask('${c.id}')">${c.a.replace(/\n/g, '<br>')}</div>
+          </div>
+        `;
+      }).join('');
     }
 
     function toggleCardMask(id) {
-      cardMaskMap[id] = !cardMaskMap[id];
-      const box = document.getElementById('mask_' + id);
-      if (box) box.classList.toggle('masked', cardMaskMap[id]);
+      if (maskedSet.has(id)) maskedSet.delete(id);
+      else maskedSet.add(id);
+      renderCards();
     }
 
-    function toggleMastered(id, ev) {
-      ev.stopPropagation();
-      const idx = appState.masteredIds.indexOf(id);
-      if (idx >= 0) {
-        appState.masteredIds.splice(idx, 1);
-      } else {
-        appState.masteredIds.push(id);
-      }
-      saveState();
-      renderStudyCards();
+    function setAllMasked(flag) {
+      STUDY_CARDS.forEach(c => flag ? maskedSet.add(c.id) : maskedSet.delete(c.id));
+      renderCards();
     }
 
-    function renderStudyCards() {
-      const grid = document.getElementById('cardsGrid');
-      let list = STUDY_CARDS.filter(c => appState.selectedLessons.includes(c.lesson));
+    function toggleMastered(id) {
+      if (masteredSet.has(id)) masteredSet.delete(id);
+      else masteredSet.add(id);
+      renderCards();
+    }
 
-      if (currentCardCat === 'unmastered') {
-        list = list.filter(c => !appState.masteredIds.includes(c.id));
-      } else if (currentCardCat !== 'all') {
-        list = list.filter(c => c.cat === currentCardCat);
-      }
+    function updateStats() {
+      document.getElementById('statCorrect').textContent = `答對：${totalCorrect} 題`;
+      const acc = totalAnswered ? Math.round((totalCorrect / totalAnswered) * 100) : 0;
+      document.getElementById('statAcc').textContent = `正確率：${acc}%`;
+      document.getElementById('statWrong').textContent = `待練錯題：${wrongIds.size}`;
+    }
 
-      if (!list.length) {
-        grid.innerHTML = `<div class="empty-state" style="grid-column:1/-1;">目前篩選條件下沒有重點卡片（太厲害了，可能都熟記完畢囉！試試切換「全部重點」）。</div>`;
+    function setQuizFilter(f) {
+      quizFilter = f;
+      rebuildQuizQueue();
+    }
+
+    function rebuildQuizQueue() {
+      let pool = QUESTION_BANK.filter(q => selectedUnits.has(q.unit));
+      if (quizFilter === 'choice') pool = pool.filter(q => q.type === 'choice');
+      if (quizFilter === 'fill') pool = pool.filter(q => q.type === 'fill');
+      if (quizFilter === 'wrong') pool = pool.filter(q => wrongIds.has(q.id));
+      quizQueue = pool;
+      quizIdx = 0;
+      renderQuizQuestion();
+    }
+
+    function renderQuizQuestion() {
+      const box = document.getElementById('quizBox');
+      const prog = document.getElementById('quizProgressLabel');
+      if (!quizQueue.length) {
+        prog.textContent = '目前篩選條件下沒有題目';
+        box.innerHTML = `<div style="text-align:center;padding:24px;color:var(--muted)">此篩選條件目前沒有題目（例如尚未有錯題，或該課題庫待貼入）。<br><br><button class="primary-btn" onclick="setQuizFilter('all')">切回全部題目</button></div>`;
         return;
       }
+      if (quizIdx >= quizQueue.length) quizIdx = 0;
+      const q = quizQueue[quizIdx];
+      const uTitle = UNITS.find(u => u.id === q.unit).title;
+      prog.textContent = `${uTitle} ｜ 第 ${quizIdx + 1} / ${quizQueue.length} 題`;
 
-      grid.innerHTML = list.map(c => {
-        const lessonObj = LESSONS.find(l => l.id === c.lesson);
-        const isMastered = appState.masteredIds.includes(c.id);
-        const isMasked = cardMaskMap[c.id] !== undefined ? cardMaskMap[c.id] : defaultMasked;
-        return `
-          <article class="study-card ${isMastered ? 'mastered' : ''}">
-            <div class="card-meta">
-              <div class="card-tags">
-                <span class="tag-lesson">${lessonObj.short}《${lessonObj.title}》</span>
-                <span class="tag-cat">${CAT_NAMES[c.cat]}</span>
-              </div>
-              <button class="master-btn" onclick="toggleMastered('${c.id}', event)">
-                ${isMastered ? '✓ 已熟記' : '標記熟記'}
-              </button>
-            </div>
-            <div class="card-prompt">${c.prompt}</div>
-            <div class="mask-box ${isMasked ? 'masked' : ''}" id="mask_${c.id}" onclick="toggleCardMask('${c.id}')">
-              <div class="mask-answer">${c.answer}</div>
-              <div class="mask-overlay-hint">👆 點擊顯示答案／重點</div>
-            </div>
-          </article>
-        `;
-      }).join('');
-    }
-
-    // ==================== 模式 2：選擇題／填充題刷題挑戰 ====================
-    let quizTypeFilter = 'all'; // 'all' | 'mcq' | 'fill'
-    let quizWrongOnly = false;
-    let quizPool = [];
-    let quizIndex = 0;
-    let quizAnswered = false;
-    let sessionScore = 0;
-
-    function shuffle(arr) {
-      const copy = [...arr];
-      for (let i = copy.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [copy[i], copy[j]] = [copy[j], copy[i]];
-      }
-      return copy;
-    }
-
-    function setQuizTypeFilter(type) {
-      quizTypeFilter = type;
-      document.getElementById('quizTypeAll').classList.toggle('active', type === 'all');
-      document.getElementById('quizTypeMcq').classList.toggle('active', type === 'mcq');
-      document.getElementById('quizTypeFill').classList.toggle('active', type === 'fill');
-      rebuildQuizPool();
-    }
-
-    function toggleWrongOnly() {
-      quizWrongOnly = !quizWrongOnly;
-      document.getElementById('quizOnlyWrongBtn').classList.toggle('active', quizWrongOnly);
-      rebuildQuizPool();
-    }
-
-    function clearWrongHistory() {
-      appState.wrongIds = [];
-      appState.totalAnswered = 0;
-      appState.totalCorrect = 0;
-      saveState();
-      if (quizWrongOnly) {
-        quizWrongOnly = false;
-        document.getElementById('quizOnlyWrongBtn').classList.remove('active');
-      }
-      rebuildQuizPool();
-    }
-
-    function rebuildQuizPool() {
-      let filtered = QUIZ_QUESTIONS.filter(q => appState.selectedLessons.includes(q.lesson));
-      if (quizTypeFilter !== 'all') {
-        filtered = filtered.filter(q => q.type === quizTypeFilter);
-      }
-      if (quizWrongOnly) {
-        filtered = filtered.filter(q => appState.wrongIds.includes(q.id));
-      }
-      quizPool = shuffle(filtered);
-      quizIndex = 0;
-      quizAnswered = false;
-      sessionScore = 0;
-      renderCurrentQuestion();
-    }
-
-    function renderCurrentQuestion() {
-      const container = document.getElementById('quizContainer');
-
-      if (!quizPool.length) {
-        container.innerHTML = `
-          <div class="empty-state">
-            ${quizWrongOnly
-              ? '🎉 太棒了！所選課次目前沒有答錯的題目，點上方「只練錯題」可切回全部題庫。'
-              : '目前篩選條件下沒有題目，請調整題型或勾選更多課次。'}
-          </div>`;
-        return;
-      }
-
-      if (quizIndex >= quizPool.length) {
-        const pct = Math.round((sessionScore / quizPool.length) * 100);
-        container.innerHTML = `
-          <div class="quiz-card" style="text-align:center;">
-            <div style="font-size:1.5rem;font-weight:900;color:var(--accent);">🏆 本輪刷題完成！</div>
-            <div style="font-size:1.1rem;font-weight:800;">答對 ${sessionScore} / ${quizPool.length} 題（本輪正確率 ${pct}%）</div>
-            <p style="color:var(--muted);margin:0;">答錯的題目已自動收入「🔥 只練錯題」，考前可專門複習不熟的考點。</p>
-            <div style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:8px;">
-              <button class="action-btn green" onclick="rebuildQuizPool()">🔄 再刷一輪</button>
-              ${appState.wrongIds.length ? `<button class="action-btn rose" onclick="if(!quizWrongOnly) toggleWrongOnly();">🔥 馬上複習錯題</button>` : ''}
-            </div>
-          </div>`;
-        return;
-      }
-
-      const q = quizPool[quizIndex];
-      const lessonObj = LESSONS.find(l => l.id === q.lesson);
-      const progressPct = Math.round(((quizIndex) / quizPool.length) * 100);
-
-      let inputHtml = '';
-      if (q.type === 'mcq') {
-        inputHtml = `
+      if (q.type === 'choice') {
+        box.innerHTML = `
+          <div class="quiz-question">${q.q}</div>
           <div class="options-list">
-            ${q.options.map((opt, i) => `
-              <button class="opt-btn" id="opt_${i}" onclick="submitMcq(${i})">${opt}</button>
-            `).join('')}
-          </div>`;
+            ${q.opts.map((opt, idx) => `<button class="opt-btn" id="opt_${idx}" onclick="submitChoice(${idx})">${opt}</button>`).join('')}
+          </div>
+          <div id="quizFeedback"></div>
+        `;
       } else {
-        inputHtml = `
-          <div class="fill-wrap">
-            <input type="text" class="fill-input" id="fillInput" placeholder="請輸入答案（例如：公共）..." onkeydown="if(event.key==='Enter') submitFill()" />
-            <button class="action-btn green" style="padding:12px 20px;font-size:0.95rem;" onclick="submitFill()">送出答案</button>
-          </div>`;
-      }
-
-      container.innerHTML = `
-        <div class="quiz-card">
-          <div class="progress-wrap">
-            <div class="progress-info">
-              <span>第 ${quizIndex + 1} / ${quizPool.length} 題</span>
-              <span>本輪得分：${sessionScore} 分</span>
-            </div>
-            <div class="progress-track"><div class="progress-fill" style="width:${progressPct}%"></div></div>
+        box.innerHTML = `
+          <div class="quiz-question">${q.q}</div>
+          <div class="fill-row">
+            <input class="fill-input" id="fillAnsInput" placeholder="請輸入答案..." onkeydown="if(event.key==='Enter') submitFill()" />
+            <button class="primary-btn" onclick="submitFill()">送出答案</button>
           </div>
-
-          <div class="quiz-q-header">
-            <span class="tag-lesson">${lessonObj.short}《${lessonObj.title}》</span>
-            <span class="tag-cat">${q.type === 'mcq' ? '單選題' : '填充題'}</span>
-            <span class="tag-cat">${q.source}</span>
-          </div>
-
-          <div class="quiz-question">${q.question}</div>
-
-          ${inputHtml}
-
-          <div class="feedback-box" id="quizFeedback">
-            <div class="feedback-title" id="fbTitle"></div>
-            <div id="fbBody"></div>
-          </div>
-
-          <div class="quiz-footer">
-            <span style="font-size:0.8rem;color:var(--muted);">作答後即時顯示課本解析</span>
-            <button class="action-btn" id="nextQBtn" style="display:none;padding:9px 20px;" onclick="nextQuestion()">下一題 ➜</button>
-          </div>
-        </div>
-      `;
-
-      if (q.type === 'fill') {
-        setTimeout(() => {
-          const inp = document.getElementById('fillInput');
-          if (inp) inp.focus();
-        }, 50);
+          <div id="quizFeedback"></div>
+        `;
       }
     }
 
-    function recordQuizResult(q, isCorrect) {
-      appState.totalAnswered += 1;
-      if (isCorrect) {
-        appState.totalCorrect += 1;
-        sessionScore += 1;
-        appState.wrongIds = appState.wrongIds.filter(id => id !== q.id);
-      } else if (!appState.wrongIds.includes(q.id)) {
-        appState.wrongIds.push(q.id);
+    function submitChoice(idx) {
+      const q = quizQueue[quizIdx];
+      document.querySelectorAll('.opt-btn').forEach(b => b.disabled = true);
+      totalAnswered++;
+      const isOk = idx === q.ans;
+      if (isOk) {
+        totalCorrect++;
+        wrongIds.delete(q.id);
+        document.getElementById('opt_' + idx).classList.add('correct');
+      } else {
+        wrongIds.add(q.id);
+        document.getElementById('opt_' + idx).classList.add('wrong');
+        document.getElementById('opt_' + q.ans).classList.add('correct');
       }
-      saveState();
-    }
-
-    function submitMcq(chosenIdx) {
-      if (quizAnswered) return;
-      quizAnswered = true;
-      const q = quizPool[quizIndex];
-      const chosenText = q.options[chosenIdx];
-      const isCorrect = chosenText === q.answer;
-
-      q.options.forEach((opt, i) => {
-        const btn = document.getElementById('opt_' + i);
-        btn.disabled = true;
-        if (opt === q.answer) btn.classList.add('correct');
-        else if (i === chosenIdx && !isCorrect) btn.classList.add('wrong');
-      });
-
-      recordQuizResult(q, isCorrect);
-      showQuizFeedback(isCorrect, q.answer, q.explanation);
+      updateStats();
+      showQuizFeedback(isOk, q.exp);
     }
 
     function submitFill() {
-      if (quizAnswered) return;
-      const inp = document.getElementById('fillInput');
-      if (!inp) return;
-      const userVal = inp.value.trim();
+      const q = quizQueue[quizIdx];
+      const input = document.getElementById('fillAnsInput');
+      if (!input || input.disabled) return;
+      const userVal = input.value.trim();
       if (!userVal) return;
-
-      quizAnswered = true;
-      inp.disabled = true;
-      const q = quizPool[quizIndex];
-      const validList = (q.accept || [q.answer]).map(s => s.trim());
-      const isCorrect = validList.includes(userVal);
-
-      recordQuizResult(q, isCorrect);
-      showQuizFeedback(isCorrect, q.answer, q.explanation);
-    }
-
-    function showQuizFeedback(isCorrect, correctAns, explanation) {
-      const fb = document.getElementById('quizFeedback');
-      fb.classList.add('show', isCorrect ? 'ok' : 'bad');
-      document.getElementById('fbTitle').textContent = isCorrect
-        ? '✅ 答對了！觀念非常清楚！'
-        : `❌ 答錯囉！正確答案是：${correctAns}`;
-      document.getElementById('fbBody').textContent = `📖 課本解析：${explanation}`;
-      document.getElementById('nextQBtn').style.display = 'inline-block';
-    }
-
-    function nextQuestion() {
-      quizIndex += 1;
-      quizAnswered = false;
-      renderCurrentQuestion();
-    }
-
-    // ==================== 模式 3A：觀念／字詞配對 ====================
-    let arenaSub = 'match';
-    let matchRoundPairs = [];
-    let selectedLeftId = null;
-    let matchedCount = 0;
-    let matchStartTime = 0;
-    let matchTimerInterval = null;
-
-    function switchArenaSub(sub) {
-      arenaSub = sub;
-      document.getElementById('subMatchBtn').classList.toggle('active', sub === 'match');
-      document.getElementById('subBlitzBtn').classList.toggle('active', sub === 'blitz');
-      document.getElementById('arena-match').style.display = sub === 'match' ? 'block' : 'none';
-      document.getElementById('arena-blitz').style.display = sub === 'blitz' ? 'block' : 'none';
-      document.getElementById('arenaRightControls').style.display = sub === 'match' ? 'flex' : 'none';
-      if (sub === 'match') {
-        if (blitzTimer) stopBlitz();
-        initMatchRound();
+      input.disabled = true;
+      totalAnswered++;
+      const isOk = userVal === q.ans;
+      if (isOk) {
+        totalCorrect++;
+        wrongIds.delete(q.id);
       } else {
-        clearInterval(matchTimerInterval);
+        wrongIds.add(q.id);
       }
+      updateStats();
+      showQuizFeedback(isOk, `正確答案：【${q.ans}】<br>${q.exp}`);
     }
 
-    function initMatchRound() {
-      clearInterval(matchTimerInterval);
-      document.getElementById('matchCompleteBanner').style.display = 'none';
-      selectedLeftId = null;
-      matchedCount = 0;
-
-      const available = MATCH_PAIRS.filter(p => appState.selectedLessons.includes(p.lesson));
-      matchRoundPairs = shuffle(available).slice(0, 6);
-
-      const leftItems = shuffle(matchRoundPairs.map(p => ({ id: p.id, text: p.left })));
-      const rightItems = shuffle(matchRoundPairs.map(p => ({ id: p.id, text: p.right })));
-
-      document.getElementById('matchLeftCol').innerHTML = leftItems.map(item => `
-        <button class="match-item" id="mL_${item.id}" onclick="selectMatchLeft('${item.id}')">${item.text}</button>
-      `).join('');
-
-      document.getElementById('matchRightCol').innerHTML = rightItems.map(item => `
-        <button class="match-item" id="mR_${item.id}" onclick="selectMatchRight('${item.id}')">${item.text}</button>
-      `).join('');
-
-      matchStartTime = Date.now();
-      document.getElementById('matchTimerText').textContent = '耗時：0 秒';
-      matchTimerInterval = setInterval(() => {
-        const sec = Math.floor((Date.now() - matchStartTime) / 1000);
-        document.getElementById('matchTimerText').textContent = `耗時：${sec} 秒`;
-      }, 500);
+    function showQuizFeedback(isOk, exp) {
+      document.getElementById('quizFeedback').innerHTML = `
+        <div class="feedback-box" style="border-left-color:${isOk ? 'var(--green)' : 'var(--rose)'}">
+          <strong>${isOk ? '🎉 答對了！' : '❌ 再記一下喔！'}</strong><br>${exp}
+          <div style="margin-top:12px"><button class="primary-btn" onclick="nextQuizQuestion()">下一題 ➜</button></div>
+        </div>
+      `;
     }
 
-    function selectMatchLeft(id) {
-      const el = document.getElementById('mL_' + id);
-      if (!el || el.classList.contains('matched')) return;
-      document.querySelectorAll('#matchLeftCol .match-item').forEach(b => b.classList.remove('selected'));
-      el.classList.add('selected');
-      selectedLeftId = id;
+    function nextQuizQuestion() {
+      quizIdx = (quizIdx + 1) % quizQueue.length;
+      renderQuizQuestion();
     }
 
-    function selectMatchRight(rightId) {
-      const rightEl = document.getElementById('mR_' + rightId);
-      if (!rightEl || rightEl.classList.contains('matched') || !selectedLeftId) return;
-
-      const leftEl = document.getElementById('mL_' + selectedLeftId);
-      if (selectedLeftId === rightId) {
-        leftEl.classList.remove('selected');
-        leftEl.classList.add('matched');
-        rightEl.classList.add('matched');
-        selectedLeftId = null;
-        matchedCount += 1;
-
-        if (matchedCount === matchRoundPairs.length) {
-          clearInterval(matchTimerInterval);
-          const totalSec = Math.max(1, Math.floor((Date.now() - matchStartTime) / 1000));
-          document.getElementById('matchSummaryText').textContent = `完成時間：${totalSec} 秒，所有字詞與課文核心都配對正確！`;
-          document.getElementById('matchCompleteBanner').style.display = 'flex';
-        }
-      } else {
-        rightEl.classList.add('shake');
-        leftEl.classList.add('shake');
-        setTimeout(() => {
-          rightEl.classList.remove('shake');
-          leftEl.classList.remove('shake', 'selected');
-          selectedLeftId = null;
-        }, 340);
-      }
+    function setGameSubMode(m) {
+      gameSubMode = m;
+      initMatchOrBlitz();
     }
 
-    // ==================== 模式 3B：60 秒快問快答 ====================
-    let blitzTimer = null;
-    let blitzTimeLeft = 60;
-    let blitzScore = 0;
-    let blitzCombo = 0;
-    let currentBlitzQ = null;
-    let blitzQueue = [];
-
-    function startBlitz() {
+    function initMatchOrBlitz() {
       clearInterval(blitzTimer);
-      blitzTimeLeft = 60;
-      blitzScore = 0;
-      blitzCombo = 0;
-      blitzQueue = [];
-      document.getElementById('blitzTime').textContent = '60s';
-      document.getElementById('blitzScore').textContent = '0';
-      document.getElementById('blitzCombo').textContent = '0 🔥';
-      document.getElementById('blitzStartWrap').style.display = 'none';
-      document.getElementById('blitzOptions').style.display = 'grid';
+      const area = document.getElementById('gameArea');
+      if (gameSubMode === 'pair') {
+        const pool = MATCH_PAIRS.filter(p => selectedUnits.has(p.unit));
+        const picked = [...pool].sort(() => Math.random() - 0.5).slice(0, 6);
+        const lefts = [...picked].sort(() => Math.random() - 0.5);
+        const rights = [...picked].sort(() => Math.random() - 0.5);
+        let selL = null, selR = null, matchedCount = 0;
 
-      nextBlitzQuestion();
-      blitzTimer = setInterval(() => {
-        blitzTimeLeft -= 1;
-        document.getElementById('blitzTime').textContent = `${blitzTimeLeft}s`;
-        if (blitzTimeLeft <= 0) {
-          stopBlitz();
-        }
-      }, 1000);
-    }
+        area.innerHTML = `
+          <div style="margin-bottom:10px;font-size:0.88rem;color:var(--muted)">點選左邊的詞語／概念，再點選右邊對應的解釋進行配對：</div>
+          <div class="match-grid">
+            <div class="match-col">${lefts.map(i => `<div class="match-item" data-side="L" data-id="${i.id}">${i.left}</div>`).join('')}</div>
+            <div class="match-col">${rights.map(i => `<div class="match-item" data-side="R" data-id="${i.id}">${i.right}</div>`).join('')}</div>
+          </div>
+        `;
 
-    function stopBlitz() {
-      clearInterval(blitzTimer);
-      blitzTimer = null;
-      document.getElementById('blitzOptions').style.display = 'none';
-      document.getElementById('blitzStartWrap').style.display = 'block';
-      document.getElementById('blitzQuestion').textContent = `⏰ 時間到！本局最終得分：${blitzScore} 分！`;
-    }
+        area.querySelectorAll('.match-item').forEach(el => {
+          el.onclick = () => {
+            if (el.classList.contains('matched')) return;
+            const side = el.dataset.side;
+            area.querySelectorAll(`.match-item[data-side="${side}"]`).forEach(x => x.classList.remove('selected'));
+            el.classList.add('selected');
+            if (side === 'L') selL = el;
+            else selR = el;
 
-    function nextBlitzQuestion() {
-      if (!blitzQueue.length) {
-        const pool = BLITZ_POOL.filter(item => appState.selectedLessons.includes(item.lesson));
-        blitzQueue = shuffle(pool);
-      }
-      currentBlitzQ = blitzQueue.pop();
-      const lessonObj = LESSONS.find(l => l.id === currentBlitzQ.lesson);
-      document.getElementById('blitzQuestion').innerHTML =
-        `<div style="font-size:0.8rem;color:var(--accent);margin-bottom:6px;">${lessonObj.short}《${lessonObj.title}》</div>${currentBlitzQ.q}`;
-
-      const opts = shuffle(currentBlitzQ.opts);
-      document.getElementById('blitzOptions').innerHTML = opts.map(opt => `
-        <button class="opt-btn" style="justify-content:center;text-align:center;" onclick="answerBlitz(this, '${opt.replace(/'/g, "\\'")}')">${opt}</button>
-      `).join('');
-    }
-
-    function answerBlitz(btn, chosen) {
-      if (!blitzTimer || !currentBlitzQ) return;
-      const isRight = chosen === currentBlitzQ.ans;
-      if (isRight) {
-        blitzCombo += 1;
-        blitzScore += 10 + Math.min(blitzCombo * 2, 10);
-        btn.classList.add('correct');
+            if (selL && selR) {
+              if (selL.dataset.id === selR.dataset.id) {
+                selL.classList.remove('selected'); selR.classList.remove('selected');
+                selL.classList.add('matched'); selR.classList.add('matched');
+                matchedCount++;
+                selL = null; selR = null;
+                if (matchedCount === picked.length) {
+                  setTimeout(() => alert('🎉 全部配對成功！按「換一組題目」可繼續挑戰。'), 200);
+                }
+              } else {
+                const a = selL, b = selR;
+                a.classList.add('err'); b.classList.add('err');
+                selL = null; selR = null;
+                setTimeout(() => { a.classList.remove('err', 'selected'); b.classList.remove('err', 'selected'); }, 450);
+              }
+            }
+          };
+        });
       } else {
-        blitzCombo = 0;
-        btn.classList.add('wrong');
+        const pool = QUESTION_BANK.filter(q => selectedUnits.has(q.unit) && q.type === 'choice');
+        let timeLeft = 60, blitzScore = 0;
+        const renderBlitzQ = () => {
+          if (!pool.length) {
+            area.innerHTML = '<div style="padding:20px;color:var(--muted)">請先勾選有選擇題的單元！</div>';
+            return;
+          }
+          const q = pool[Math.floor(Math.random() * pool.length)];
+          area.innerHTML = `
+            <div style="display:flex;justify-content:space-between;margin-bottom:12px;font-weight:800">
+              <span style="color:var(--amber)">⏱️ 剩餘時間：<span id="bTime">${timeLeft}</span> 秒</span>
+              <span style="color:var(--green)">⚡ 連續得分：<span id="bScore">${blitzScore}</span> 分</span>
+            </div>
+            <div class="quiz-question" style="margin-bottom:12px">${q.q}</div>
+            <div class="options-list">
+              ${q.opts.map((o, i) => `<button class="opt-btn" onclick="window._ansBlitz(${i === q.ans})">${o}</button>`).join('')}
+            </div>
+          `;
+        };
+        window._ansBlitz = (ok) => {
+          if (ok) blitzScore += 10;
+          else blitzScore = Math.max(0, blitzScore - 5);
+          renderBlitzQ();
+        };
+        renderBlitzQ();
+        blitzTimer = setInterval(() => {
+          timeLeft--;
+          const el = document.getElementById('bTime');
+          if (el) el.textContent = timeLeft;
+          if (timeLeft <= 0) {
+            clearInterval(blitzTimer);
+            area.innerHTML = `<div style="text-align:center;padding:24px"><h3>⏰ 時間到！</h3><p style="font-size:1.2rem;color:var(--green);font-weight:900">你的快問快答總分：${blitzScore} 分</p><button class="primary-btn" onclick="initMatchOrBlitz()">再玩一次</button></div>`;
+          }
+        }, 1000);
       }
-      document.getElementById('blitzScore').textContent = blitzScore;
-      document.getElementById('blitzCombo').textContent = `${blitzCombo} 🔥`;
-      setTimeout(nextBlitzQuestion, 240);
     }
 
-    // ==================== 初始化 ====================
-    updateHeaderStats();
-    renderUnitPills();
-    renderStudyCards();
-    rebuildQuizPool();
-    initMatchRound();
+    function refreshAllViews() {
+      renderUnitChips();
+      renderCards();
+      rebuildQuizQueue();
+      initMatchOrBlitz();
+    }
+
+    refreshAllViews();
   </script>
 </body>
 </html>
